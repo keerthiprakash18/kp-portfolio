@@ -1,299 +1,278 @@
 "use client";
 
-const EXPERIENCE = [
+import { useState } from "react";
+import { motion } from "framer-motion";
+import {
+  Award,
+  Briefcase,
+  Check,
+  Copy,
+  FileText,
+  GraduationCap,
+  Network,
+  TrendingUp,
+} from "lucide-react";
+
+const TIMELINE = [
   {
-    type: "work",
+    icon: Briefcase,
     title: "Data Science Intern",
     org: "Corizo EdTech Pvt Ltd",
     period: "Aug 2025 – Sep 2025",
     location: "Remote",
     description:
-      "Worked on analytics case studies using structured datasets and business-focused problem solving. Created and analyzed Excel-based reports, interpreted patterns, and generated actionable business insights.",
-    skills: ["Python", "Pandas", "Advanced Excel", "Data Analysis", "EDA"],
-    icon: "💼",
+      "Worked on structured business analytics case studies, building Excel-based analytical reports, conducting exploratory data analysis in Python, and translating patterns into clear recommendations.",
+    tags: ["Python", "Pandas", "Excel", "EDA"],
   },
   {
-    type: "work",
+    icon: Network,
     title: "Networking Intern",
     org: "Kaashiv InfoTech",
     period: "Aug 2024 – Sep 2024",
     location: "Chennai, India",
     description:
-      "Completed practical training in networking fundamentals, network architecture, system troubleshooting, and technical documentation.",
-    skills: ["Networking", "Troubleshooting", "System Admin", "Documentation"],
-    icon: "🌐",
+      "Hands-on practical training in network architecture fundamentals, troubleshooting workflows, system administration basics, and structured technical documentation.",
+    tags: ["Networking", "Troubleshooting", "Documentation"],
   },
   {
-    type: "education",
+    icon: GraduationCap,
     title: "B.Tech — Artificial Intelligence & Data Science",
     org: "CARE College of Engineering",
     period: "2022 – 2026",
     location: "Tamil Nadu, India",
     description:
-      "Undergraduate degree focusing on Artificial Intelligence, Machine Learning, Data Science, Relational Databases, and Statistics. Maintained a CGPA of 7.29 / 10 with core focus on data analytics and software engineering.",
-    skills: ["Artificial Intelligence", "Data Science", "SQL", "Python", "CGPA: 7.29"],
-    icon: "🎓",
+      "Undergraduate specialization in AI, machine learning, relational databases, and statistics — graduating with a CGPA of 7.29 / 10 while shipping real software and publishing research.",
+    tags: ["AI & ML", "SQL", "Statistics", "CGPA 7.29"],
   },
 ];
 
-const TRAINING_PROGRAMS = [
+const PROGRAMS = [
   {
     title: "Data Analytics Program",
     issuer: "AccioJob",
-    duration: "6-Month Program",
+    meta: "6-Month Intensive",
     status: "Ongoing",
-    icon: "📈",
   },
   {
-    title: "PwC Business Analytics Program",
+    title: "Business Analytics Program",
     issuer: "PricewaterhouseCoopers (PwC)",
-    duration: "2026",
+    meta: "2026 Cohort",
     status: "Ongoing",
-    icon: "🏢",
   },
 ];
 
-const CERTIFICATIONS = [
-  {
-    title: "Business Analytics with Excel",
-    issuer: "Simplilearn",
-    year: "Certified",
-    icon: "📊",
-  },
-  {
-    title: "Data Science Training & Internship",
-    issuer: "Corizo",
-    year: "Certified",
-    icon: "🐍",
-  },
-  {
-    title: "Networking Internship & Training",
-    issuer: "Kaashiv InfoTech",
-    year: "Certified",
-    icon: "🌐",
-  },
-  {
-    title: "Power BI & SQL for Analytics",
-    issuer: "Self-Directed / Hands-on",
-    year: "Proficient",
-    icon: "🗄️",
-  },
+const CERTS = [
+  { title: "Business Analytics with Excel", issuer: "Simplilearn (SkillUp)", note: "Jun 2023" },
+  { title: "Data Science Training & Internship", issuer: "Corizo EdTech", note: "Sep 2025" },
+  { title: "Networking Internship & Training", issuer: "Kaashiv InfoTech", note: "Sep 2024" },
+  { title: "Power BI & SQL for Analytics", issuer: "Applied Projects", note: "Hands-on" },
 ];
+
+const CITATION_TEXT =
+  'Keerthi Prakash T. "Smart Daily Report Automation System Using AI." International Journal of Futuristic Multidisciplinary Research (IJFMR), Vol. 8, Issue 2, Mar–Apr 2026. Paper ID: 72819.';
 
 export default function ExperienceSection() {
+  const [copiedCitation, setCopiedCitation] = useState(false);
+
+  const handleCopyCitation = async () => {
+    try {
+      await navigator.clipboard.writeText(CITATION_TEXT);
+      setCopiedCitation(true);
+      window.setTimeout(() => setCopiedCitation(false), 1800);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
+
   return (
     <section id="experience" className="section">
       <div className="container">
         <div
+          className="exp-grid"
           style={{
             display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: "5rem",
+            gridTemplateColumns: "minmax(0, 1.05fr) minmax(0, 0.95fr)",
+            gap: "clamp(2.5rem, 5vw, 4rem)",
             alignItems: "start",
           }}
-          className="experience-grid"
         >
-          {/* Left — Timeline */}
-          <div>
-            <div className="section-label">Career Path</div>
-            <h2 className="section-title" style={{ marginBottom: "2.5rem" }}>
-              Experience &{" "}
-              <span className="gradient-text">Education</span>
+          {/* Left Timeline */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div className="section-eyebrow">Track Record</div>
+            <h2 className="section-title" style={{ marginBottom: "2.25rem" }}>
+              Experience &amp; <span className="text-accent-gradient">Education</span>
             </h2>
 
-            <div className="timeline">
-              {EXPERIENCE.map((item, i) => (
-                <div key={i} className="timeline-item">
-                  <div
-                    className="glass-card"
-                    style={{ padding: "1.5rem" }}
-                  >
-                    <div
-                      style={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "flex-start",
-                        marginBottom: "0.75rem",
-                        gap: "0.5rem",
-                      }}
-                    >
-                      <div>
+            <div style={{ position: "relative", paddingLeft: "1.65rem" }}>
+              {/* Vertical Rail */}
+              <div
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  left: "5px",
+                  top: "10px",
+                  bottom: "10px",
+                  width: "1px",
+                  background: "linear-gradient(180deg, rgba(56,189,248,0.5), rgba(255,255,255,0.08))",
+                }}
+              />
+
+              <div style={{ display: "flex", flexDirection: "column", gap: "1.15rem" }}>
+                {TIMELINE.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div key={item.title} style={{ position: "relative" }}>
+                      {/* Node Dot */}
+                      <span
+                        aria-hidden="true"
+                        style={{
+                          position: "absolute",
+                          left: "-1.65rem",
+                          top: "1.5rem",
+                          width: "11px",
+                          height: "11px",
+                          borderRadius: "50%",
+                          background: "#06090f",
+                          border: "2px solid #38bdf8",
+                          boxShadow: "0 0 10px rgba(56, 189, 248, 0.5)",
+                        }}
+                      />
+
+                      <div className="surface-card" style={{ padding: "1.4rem 1.5rem" }}>
                         <div
                           style={{
                             display: "flex",
-                            alignItems: "center",
-                            gap: "0.5rem",
-                            marginBottom: "0.25rem",
+                            justifyContent: "space-between",
+                            alignItems: "flex-start",
+                            gap: "0.75rem",
+                            flexWrap: "wrap",
+                            marginBottom: "0.7rem",
                           }}
                         >
-                          <span style={{ fontSize: "1.1rem" }}>{item.icon}</span>
-                          <h3
-                            style={{
-                              fontSize: "1rem",
-                              fontWeight: 700,
-                              color: "var(--fg-primary)",
-                            }}
-                          >
-                            {item.title}
-                          </h3>
+                          <div style={{ display: "flex", alignItems: "flex-start", gap: "0.65rem" }}>
+                            <div
+                              style={{
+                                width: "32px",
+                                height: "32px",
+                                borderRadius: "8px",
+                                background: "rgba(56, 189, 248, 0.1)",
+                                border: "1px solid rgba(56, 189, 248, 0.2)",
+                                color: "#38bdf8",
+                                display: "inline-flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                flexShrink: 0,
+                              }}
+                            >
+                              <Icon size={15} />
+                            </div>
+                            <div>
+                              <h3 style={{ margin: 0, fontSize: "0.98rem", fontWeight: 700, color: "#f8fafc" }}>
+                                {item.title}
+                              </h3>
+                              <div style={{ fontSize: "0.82rem", color: "#7dd3fc", fontWeight: 500, marginTop: "0.1rem" }}>
+                                {item.org}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div style={{ textAlign: "right" }}>
+                            <span className="badge badge-sky">{item.period}</span>
+                            <div style={{ fontSize: "0.72rem", color: "var(--fg-muted)", marginTop: "0.28rem" }}>
+                              {item.location}
+                            </div>
+                          </div>
                         </div>
-                        <p
-                          style={{
-                            fontSize: "0.875rem",
-                            color: "var(--accent-blue-bright)",
-                            fontWeight: 600,
-                          }}
-                        >
-                          {item.org}
+
+                        <p style={{ margin: "0 0 0.9rem", fontSize: "0.86rem", color: "var(--fg-secondary)", lineHeight: 1.65 }}>
+                          {item.description}
                         </p>
-                      </div>
-                      <div style={{ textAlign: "right", flexShrink: 0 }}>
-                        <div
-                          className="badge badge-blue"
-                          style={{ marginBottom: "0.25rem" }}
-                        >
-                          {item.period}
-                        </div>
-                        <div
-                          style={{
-                            fontSize: "0.75rem",
-                            color: "var(--fg-muted)",
-                          }}
-                        >
-                          {item.location}
+
+                        <div style={{ display: "flex", flexWrap: "wrap", gap: "0.38rem" }}>
+                          {item.tags.map((tag) => (
+                            <span key={tag} className="badge badge-neutral" style={{ fontSize: "0.68rem" }}>
+                              {tag}
+                            </span>
+                          ))}
                         </div>
                       </div>
                     </div>
-
-                    <p
-                      style={{
-                        fontSize: "0.875rem",
-                        color: "var(--fg-secondary)",
-                        lineHeight: 1.7,
-                        marginBottom: "1rem",
-                      }}
-                    >
-                      {item.description}
-                    </p>
-
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
-                      {item.skills.map((skill) => (
-                        <span key={skill} className="badge badge-blue" style={{ fontSize: "0.7rem" }}>
-                          {skill}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              ))}
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Right — Programs, Certifications + Research */}
-          <div>
+          {/* Right Column: Programs, Certs & Research */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            style={{ display: "flex", flexDirection: "column", gap: "2rem" }}
+          >
             {/* Training Programs */}
-            <div style={{ marginBottom: "2rem" }}>
-              <div className="section-label">Professional Training</div>
+            <div>
               <h3
                 style={{
-                  fontSize: "1.375rem",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "0.5rem",
+                  fontSize: "1.05rem",
                   fontWeight: 700,
-                  color: "var(--fg-primary)",
-                  marginBottom: "1.25rem",
+                  color: "#f8fafc",
+                  margin: "0 0 0.9rem",
                 }}
               >
-                Executive & Analytics Programs
+                <TrendingUp size={16} style={{ color: "#38bdf8" }} />
+                Executive &amp; Analytics Programs
               </h3>
-
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "1fr 1fr",
-                  gap: "0.75rem",
-                }}
-              >
-                {TRAINING_PROGRAMS.map((prog) => (
-                  <div
-                    key={prog.title}
-                    className="glass-card"
-                    style={{ padding: "1.25rem" }}
-                  >
-                    <span style={{ fontSize: "1.5rem", display: "block", marginBottom: "0.5rem" }}>
-                      {prog.icon}
-                    </span>
-                    <div
-                      style={{
-                        fontSize: "0.875rem",
-                        fontWeight: 600,
-                        color: "var(--fg-primary)",
-                        marginBottom: "0.25rem",
-                        lineHeight: 1.4,
-                      }}
-                    >
+              <div className="two-col-mini" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.75rem" }}>
+                {PROGRAMS.map((prog) => (
+                  <div key={prog.title} className="surface-card" style={{ padding: "1.15rem 1.2rem" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem", marginBottom: "0.45rem" }}>
+                      <span className="badge badge-emerald" style={{ fontSize: "0.64rem" }}>{prog.status}</span>
+                      <span style={{ fontSize: "0.7rem", color: "var(--fg-muted)" }}>{prog.meta}</span>
+                    </div>
+                    <div style={{ fontSize: "0.88rem", fontWeight: 600, color: "#f1f5f9", marginBottom: "0.2rem" }}>
                       {prog.title}
                     </div>
-                    <div style={{ fontSize: "0.75rem", color: "var(--fg-muted)" }}>
-                      {prog.issuer}
-                    </div>
-                    <div style={{ display: "flex", gap: "0.5rem", marginTop: "0.5rem", alignItems: "center" }}>
-                      <span className="badge badge-cyan" style={{ fontSize: "0.65rem" }}>
-                        {prog.status}
-                      </span>
-                      <span style={{ fontSize: "0.7rem", color: "var(--fg-muted)" }}>
-                        {prog.duration}
-                      </span>
-                    </div>
+                    <div style={{ fontSize: "0.76rem", color: "var(--fg-secondary)" }}>{prog.issuer}</div>
                   </div>
                 ))}
               </div>
             </div>
 
             {/* Certifications */}
-            <div style={{ marginBottom: "2.5rem" }}>
-              <div className="section-label">Credentials</div>
+            <div>
               <h3
                 style={{
-                  fontSize: "1.375rem",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "0.5rem",
+                  fontSize: "1.05rem",
                   fontWeight: 700,
-                  color: "var(--fg-primary)",
-                  marginBottom: "1.25rem",
+                  color: "#f8fafc",
+                  margin: "0 0 0.9rem",
                 }}
               >
+                <Award size={16} style={{ color: "#38bdf8" }} />
                 Certifications
               </h3>
-
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "1fr 1fr",
-                  gap: "0.75rem",
-                }}
-              >
-                {CERTIFICATIONS.map((cert) => (
-                  <div
-                    key={cert.title}
-                    className="glass-card"
-                    style={{ padding: "1.25rem" }}
-                  >
-                    <span style={{ fontSize: "1.5rem", display: "block", marginBottom: "0.5rem" }}>
-                      {cert.icon}
-                    </span>
-                    <div
-                      style={{
-                        fontSize: "0.875rem",
-                        fontWeight: 600,
-                        color: "var(--fg-primary)",
-                        marginBottom: "0.25rem",
-                        lineHeight: 1.4,
-                      }}
-                    >
+              <div className="two-col-mini" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.75rem" }}>
+                {CERTS.map((cert) => (
+                  <div key={cert.title} className="surface-card" style={{ padding: "1.1rem 1.2rem" }}>
+                    <div style={{ fontSize: "0.85rem", fontWeight: 600, color: "#f1f5f9", lineHeight: 1.4, marginBottom: "0.25rem" }}>
                       {cert.title}
                     </div>
-                    <div style={{ fontSize: "0.75rem", color: "var(--fg-muted)" }}>
-                      {cert.issuer}
-                    </div>
-                    <div style={{ fontSize: "0.7rem", color: "var(--accent-blue-bright)", marginTop: "0.25rem" }}>
-                      {cert.year}
+                    <div style={{ fontSize: "0.75rem", color: "var(--fg-secondary)" }}>{cert.issuer}</div>
+                    <div style={{ fontSize: "0.7rem", color: "#7dd3fc", marginTop: "0.4rem", fontFamily: "var(--font-mono), monospace" }}>
+                      {cert.note}
                     </div>
                   </div>
                 ))}
@@ -302,87 +281,79 @@ export default function ExperienceSection() {
 
             {/* Research Publication */}
             <div>
-              <div className="section-label">Research Publication</div>
               <h3
                 style={{
-                  fontSize: "1.375rem",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "0.5rem",
+                  fontSize: "1.05rem",
                   fontWeight: 700,
-                  color: "var(--fg-primary)",
-                  marginBottom: "1.25rem",
+                  color: "#f8fafc",
+                  margin: "0 0 0.9rem",
                 }}
               >
-                Published Paper
+                <FileText size={16} style={{ color: "#a5b4fc" }} />
+                Published Research
               </h3>
 
               <div
-                className="glass-card"
+                className="surface-card"
                 style={{
-                  padding: "1.75rem",
-                  borderColor: "rgba(167,139,250,0.2)",
-                  background: "rgba(167,139,250,0.04)",
+                  padding: "1.45rem 1.55rem",
+                  borderColor: "rgba(129, 140, 248, 0.28)",
+                  background: "linear-gradient(180deg, rgba(129, 140, 248, 0.08) 0%, rgba(13, 19, 30, 0.78) 100%)",
                 }}
               >
+                <h4 style={{ margin: "0 0 0.35rem", fontSize: "1.02rem", fontWeight: 700, color: "#ffffff", lineHeight: 1.38 }}>
+                  Smart Daily Report Automation System Using AI
+                </h4>
                 <div
                   style={{
-                    display: "flex",
-                    gap: "0.75rem",
-                    alignItems: "flex-start",
-                    marginBottom: "1rem",
+                    fontFamily: "var(--font-mono), monospace",
+                    fontSize: "0.72rem",
+                    color: "#a5b4fc",
+                    marginBottom: "0.75rem",
                   }}
                 >
-                  <span style={{ fontSize: "1.5rem" }}>📄</span>
-                  <div>
-                    <h4
-                      style={{
-                        fontSize: "1rem",
-                        fontWeight: 700,
-                        color: "var(--fg-primary)",
-                        marginBottom: "0.35rem",
-                        lineHeight: 1.4,
-                      }}
-                    >
-                      Smart Daily Report Automation System Using AI
-                    </h4>
-                    <p
-                      style={{
-                        fontSize: "0.75rem",
-                        color: "var(--accent-cyan)",
-                        marginBottom: "0.5rem",
-                        fontFamily: "var(--font-mono)",
-                      }}
-                    >
-                      IJFMR, Vol. 8 Issue 2, Mar-Apr 2026 · Paper ID: 72819
-                    </p>
-                    <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
-                      <span className="badge badge-purple" style={{ fontSize: "0.7rem" }}>IJFMR Published</span>
-                      <span className="badge badge-purple" style={{ fontSize: "0.7rem" }}>NLP & AI</span>
-                      <span className="badge badge-purple" style={{ fontSize: "0.7rem" }}>70%+ Turnaround Cut</span>
-                    </div>
-                  </div>
+                  IJFMR · Vol. 8 Issue 2 · Mar–Apr 2026 · Paper ID: 72819
                 </div>
 
-                <p
-                  style={{
-                    fontSize: "0.875rem",
-                    color: "var(--fg-secondary)",
-                    lineHeight: 1.75,
-                  }}
-                >
-                  Published research investigating automated data pipelines with Python, Pandas,
-                  KPI tracking, anomaly detection, and NLP-driven executive summaries. Successfully
-                  reduced reporting turnaround by 70%+ and automated 2–3 hours of repetitive daily work.
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem", marginBottom: "0.95rem" }}>
+                  <span className="badge badge-indigo">IJFMR Published</span>
+                  <span className="badge badge-indigo">NLP &amp; Python</span>
+                  <span className="badge badge-emerald">70%+ Time Saved</span>
+                </div>
+
+                <p style={{ margin: "0 0 1.1rem", fontSize: "0.85rem", color: "var(--fg-secondary)", lineHeight: 1.68 }}>
+                  Investigates automated business reporting pipelines using Python, Pandas, KPI
+                  tracking, anomaly detection, and NLP-driven executive summaries — reducing daily
+                  reporting turnaround by over 70% and automating 2–3 hours of manual effort.
                 </p>
+
+                <button
+                  type="button"
+                  onClick={handleCopyCitation}
+                  className="btn-secondary"
+                  style={{ padding: "0.42rem 0.9rem", fontSize: "0.76rem" }}
+                >
+                  {copiedCitation ? <Check size={13} /> : <Copy size={13} />}
+                  <span>{copiedCitation ? "Citation Copied" : "Copy Citation"}</span>
+                </button>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
 
       <style>{`
-        @media (max-width: 768px) {
-          .experience-grid {
+        @media (max-width: 920px) {
+          .exp-grid {
             grid-template-columns: 1fr !important;
-            gap: 3rem !important;
+          }
+        }
+        @media (max-width: 520px) {
+          .two-col-mini {
+            grid-template-columns: 1fr !important;
           }
         }
       `}</style>

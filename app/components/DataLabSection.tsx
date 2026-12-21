@@ -1,375 +1,816 @@
 "use client";
-import { useState } from "react";
 
-const QUERIES = [
+import { useState, type ReactNode } from "react";
+import { motion } from "framer-motion";
+import {
+  BarChart,
+  Bar,
+  CartesianGrid,
+  Cell,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
+import {
+  BarChart2,
+  Check,
+  Copy,
+  Download,
+  Lightbulb,
+  Play,
+  Table2,
+  Columns2,
+} from "lucide-react";
+
+type ViewMode = "split" | "table" | "chart";
+
+interface QueryDef {
+  id: string;
+  label: string;
+  sql: string;
+  latency: string;
+  columns: { key: string; label: string; align?: "left" | "right" }[];
+  rows: Record<string, string | number>[];
+  chartData: { name: string; value: number; secondary?: number; status?: string }[];
+  chartLabel: string;
+  secondaryLabel?: string;
+  insight: string;
+}
+
+const QUERIES: QueryDef[] = [
   {
-    id: "top_spenders",
-    label: "Category Aggregations",
-    sql: `-- 01. Monthly category breakdown with % contribution
-SELECT 
-    category,
-    COUNT(*) AS total_txns,
-    SUM(amount) AS total_spent,
-    ROUND(AVG(amount), 2) AS avg_txn_value,
-    ROUND(SUM(amount) * 100.0 / SUM(SUM(amount)) OVER(), 1) AS pct_of_total
+    id: "top_categories",
+    label: "Category Share",
+    sql: `-- Monthly spending breakdown with % share
+SELECT
+  category,
+  COUNT(*) AS txns,
+  SUM(amount) AS spent,
+  ROUND(
+    SUM(amount) * 100.0
+    / SUM(SUM(amount)) OVER (), 1
+  ) AS pct_share
 FROM expenses
-WHERE transaction_date >= DATE_TRUNC('month', CURRENT_DATE)
+WHERE month = 'Oct 2026'
 GROUP BY category
-ORDER BY total_spent DESC
+ORDER BY spent DESC
 LIMIT 5;`,
-    executionTime: "11.4 ms",
-    rowsCount: 5,
-    columns: ["category", "total_txns", "total_spent", "avg_txn_value", "pct_of_total"],
-    rows: [
-      ["Food & Dining", 42, 18450, 439.29, 28.5],
-      ["Transportation", 28, 12300, 439.29, 19.0],
-      ["Shopping", 15, 9800, 653.33, 15.1],
-      ["Utilities", 6, 7200, 1200.00, 11.1],
-      ["Entertainment", 11, 5600, 509.09, 8.6],
+    latency: "11.4 ms",
+    columns: [
+      { key: "category", label: "Category", align: "left" },
+      { key: "txns", label: "Txns", align: "right" },
+      { key: "spent", label: "Spent (₹)", align: "right" },
+      { key: "pct_share", label: "Share %", align: "right" },
     ],
+    rows: [
+      { category: "Food & Dining", txns: 42, spent: 18450, pct_share: 34.6 },
+      { category: "Transport", txns: 28, spent: 12300, pct_share: 23.1 },
+      { category: "Shopping", txns: 15, spent: 9800, pct_share: 18.4 },
+      { category: "Utilities", txns: 6, spent: 7200, pct_share: 13.5 },
+      { category: "Entertainment", txns: 11, spent: 5600, pct_share: 10.5 },
+    ],
+    chartData: [
+      { name: "Food", value: 18450 },
+      { name: "Transit", value: 12300 },
+      { name: "Shop", value: 9800 },
+      { name: "Util", value: 7200 },
+      { name: "Fun", value: 5600 },
+    ],
+    chartLabel: "Spend (₹)",
     insight:
-      "Discretionary Food & Dining accounts for 28.5% of monthly cash outflow. Transportation follows at 19%. Recommended action: Establish a ₹15,000 threshold alert on dining transactions.",
+      "Food & Dining represents 34.6% of the top-5 monthly spend (₹18,450 across 42 transactions). Introducing a ₹15,000 dining cap could trim discretionary outflow by ~₹3,450/month.",
   },
   {
     id: "cash_flow",
-    label: "Net Cash-Flow Variance",
-    sql: `-- 02. Six-month rolling cash-flow & deficit detection
-SELECT 
-    TO_CHAR(transaction_date, 'Mon YYYY') AS billing_cycle,
-    SUM(CASE WHEN txn_type = 'INCOME' THEN amount ELSE 0 END) AS total_inflow,
-    SUM(CASE WHEN txn_type = 'EXPENSE' THEN amount ELSE 0 END) AS total_outflow,
-    SUM(CASE WHEN txn_type = 'INCOME' THEN amount ELSE -amount END) AS net_balance
+    label: "6-Month Cash Flow",
+    sql: `-- Rolling 6-month income vs outflow
+SELECT
+  TO_CHAR(txn_date, 'Mon YY') AS month,
+  SUM(CASE WHEN type = 'IN' THEN amount ELSE 0 END) AS inflow,
+  SUM(CASE WHEN type = 'OUT' THEN amount ELSE 0 END) AS outflow,
+  SUM(CASE WHEN type = 'IN' THEN amount ELSE -amount END) AS net
 FROM transactions
-WHERE transaction_date >= CURRENT_DATE - INTERVAL '6 months'
-GROUP BY DATE_TRUNC('month', transaction_date), TO_CHAR(transaction_date, 'Mon YYYY')
-ORDER BY DATE_TRUNC('month', transaction_date) DESC;`,
-    executionTime: "18.2 ms",
-    rowsCount: 6,
-    columns: ["billing_cycle", "total_inflow", "total_outflow", "net_balance"],
-    rows: [
-      ["Oct 2026", 65000, 74900, -9900],
-      ["Sep 2026", 68000, 49800, 18200],
-      ["Aug 2026", 65000, 61200, 3800],
-      ["Jul 2026", 72000, 55400, 16600],
-      ["Jun 2026", 65000, 52100, 12900],
-      ["May 2026", 65000, 48200, 16800],
+WHERE txn_date >= DATE '2026-05-01'
+GROUP BY DATE_TRUNC('month', txn_date), month
+ORDER BY DATE_TRUNC('month', txn_date);`,
+    latency: "16.8 ms",
+    columns: [
+      { key: "month", label: "Month", align: "left" },
+      { key: "inflow", label: "Inflow (₹)", align: "right" },
+      { key: "outflow", label: "Outflow (₹)", align: "right" },
+      { key: "net", label: "Net (₹)", align: "right" },
     ],
+    rows: [
+      { month: "May 26", inflow: 65000, outflow: 48200, net: 16800 },
+      { month: "Jun 26", inflow: 65000, outflow: 52100, net: 12900 },
+      { month: "Jul 26", inflow: 72000, outflow: 55400, net: 16600 },
+      { month: "Aug 26", inflow: 65000, outflow: 61200, net: 3800 },
+      { month: "Sep 26", inflow: 68000, outflow: 49800, net: 18200 },
+      { month: "Oct 26", inflow: 65000, outflow: 74900, net: -9900 },
+    ],
+    chartData: [
+      { name: "May", value: 65000, secondary: 48200 },
+      { name: "Jun", value: 65000, secondary: 52100 },
+      { name: "Jul", value: 72000, secondary: 55400 },
+      { name: "Aug", value: 65000, secondary: 61200 },
+      { name: "Sep", value: 68000, secondary: 49800 },
+      { name: "Oct", value: 65000, secondary: 74900 },
+    ],
+    chartLabel: "Inflow (₹)",
+    secondaryLabel: "Outflow (₹)",
     insight:
-      "Oct 2026 registered the primary deficit (-₹9,900) across the 6-month evaluation horizon. Inflow averages ₹66,666/mo with average net savings yield of ₹9,566/mo.",
+      "October 2026 shows the only net deficit (-₹9,900) in the 6-month window, driven by a ₹25.1K outflow spike over September. Average monthly surplus across the period sits at ₹9,733.",
   },
   {
     id: "budget_variance",
-    label: "Budget Overrun Detection",
-    sql: `-- 03. Identifying budget breach categories with conditional alerting
-SELECT 
-    b.category,
-    b.allocated_budget,
-    COALESCE(SUM(e.amount), 0) AS actual_spent,
-    b.allocated_budget - COALESCE(SUM(e.amount), 0) AS variance,
-    CASE 
-        WHEN COALESCE(SUM(e.amount), 0) > b.allocated_budget THEN 'OVERRUN'
-        WHEN COALESCE(SUM(e.amount), 0) >= b.allocated_budget * 0.9 THEN 'WARNING'
-        ELSE 'OPTIMAL'
-    END AS risk_tier
+    label: "Budget vs Actual",
+    sql: `-- Budget overrun detection with risk tier
+SELECT
+  b.category,
+  b.budget_amt AS budget,
+  COALESCE(SUM(e.amount), 0) AS actual,
+  ROUND(COALESCE(SUM(e.amount), 0) * 100.0
+    / NULLIF(b.budget_amt, 0), 0) AS util_pct,
+  CASE
+    WHEN COALESCE(SUM(e.amount), 0) > b.budget_amt
+      THEN 'OVER'
+    WHEN COALESCE(SUM(e.amount), 0) >= b.budget_amt * 0.9
+      THEN 'NEAR'
+    ELSE 'OK'
+  END AS status
 FROM budgets b
-LEFT JOIN expenses e ON e.category = b.category AND DATE_TRUNC('month', e.transaction_date) = DATE_TRUNC('month', CURRENT_DATE)
-GROUP BY b.category, b.allocated_budget
-ORDER BY variance ASC;`,
-    executionTime: "14.7 ms",
-    rowsCount: 5,
-    columns: ["category", "allocated_budget", "actual_spent", "variance", "risk_tier"],
-    rows: [
-      ["Food & Dining", 15000, 18450, -3450, "OVERRUN"],
-      ["Shopping", 8000, 9800, -1800, "OVERRUN"],
-      ["Entertainment", 5000, 5600, -600, "OVERRUN"],
-      ["Transportation", 14000, 12300, 1700, "WARNING"],
-      ["Healthcare", 5000, 4200, 800, "OPTIMAL"],
+LEFT JOIN expenses e
+  ON e.category = b.category
+GROUP BY b.category, b.budget_amt
+ORDER BY util_pct DESC;`,
+    latency: "14.2 ms",
+    columns: [
+      { key: "category", label: "Category", align: "left" },
+      { key: "budget", label: "Budget", align: "right" },
+      { key: "actual", label: "Actual", align: "right" },
+      { key: "util_pct", label: "Util %", align: "right" },
+      { key: "status", label: "Status", align: "right" },
     ],
+    rows: [
+      { category: "Food", budget: 15000, actual: 18450, util_pct: 123, status: "OVER" },
+      { category: "Shopping", budget: 8000, actual: 9800, util_pct: 123, status: "OVER" },
+      { category: "Fun", budget: 5000, actual: 5600, util_pct: 112, status: "OVER" },
+      { category: "Transport", budget: 14000, actual: 12300, util_pct: 88, status: "NEAR" },
+      { category: "Health", budget: 5000, actual: 4200, util_pct: 84, status: "OK" },
+    ],
+    chartData: [
+      { name: "Food", value: 123, status: "OVER" },
+      { name: "Shop", value: 123, status: "OVER" },
+      { name: "Fun", value: 112, status: "OVER" },
+      { name: "Transit", value: 88, status: "NEAR" },
+      { name: "Health", value: 84, status: "OK" },
+    ],
+    chartLabel: "Utilization %",
     insight:
-      "Three functional categories breached monthly allocations. Total capital overrun amounts to -₹5,850. Auto-budget throttle triggers required on credit card authorizations.",
+      "Three categories exceeded their monthly caps (Food, Shopping, Fun) for a combined overrun of ₹5,850. Setting automated threshold alerts at 90% utilization flags drift before month-end.",
   },
 ];
 
+const SQL_KEYWORDS = new Set([
+  "SELECT", "FROM", "WHERE", "GROUP", "BY", "ORDER", "LIMIT", "AS",
+  "LEFT", "JOIN", "ON", "AND", "OR", "CASE", "WHEN", "THEN", "ELSE",
+  "END", "DESC", "ASC", "DATE",
+]);
+
+const SQL_FUNCTIONS = new Set([
+  "COUNT", "SUM", "ROUND", "OVER", "TO_CHAR", "DATE_TRUNC", "COALESCE", "NULLIF",
+]);
+
+function highlightSqlLine(line: string, lineIdx: number): ReactNode {
+  if (line.trim().startsWith("--")) {
+    return (
+      <span key={lineIdx} style={{ color: "#64748b", fontStyle: "italic" }}>
+        {line}
+      </span>
+    );
+  }
+
+  const tokens = line.split(/(\s+|'[^']*'|[(),;.*\/\-+=<>]+)/g);
+  return (
+    <span key={lineIdx}>
+      {tokens.map((tok, i) => {
+        if (!tok) return null;
+        if (tok.startsWith("'") && tok.endsWith("'")) {
+          return (
+            <span key={i} style={{ color: "#6ee7b7" }}>
+              {tok}
+            </span>
+          );
+        }
+        const upper = tok.toUpperCase();
+        if (SQL_KEYWORDS.has(upper)) {
+          return (
+            <span key={i} style={{ color: "#7dd3fc", fontWeight: 600 }}>
+              {tok}
+            </span>
+          );
+        }
+        if (SQL_FUNCTIONS.has(upper)) {
+          return (
+            <span key={i} style={{ color: "#a5b4fc" }}>
+              {tok}
+            </span>
+          );
+        }
+        if (/^\d+(\.\d+)?$/.test(tok)) {
+          return (
+            <span key={i} style={{ color: "#fcd34d" }}>
+              {tok}
+            </span>
+          );
+        }
+        return (
+          <span key={i} style={{ color: "#e2e8f0" }}>
+            {tok}
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
+function escapeCsvCell(val: string | number): string {
+  const str = String(val);
+  const formulaSafe = /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
+  if (formulaSafe.includes(",") || formulaSafe.includes('"') || formulaSafe.includes("\n")) {
+    return `"${formulaSafe.replace(/"/g, '""')}"`;
+  }
+  return formulaSafe;
+}
+
 export default function DataLabSection() {
   const [activeIdx, setActiveIdx] = useState(0);
-  const [executing, setExecuting] = useState(false);
+  const [viewMode, setViewMode] = useState<ViewMode>("split");
+  const [running, setRunning] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const activeQuery = QUERIES[activeIdx];
+  const q = QUERIES[activeIdx];
 
-  const handleExecute = () => {
-    setExecuting(true);
-    setTimeout(() => {
-      setExecuting(false);
-    }, 600);
+  const handleRun = () => {
+    setRunning(true);
+    window.setTimeout(() => setRunning(false), 420);
   };
 
-  const downloadCSV = () => {
-    const headers = activeQuery.columns.join(",");
-    const rows = activeQuery.rows.map((r) => r.join(",")).join("\n");
-    const blob = new Blob([`${headers}\n${rows}`], { type: "text/csv;charset=utf-8;" });
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(q.sql);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    } catch {
+      // Ignore clipboard failures on restricted contexts
+    }
+  };
+
+  const handleExportCsv = () => {
+    const header = q.columns.map((c) => escapeCsvCell(c.key)).join(",");
+    const body = q.rows
+      .map((row) => q.columns.map((c) => escapeCsvCell(row[c.key])).join(","))
+      .join("\n");
+    const blob = new Blob([`${header}\n${body}`], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.setAttribute("download", `${activeQuery.id}_results.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${q.id}_demo.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
   };
 
-  const copySQL = () => {
-    navigator.clipboard.writeText(activeQuery.sql);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
+  const barColorForStatus = (status?: string) => {
+    if (status === "OVER") return "#f43f5e";
+    if (status === "NEAR") return "#f59e0b";
+    if (status === "OK") return "#10b981";
+    return "#38bdf8";
   };
 
   return (
     <section id="datalab" className="section">
       <div className="container">
-        <div style={{ marginBottom: "3rem" }}>
-          <div className="section-label">Interactive SQL Workspace</div>
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          style={{ marginBottom: "2.25rem" }}
+        >
+          <div className="section-eyebrow">Interactive Demo</div>
           <h2 className="section-title">
-            Enterprise <span className="text-gradient">Data Studio</span>
+            SQL <span className="text-accent-gradient">Data Studio</span>
           </h2>
           <p className="section-subtitle">
-            Experience real-world SQL analysis pipelines. Select analytical queries, execute the engine, examine performance telemetry, and export query results to CSV.
+            Explore real PostgreSQL-style queries paired with live interactive charts, business
+            insights, Copy SQL, and safe CSV export. All records are simulated for demonstration.
           </p>
-        </div>
+        </motion.div>
 
-        {/* Studio Window Frame */}
-        <div
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           style={{
-            background: "#050B18",
-            border: "1px solid rgba(255, 255, 255, 0.12)",
             borderRadius: "18px",
-            boxShadow: "0 25px 60px -15px rgba(0, 0, 0, 0.9), 0 0 35px rgba(59, 130, 246, 0.15)",
+            background: "#090d16",
+            border: "1px solid var(--border-default)",
+            boxShadow: "var(--shadow-lg)",
             overflow: "hidden",
           }}
         >
-          {/* Top Window Chrome Bar */}
+          {/* Toolbar */}
           <div
             style={{
-              padding: "0.75rem 1.25rem",
-              background: "rgba(255, 255, 255, 0.03)",
-              borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
               display: "flex",
+              flexWrap: "wrap",
               alignItems: "center",
               justifyContent: "space-between",
-              flexWrap: "wrap",
               gap: "0.75rem",
+              padding: "0.8rem 1.15rem",
+              background: "rgba(255, 255, 255, 0.025)",
+              borderBottom: "1px solid var(--border-subtle)",
             }}
           >
-            {/* Tab Switches */}
-            <div style={{ display: "flex", gap: "0.5rem" }}>
-              {QUERIES.map((q, idx) => (
-                <button
-                  key={q.id}
-                  onClick={() => setActiveIdx(idx)}
-                  style={{
-                    padding: "0.4rem 0.85rem",
-                    borderRadius: "8px",
-                    border: "none",
-                    background: activeIdx === idx ? "rgba(59, 130, 246, 0.2)" : "rgba(255, 255, 255, 0.03)",
-                    color: activeIdx === idx ? "#60A5FA" : "#94A3B8",
-                    fontSize: "0.775rem",
-                    fontWeight: 600,
-                    cursor: "pointer",
-                    borderBottom: activeIdx === idx ? "2px solid #3B82F6" : "2px solid transparent",
-                    transition: "all 0.15s ease",
-                  }}
-                >
-                  {q.label}
-                </button>
-              ))}
+            {/* Query Tabs */}
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.35rem" }}>
+              {QUERIES.map((item, idx) => {
+                const active = activeIdx === idx;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setActiveIdx(idx)}
+                    style={{
+                      padding: "0.38rem 0.78rem",
+                      borderRadius: "8px",
+                      border: active
+                        ? "1px solid rgba(56, 189, 248, 0.35)"
+                        : "1px solid transparent",
+                      background: active ? "rgba(56, 189, 248, 0.14)" : "transparent",
+                      color: active ? "#7dd3fc" : "var(--fg-secondary)",
+                      fontSize: "0.78rem",
+                      fontWeight: 600,
+                      cursor: "pointer",
+                      transition: "all 0.15s ease",
+                    }}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
             </div>
 
-            {/* Run Button, Engine Indicator & Export */}
-            <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+            {/* Right Controls */}
+            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.45rem" }}>
               <button
-                onClick={copySQL}
-                style={{
-                  padding: "0.4rem 0.75rem",
-                  borderRadius: "6px",
-                  background: "rgba(255, 255, 255, 0.04)",
-                  border: "1px solid rgba(255, 255, 255, 0.1)",
-                  color: "#94A3B8",
-                  fontSize: "0.75rem",
-                  cursor: "pointer",
-                }}
+                type="button"
+                onClick={handleCopy}
+                className="studio-btn"
+                title="Copy SQL query"
               >
-                {copied ? "✓ Copied" : "Copy SQL"}
+                {copied ? <Check size={13} /> : <Copy size={13} />}
+                <span>{copied ? "Copied" : "Copy SQL"}</span>
               </button>
-
               <button
-                onClick={downloadCSV}
-                style={{
-                  padding: "0.4rem 0.75rem",
-                  borderRadius: "6px",
-                  background: "rgba(255, 255, 255, 0.04)",
-                  border: "1px solid rgba(255, 255, 255, 0.1)",
-                  color: "#38BDF8",
-                  fontSize: "0.75rem",
-                  cursor: "pointer",
-                }}
+                type="button"
+                onClick={handleExportCsv}
+                className="studio-btn"
+                title="Download results as CSV"
               >
-                Export CSV ↓
+                <Download size={13} />
+                <span>CSV</span>
               </button>
-
               <button
-                onClick={handleExecute}
-                disabled={executing}
-                className="linear-btn-primary"
-                style={{ padding: "0.45rem 1.15rem", fontSize: "0.8rem" }}
+                type="button"
+                onClick={handleRun}
+                disabled={running}
+                className="btn-accent"
+                style={{ padding: "0.42rem 0.95rem", fontSize: "0.78rem" }}
               >
-                {executing ? "Running..." : "▶ Run Query"}
+                <Play size={12} fill="currentColor" />
+                <span>{running ? "Running..." : "Run Query"}</span>
               </button>
             </div>
           </div>
 
-          {/* Main Workspace Split: Code & Results */}
+          {/* Workspace Split: SQL Editor (left) + Output (right) */}
           <div
+            className="studio-workspace"
             style={{
               display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              minHeight: "340px",
+              gridTemplateColumns: "minmax(0, 0.92fr) minmax(0, 1.08fr)",
             }}
-            className="datalab-split"
           >
-            {/* Left: Code Editor */}
+            {/* SQL Editor */}
             <div
               style={{
                 padding: "1.25rem",
-                background: "#030712",
-                borderRight: "1px solid rgba(255, 255, 255, 0.08)",
-                overflowX: "auto",
+                background: "#05080f",
+                borderRight: "1px solid var(--border-subtle)",
+                minWidth: 0,
               }}
             >
-              <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "0.75rem", fontSize: "0.7rem", color: "#64748B", fontFamily: "monospace" }}>
-                <span>SQL QUERY EDITOR &bull; PostgreSQL 16</span>
-                <span>UTF-8</span>
-              </div>
-              <pre
-                style={{
-                  fontFamily: "var(--font-mono), monospace",
-                  fontSize: "0.825rem",
-                  color: "#93C5FD",
-                  lineHeight: 1.7,
-                  whiteSpace: "pre-wrap",
-                }}
-              >
-                {activeQuery.sql}
-              </pre>
-            </div>
-
-            {/* Right: Results Grid & Telemetry */}
-            <div style={{ padding: "1.25rem", background: "#050B18", display: "flex", flexDirection: "column" }}>
-              {/* Telemetry Bar */}
               <div
                 style={{
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
-                  marginBottom: "1rem",
-                  paddingBottom: "0.5rem",
-                  borderBottom: "1px solid rgba(255, 255, 255, 0.06)",
-                  fontSize: "0.72rem",
-                  color: "#94A3B8",
-                  fontFamily: "monospace",
+                  fontFamily: "var(--font-mono), monospace",
+                  fontSize: "0.68rem",
+                  color: "var(--fg-muted)",
+                  marginBottom: "0.85rem",
                 }}
               >
-                <span>STATUS: <b style={{ color: "#34D399" }}>200 OK</b></span>
-                <span>LATENCY: <b style={{ color: "#38BDF8" }}>{activeQuery.executionTime}</b></span>
-                <span>ROWS: <b style={{ color: "#FFFFFF" }}>{activeQuery.rowsCount}</b></span>
+                <span>analytics.sql · PostgreSQL 16</span>
+                <span style={{ color: "#34d399" }}>● READY</span>
               </div>
-
-              {/* Table or Loading State */}
-              <div style={{ flex: 1, overflowX: "auto" }}>
-                {executing ? (
-                  <div style={{ height: "180px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "0.75rem" }}>
-                    <div style={{ width: 28, height: 28, borderRadius: "50%", border: "3px solid rgba(59,130,246,0.2)", borderTop: "3px solid #3B82F6", animation: "spin 0.8s linear infinite" }} />
-                    <span style={{ fontSize: "0.8rem", color: "#64748B" }}>Scanning index &amp; aggregating partitions...</span>
+              <pre
+                style={{
+                  margin: 0,
+                  overflowX: "auto",
+                  fontFamily: "var(--font-mono), monospace",
+                  fontSize: "0.78rem",
+                  lineHeight: 1.72,
+                  color: "#e2e8f0",
+                }}
+              >
+                {q.sql.split("\n").map((line, i) => (
+                  <div key={i} style={{ display: "flex", gap: "0.9rem" }}>
+                    <span
+                      style={{
+                        color: "#3f4b5e",
+                        userSelect: "none",
+                        minWidth: "18px",
+                        textAlign: "right",
+                        fontVariantNumeric: "tabular-nums",
+                      }}
+                    >
+                      {i + 1}
+                    </span>
+                    <span style={{ whiteSpace: "pre" }}>{highlightSqlLine(line, i)}</span>
                   </div>
-                ) : (
-                  <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "var(--font-mono), monospace", fontSize: "0.775rem" }}>
-                    <thead>
-                      <tr>
-                        {activeQuery.columns.map((col) => (
-                          <th
-                            key={col}
-                            style={{
-                              textAlign: "left",
-                              padding: "0.5rem 0.65rem",
-                              color: "#60A5FA",
-                              borderBottom: "1px solid rgba(255, 255, 255, 0.1)",
-                              fontWeight: 600,
-                              textTransform: "uppercase",
-                              fontSize: "0.68rem",
-                              letterSpacing: "0.04em",
-                            }}
-                          >
-                            {col}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {activeQuery.rows.map((row, rIdx) => (
-                        <tr key={rIdx} style={{ background: rIdx % 2 === 0 ? "transparent" : "rgba(255, 255, 255, 0.02)" }}>
-                          {row.map((cell, cIdx) => (
-                            <td
-                              key={cIdx}
-                              style={{
-                                padding: "0.45rem 0.65rem",
-                                color: cell === "OVERRUN" ? "#EF4444" : cell === "WARNING" ? "#F59E0B" : cell === "OPTIMAL" ? "#10B981" : "#E2E8F0",
-                                borderBottom: "1px solid rgba(255, 255, 255, 0.03)",
-                              }}
-                            >
-                              {typeof cell === "number" ? cell.toLocaleString() : cell}
-                            </td>
-                          ))}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                )}
-              </div>
+                ))}
+              </pre>
+            </div>
 
-              {/* Analytical Insight Pill */}
+            {/* Output Pane */}
+            <div
+              style={{
+                padding: "1.25rem",
+                display: "flex",
+                flexDirection: "column",
+                gap: "1rem",
+                minWidth: 0,
+                background: "#0a0f1a",
+              }}
+            >
+              {/* Status + View Mode Switch */}
               <div
                 style={{
-                  marginTop: "1rem",
-                  padding: "0.85rem 1rem",
-                  borderRadius: "10px",
-                  background: "rgba(59, 130, 246, 0.08)",
-                  border: "1px solid rgba(59, 130, 246, 0.2)",
+                  display: "flex",
+                  flexWrap: "wrap",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: "0.5rem",
+                }}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "0.9rem",
+                    fontFamily: "var(--font-mono), monospace",
+                    fontSize: "0.7rem",
+                    color: "var(--fg-muted)",
+                  }}
+                >
+                  <span>
+                    <strong style={{ color: "#34d399" }}>{q.rows.length}</strong> rows
+                  </span>
+                  <span>
+                    <strong style={{ color: "#7dd3fc" }}>{q.latency}</strong> simulated
+                  </span>
+                </div>
+
+                <div
+                  style={{
+                    display: "inline-flex",
+                    gap: "2px",
+                    padding: "2px",
+                    borderRadius: "7px",
+                    background: "rgba(255,255,255,0.04)",
+                    border: "1px solid var(--border-subtle)",
+                  }}
+                >
+                  {(
+                    [
+                      { id: "split", icon: Columns2, label: "Both" },
+                      { id: "table", icon: Table2, label: "Table" },
+                      { id: "chart", icon: BarChart2, label: "Chart" },
+                    ] as const
+                  ).map((m) => {
+                    const Icon = m.icon;
+                    const active = viewMode === m.id;
+                    return (
+                      <button
+                        key={m.id}
+                        type="button"
+                        onClick={() => setViewMode(m.id)}
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: "0.3rem",
+                          padding: "0.24rem 0.55rem",
+                          borderRadius: "5px",
+                          border: "none",
+                          fontSize: "0.7rem",
+                          fontWeight: 600,
+                          cursor: "pointer",
+                          background: active ? "rgba(255,255,255,0.12)" : "transparent",
+                          color: active ? "#f8fafc" : "var(--fg-muted)",
+                        }}
+                      >
+                        <Icon size={12} />
+                        <span>{m.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Loading State */}
+              {running ? (
+                <div
+                  style={{
+                    height: "240px",
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: "0.65rem",
+                    color: "var(--fg-muted)",
+                    fontSize: "0.8rem",
+                  }}
+                >
+                  <span
+                    style={{
+                      width: "24px",
+                      height: "24px",
+                      borderRadius: "50%",
+                      border: "2.5px solid rgba(56, 189, 248, 0.2)",
+                      borderTopColor: "#38bdf8",
+                      animation: "spin-loader 0.7s linear infinite",
+                    }}
+                  />
+                  Executing query against sample dataset...
+                </div>
+              ) : (
+                <>
+                  {/* Results Table */}
+                  {(viewMode === "split" || viewMode === "table") && (
+                    <div
+                      style={{
+                        width: "100%",
+                        overflowX: "auto",
+                        borderRadius: "10px",
+                        border: "1px solid var(--border-subtle)",
+                        background: "rgba(5, 8, 14, 0.6)",
+                      }}
+                    >
+                      <table
+                        className="tabular-nums"
+                        style={{
+                          width: "100%",
+                          borderCollapse: "collapse",
+                          fontFamily: "var(--font-mono), monospace",
+                          fontSize: "0.74rem",
+                        }}
+                      >
+                        <thead>
+                          <tr>
+                            {q.columns.map((col) => (
+                              <th
+                                key={col.key}
+                                style={{
+                                  textAlign: col.align || "left",
+                                  padding: "0.58rem 0.72rem",
+                                  color: "#7dd3fc",
+                                  fontWeight: 600,
+                                  fontSize: "0.67rem",
+                                  letterSpacing: "0.04em",
+                                  textTransform: "uppercase",
+                                  borderBottom: "1px solid var(--border-subtle)",
+                                  whiteSpace: "nowrap",
+                                  background: "rgba(255,255,255,0.02)",
+                                }}
+                              >
+                                {col.label}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {q.rows.map((row, rIdx) => (
+                            <tr
+                              key={rIdx}
+                              style={{
+                                background:
+                                  rIdx % 2 === 1 ? "rgba(255,255,255,0.018)" : "transparent",
+                              }}
+                            >
+                              {q.columns.map((col) => {
+                                const val = row[col.key];
+                                const isStatus = col.key === "status";
+                                const isNet = col.key === "net" && typeof val === "number";
+                                return (
+                                  <td
+                                    key={col.key}
+                                    style={{
+                                      textAlign: col.align || "left",
+                                      padding: "0.52rem 0.72rem",
+                                      whiteSpace: "nowrap",
+                                      borderBottom:
+                                        rIdx === q.rows.length - 1
+                                          ? "none"
+                                          : "1px solid rgba(255,255,255,0.035)",
+                                      color: isNet
+                                        ? val < 0
+                                          ? "#fda4af"
+                                          : "#6ee7b7"
+                                        : "#e2e8f0",
+                                    }}
+                                  >
+                                    {isStatus ? (
+                                      <span
+                                        className={`badge ${
+                                          val === "OVER"
+                                            ? "badge-rose"
+                                            : val === "NEAR"
+                                            ? "badge-amber"
+                                            : "badge-emerald"
+                                        }`}
+                                        style={{ fontSize: "0.64rem", padding: "0.14rem 0.45rem" }}
+                                      >
+                                        {val}
+                                      </span>
+                                    ) : typeof val === "number" ? (
+                                      val.toLocaleString("en-IN")
+                                    ) : (
+                                      val
+                                    )}
+                                  </td>
+                                );
+                              })}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+
+                  {/* Interactive Recharts Chart */}
+                  {(viewMode === "split" || viewMode === "chart") && (
+                    <div
+                      style={{
+                        width: "100%",
+                        height: viewMode === "chart" ? "260px" : "180px",
+                        padding: "0.6rem 0.5rem 0.25rem",
+                        borderRadius: "10px",
+                        border: "1px solid var(--border-subtle)",
+                        background: "rgba(5, 8, 14, 0.55)",
+                      }}
+                    >
+                      <ResponsiveContainer width="100%" height="100%">
+                        <BarChart
+                          data={q.chartData}
+                          margin={{ top: 8, right: 12, left: -8, bottom: 2 }}
+                        >
+                          <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />
+                          <XAxis
+                            dataKey="name"
+                            interval={0}
+                            tick={{ fill: "#9aa6b8", fontSize: 10.5 }}
+                            axisLine={{ stroke: "rgba(255,255,255,0.08)" }}
+                            tickLine={false}
+                          />
+                          <YAxis
+                            tick={{ fill: "#6c7a8f", fontSize: 10 }}
+                            axisLine={false}
+                            tickLine={false}
+                            width={48}
+                            tickFormatter={(v) =>
+                              q.id === "budget_variance"
+                                ? `${v}%`
+                                : v >= 1000
+                                ? `${Math.round(v / 1000)}k`
+                                : String(v)
+                            }
+                          />
+                          <Tooltip
+                            cursor={{ fill: "rgba(255,255,255,0.04)" }}
+                            contentStyle={{
+                              backgroundColor: "#0d131e",
+                              border: "1px solid rgba(255,255,255,0.14)",
+                              borderRadius: "8px",
+                              fontSize: "0.76rem",
+                              color: "#f1f5f9",
+                            }}
+                          />
+                          <Bar dataKey="value" name={q.chartLabel} radius={[5, 5, 0, 0]} maxBarSize={38}>
+                            {q.chartData.map((entry, idx) => (
+                              <Cell key={idx} fill={barColorForStatus(entry.status)} fillOpacity={0.9} />
+                            ))}
+                          </Bar>
+                          {q.secondaryLabel && (
+                            <Bar
+                              dataKey="secondary"
+                              name={q.secondaryLabel}
+                              fill="#818cf8"
+                              fillOpacity={0.85}
+                              radius={[5, 5, 0, 0]}
+                              maxBarSize={38}
+                            />
+                          )}
+                        </BarChart>
+                      </ResponsiveContainer>
+                    </div>
+                  )}
+                </>
+              )}
+
+              {/* Insight Callout */}
+              <div
+                style={{
                   display: "flex",
                   gap: "0.65rem",
                   alignItems: "flex-start",
+                  padding: "0.85rem 1rem",
+                  borderRadius: "10px",
+                  background: "rgba(56, 189, 248, 0.07)",
+                  border: "1px solid rgba(56, 189, 248, 0.2)",
+                  fontSize: "0.81rem",
+                  color: "#cbd5e1",
+                  lineHeight: 1.6,
                 }}
               >
-                <span style={{ fontSize: "1.1rem" }}>💡</span>
-                <div style={{ fontSize: "0.8rem", color: "#CBD5E1", lineHeight: 1.6 }}>
-                  <strong style={{ color: "#38BDF8" }}>Data Decision Insight: </strong>
-                  {activeQuery.insight}
+                <Lightbulb size={15} style={{ color: "#38bdf8", flexShrink: 0, marginTop: "2px" }} />
+                <div>
+                  <strong style={{ color: "#7dd3fc" }}>Insight: </strong>
+                  {q.insight}
                 </div>
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
 
-        <p style={{ textAlign: "center", fontSize: "0.75rem", color: "#64748B", marginTop: "1.25rem" }}>
-          Simulated against realistic schema partitions for high-fidelity portfolio presentation.
+        <p
+          style={{
+            marginTop: "0.95rem",
+            textAlign: "center",
+            fontSize: "0.75rem",
+            color: "var(--fg-muted)",
+          }}
+        >
+          Interactive simulation running client-side on sample data — no live database connection.
         </p>
       </div>
 
       <style>{`
-        @keyframes spin {
+        .studio-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.35rem;
+          padding: 0.38rem 0.72rem;
+          border-radius: 7px;
+          background: rgba(255, 255, 255, 0.04);
+          border: 1px solid var(--border-subtle);
+          color: var(--fg-secondary);
+          font-size: 0.74rem;
+          font-weight: 500;
+          cursor: pointer;
+          transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+        .studio-btn:hover {
+          background: rgba(255, 255, 255, 0.08);
+          color: #f8fafc;
+          border-color: var(--border-default);
+        }
+        @keyframes spin-loader {
           from { transform: rotate(0deg); }
           to { transform: rotate(360deg); }
         }
-        @media (max-width: 900px) {
-          .datalab-split {
+        @media (max-width: 980px) {
+          .studio-workspace {
             grid-template-columns: 1fr !important;
+          }
+          .studio-workspace > div:first-child {
+            border-right: none !important;
+            border-bottom: 1px solid var(--border-subtle);
           }
         }
       `}</style>

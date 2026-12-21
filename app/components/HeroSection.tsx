@@ -1,327 +1,313 @@
 "use client";
+
 import Image from "next/image";
+import { motion } from "framer-motion";
+import {
+  ArrowRight,
+  Database,
+  Download,
+  Mail,
+  MapPin,
+} from "lucide-react";
+import { GithubIcon, LinkedinIcon } from "./BrandIcons";
+
+const METRICS = [
+  { value: "7.29", label: "CGPA · AI & DS" },
+  { value: "6+", label: "Shipped Systems" },
+  { value: "70%+", label: "Report Time Cut" },
+  { value: "IJFMR", label: "Published Paper" },
+];
 
 export default function HeroSection() {
   return (
     <section
       id="hero"
       style={{
-        minHeight: "100vh",
+        position: "relative",
+        zIndex: 1,
+        paddingTop: "clamp(104px, 12vh, 136px)",
+        paddingBottom: "4.5rem",
+        minHeight: "min(96vh, 920px)",
         display: "flex",
         alignItems: "center",
-        position: "relative",
-        paddingTop: "110px",
-        paddingBottom: "60px",
-        overflow: "hidden",
       }}
     >
-      {/* Dynamic Ambient Spotlights */}
-      <div
-        style={{
-          position: "absolute",
-          top: "-15%",
-          left: "20%",
-          width: "600px",
-          height: "600px",
-          background: "radial-gradient(circle, rgba(59, 130, 246, 0.18) 0%, transparent 70%)",
-          filter: "blur(80px)",
-          pointerEvents: "none",
-          zIndex: 0,
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          top: "30%",
-          right: "5%",
-          width: "500px",
-          height: "500px",
-          background: "radial-gradient(circle, rgba(6, 182, 212, 0.12) 0%, transparent 70%)",
-          filter: "blur(90px)",
-          pointerEvents: "none",
-          zIndex: 0,
-        }}
-      />
-
-      <div className="container" style={{ position: "relative", zIndex: 1 }}>
+      <div className="container">
         <div
+          className="hero-grid"
           style={{
             display: "grid",
-            gridTemplateColumns: "1.15fr 0.85fr",
-            gap: "4rem",
+            gridTemplateColumns: "minmax(0, 1.25fr) minmax(0, 0.75fr)",
+            gap: "clamp(2.5rem, 5vw, 4.5rem)",
             alignItems: "center",
           }}
-          className="hero-grid"
         >
-          {/* Left Column: Value Proposition & Identity */}
-          <div>
-            {/* Live Status Pill with Ping */}
+          {/* Left Column — Text First on BOTH Desktop and Mobile */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {/* Availability Status */}
             <div
               style={{
                 display: "inline-flex",
                 alignItems: "center",
-                gap: "0.65rem",
-                padding: "0.4rem 0.95rem",
-                borderRadius: "var(--radius-full)",
+                gap: "0.6rem",
+                padding: "0.35rem 0.85rem",
+                borderRadius: "999px",
                 background: "rgba(16, 185, 129, 0.08)",
-                border: "1px solid rgba(16, 185, 129, 0.25)",
-                marginBottom: "1.75rem",
-                boxShadow: "0 0 20px rgba(16, 185, 129, 0.1)",
+                border: "1px solid rgba(16, 185, 129, 0.24)",
+                marginBottom: "1.5rem",
               }}
             >
               <span className="status-beacon" />
-              <span style={{ fontSize: "0.8rem", fontWeight: 600, color: "#34D399", letterSpacing: "0.01em" }}>
-                Ready to Join · Available for Immediate Placement
+              <span style={{ fontSize: "0.78rem", fontWeight: 500, color: "#6ee7b7" }}>
+                Open to Data, BI &amp; Business Analyst roles
               </span>
             </div>
 
-            {/* Principal Name Typography */}
+            {/* Name */}
             <h1
               style={{
-                fontSize: "clamp(2.75rem, 5.5vw, 4.75rem)",
-                fontWeight: 900,
+                fontSize: "clamp(2.65rem, 5.4vw, 4.5rem)",
+                fontWeight: 800,
                 letterSpacing: "-0.04em",
-                lineHeight: 1.05,
-                color: "#FFFFFF",
-                marginBottom: "0.85rem",
+                lineHeight: 1.03,
+                color: "#ffffff",
+                margin: "0 0 1rem",
               }}
             >
-              KEERTHI <span className="text-gradient">PRAKASH T</span>
+              Keerthi{" "}
+              <span className="text-accent-gradient">Prakash T</span>
             </h1>
 
-            {/* High-Velocity Role Badges */}
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.55rem", marginBottom: "1.75rem" }}>
-              {[
-                { title: "Data Analyst", color: "#60A5FA" },
-                { title: "Business Intelligence", color: "#38BDF8" },
-                { title: "AI-Assisted Developer", color: "#818CF8" },
-              ].map((badge) => (
-                <span
-                  key={badge.title}
-                  style={{
-                    padding: "0.3rem 0.75rem",
-                    borderRadius: "6px",
-                    background: "rgba(255, 255, 255, 0.05)",
-                    border: "1px solid rgba(255, 255, 255, 0.1)",
-                    color: badge.color,
-                    fontSize: "0.8rem",
-                    fontWeight: 600,
-                    letterSpacing: "0.01em",
-                  }}
-                >
-                  {badge.title}
-                </span>
-              ))}
-            </div>
-
-            {/* Headline with Linear Style Contrast */}
-            <h2
-              style={{
-                fontSize: "clamp(1.2rem, 2.2vw, 1.55rem)",
-                fontWeight: 700,
-                color: "#F8FAFC",
-                lineHeight: 1.35,
-                letterSpacing: "-0.02em",
-                marginBottom: "1.25rem",
-              }}
-            >
-              Turning raw data into strategic intelligence. <br />
-              <span className="text-gradient-silver">Building complex ideas into production-ready software.</span>
-            </h2>
-
-            {/* Impact Narrative */}
+            {/* Subtitle */}
             <p
               style={{
-                fontSize: "1.025rem",
-                color: "#94A3B8",
-                lineHeight: 1.75,
-                maxWidth: "560px",
-                marginBottom: "2.25rem",
+                fontSize: "clamp(1.1rem, 2vw, 1.38rem)",
+                fontWeight: 600,
+                letterSpacing: "-0.02em",
+                lineHeight: 1.38,
+                color: "#e2e8f0",
+                margin: "0 0 1.25rem",
+                maxWidth: "580px",
               }}
             >
-              Graduating with a <b>B.Tech in Artificial Intelligence & Data Science</b> (CARE College of Engineering, CGPA 7.29). Specializing in <b>SQL, PostgreSQL, Python analytics, Advanced Excel, and Power BI dashboards</b>. Experienced in architecting live production systems like <b>FC Arena</b> and authoring published research on automated AI reporting with <b>70%+ turnaround acceleration</b>.
+              Turning raw data into clear business decisions.{" "}
+              <span style={{ color: "var(--fg-secondary)", fontWeight: 500 }}>
+                Shipping AI-powered products end to end.
+              </span>
             </p>
 
-            {/* Key Action Buttons */}
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.85rem", marginBottom: "2.25rem" }}>
-              <a href="#datalab" className="linear-btn-primary">
-                <span>⚡ Open SQL Data Lab</span>
+            {/* Focused Bio */}
+            <p
+              style={{
+                fontSize: "0.98rem",
+                color: "var(--fg-secondary)",
+                lineHeight: 1.72,
+                maxWidth: "560px",
+                margin: "0 0 1.9rem",
+              }}
+            >
+              B.Tech in Artificial Intelligence &amp; Data Science graduate from{" "}
+              <strong style={{ color: "#f1f5f9", fontWeight: 600 }}>CARE College of Engineering</strong>{" "}
+              (2022–2026). Hands-on with SQL, PostgreSQL, Python, Power BI, and Advanced Excel —
+              paired with live production builds like{" "}
+              <strong style={{ color: "#f1f5f9", fontWeight: 600 }}>FC Arena</strong>,{" "}
+              <strong style={{ color: "#f1f5f9", fontWeight: 600 }}>MatchMind Hybrid</strong>, and{" "}
+              <strong style={{ color: "#f1f5f9", fontWeight: 600 }}>Smart Expense Tracker V3</strong>.
+            </p>
+
+            {/* Primary CTAs */}
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", marginBottom: "1.75rem" }}>
+              <a href="#projects" className="btn-primary">
+                <span>View Selected Work</span>
+                <ArrowRight size={15} />
               </a>
-              <a href="#projects" className="linear-btn-secondary">
-                <span>Explore Live Projects →</span>
+              <a href="#datalab" className="btn-accent">
+                <Database size={15} />
+                <span>Try SQL Data Lab</span>
               </a>
               <a
                 href="/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="linear-btn-secondary"
-                style={{ borderColor: "rgba(59, 130, 246, 0.35)", color: "#60A5FA" }}
+                className="btn-secondary"
               >
-                <span>↓ Download Resume (10.5pt PDF)</span>
+                <Download size={15} />
+                <span>Resume PDF</span>
               </a>
             </div>
 
-            {/* Interactive Shortcut Hint */}
+            {/* Social & Meta Row */}
             <div
-              onClick={() => {
-                const event = new KeyboardEvent("keydown", { key: "k", ctrlKey: true });
-                window.dispatchEvent(event);
-              }}
               style={{
-                display: "inline-flex",
+                display: "flex",
+                flexWrap: "wrap",
                 alignItems: "center",
-                gap: "0.5rem",
-                padding: "0.4rem 0.85rem",
-                borderRadius: "8px",
-                background: "rgba(255, 255, 255, 0.03)",
-                border: "1px solid rgba(255, 255, 255, 0.08)",
-                fontSize: "0.775rem",
-                color: "#64748B",
-                cursor: "pointer",
-                transition: "all 0.2s ease",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = "rgba(59, 130, 246, 0.4)";
-                e.currentTarget.style.color = "#94A3B8";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.08)";
-                e.currentTarget.style.color = "#64748B";
+                gap: "1.25rem",
+                fontSize: "0.825rem",
+                color: "var(--fg-muted)",
               }}
             >
-              <span>Quick Navigation:</span>
-              <kbd style={{ padding: "0.15rem 0.45rem", borderRadius: "4px", background: "rgba(255,255,255,0.08)", color: "#E2E8F0", fontFamily: "monospace" }}>Ctrl</kbd>
-              <span>+</span>
-              <kbd style={{ padding: "0.15rem 0.45rem", borderRadius: "4px", background: "rgba(255,255,255,0.08)", color: "#E2E8F0", fontFamily: "monospace" }}>K</kbd>
+              <a
+                href="https://github.com/keerthiprakash18"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hero-meta-link"
+              >
+                <GithubIcon size={15} />
+                <span>github.com/keerthiprakash18</span>
+              </a>
+              <a
+                href="https://linkedin.com/in/keerthiprakasht"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hero-meta-link"
+              >
+                <LinkedinIcon size={15} />
+                <span>LinkedIn</span>
+              </a>
+              <a href="mailto:keerthiprakash.kp33@gmail.com" className="hero-meta-link">
+                <Mail size={15} />
+                <span>Email</span>
+              </a>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem" }}>
+                <MapPin size={14} />
+                Tamil Nadu, India
+              </span>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Right Column: Holographic Portrait Display */}
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }} className="hero-portrait-wrapper">
+          {/* Right Column — Clean Editorial Portrait Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            style={{ display: "flex", flexDirection: "column", alignItems: "center" }}
+          >
             <div
+              className="surface-card"
               style={{
-                position: "relative",
-                width: "320px",
-                height: "380px",
-                borderRadius: "24px",
-                padding: "8px",
-                background: "linear-gradient(145deg, rgba(59, 130, 246, 0.4) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(6, 182, 212, 0.3) 100%)",
-                boxShadow: "0 20px 60px -10px rgba(0, 0, 0, 0.8), 0 0 50px rgba(59, 130, 246, 0.25)",
+                width: "100%",
+                maxWidth: "350px",
+                padding: "12px",
+                borderRadius: "22px",
+                background: "rgba(13, 19, 30, 0.8)",
+                border: "1px solid rgba(255, 255, 255, 0.1)",
+                boxShadow: "0 28px 64px -18px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.08)",
               }}
             >
-              {/* Inner Picture Container */}
               <div
                 style={{
                   position: "relative",
                   width: "100%",
-                  height: "100%",
-                  borderRadius: "18px",
+                  aspectRatio: "4 / 4.5",
+                  borderRadius: "14px",
                   overflow: "hidden",
-                  background: "#080F20",
+                  background: "#0b1019",
                 }}
               >
                 <Image
                   src="/profile.jpg"
-                  alt="Keerthi Prakash T — Data Analyst & Developer"
+                  alt="Keerthi Prakash T"
                   fill
-                  style={{ objectFit: "cover", objectPosition: "center 15%" }}
+                  sizes="(max-width: 900px) 90vw, 350px"
+                  style={{ objectFit: "cover", objectPosition: "center 12%" }}
                   priority
                 />
+              </div>
 
-                {/* Subtle Bottom Vignette */}
-                <div
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    background: "linear-gradient(to top, rgba(3, 7, 18, 0.85) 0%, transparent 40%)",
-                    pointerEvents: "none",
-                  }}
-                />
-
-                {/* Live Badge Overlay */}
-                <div
-                  style={{
-                    position: "absolute",
-                    bottom: "16px",
-                    left: "16px",
-                    right: "16px",
-                    padding: "0.6rem 0.85rem",
-                    borderRadius: "12px",
-                    background: "rgba(10, 18, 38, 0.85)",
-                    backdropFilter: "blur(12px)",
-                    border: "1px solid rgba(255, 255, 255, 0.12)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                  }}
-                >
-                  <div>
-                    <div style={{ fontSize: "0.8rem", fontWeight: 700, color: "#FFFFFF" }}>
-                      Keerthi Prakash T
-                    </div>
-                    <div style={{ fontSize: "0.7rem", color: "#38BDF8" }}>
-                      CARE College of Engg &bull; CGPA 7.29
-                    </div>
+              {/* Clean Caption Below Image (Never obscures the portrait) */}
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  padding: "0.95rem 0.5rem 0.35rem",
+                  gap: "0.5rem",
+                }}
+              >
+                <div>
+                  <div style={{ fontSize: "0.9rem", fontWeight: 700, color: "#f8fafc", letterSpacing: "-0.01em" }}>
+                    Keerthi Prakash T
                   </div>
-                  <span
-                    style={{
-                      fontSize: "0.68rem",
-                      padding: "0.2rem 0.5rem",
-                      borderRadius: "6px",
-                      background: "rgba(16, 185, 129, 0.15)",
-                      color: "#34D399",
-                      fontWeight: 600,
-                      border: "1px solid rgba(16, 185, 129, 0.3)",
-                    }}
-                  >
-                    Verified
-                  </span>
+                  <div style={{ fontSize: "0.75rem", color: "var(--fg-secondary)" }}>
+                    Data Analyst · AI &amp; DS &apos;26
+                  </div>
                 </div>
+                <span className="badge badge-sky">AccioJob · PwC</span>
               </div>
             </div>
+          </motion.div>
+        </div>
 
-            {/* Quick Metrics Banner Below Portrait */}
+        {/* Bottom Metric Strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+          className="hero-metrics"
+          style={{
+            marginTop: "3.5rem",
+            display: "grid",
+            gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+            gap: "0.85rem",
+          }}
+        >
+          {METRICS.map((item) => (
             <div
+              key={item.label}
+              className="surface-card"
               style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(3, 1fr)",
-                gap: "0.75rem",
-                width: "100%",
-                maxWidth: "340px",
-                marginTop: "1.25rem",
+                padding: "1.15rem 1.25rem",
+                display: "flex",
+                flexDirection: "column",
+                gap: "0.2rem",
               }}
             >
-              {[
-                { val: "70%+", label: "Reporting Speed" },
-                { val: "20+", label: "Active Esports Users" },
-                { val: "1 Paper", label: "IJFMR Published" },
-              ].map((m) => (
-                <div
-                  key={m.label}
-                  className="glass-panel"
-                  style={{ padding: "0.75rem 0.5rem", textAlign: "center", borderRadius: "12px" }}
-                >
-                  <div style={{ fontSize: "1.1rem", fontWeight: 800, color: "#60A5FA", letterSpacing: "-0.02em" }}>
-                    {m.val}
-                  </div>
-                  <div style={{ fontSize: "0.65rem", color: "#94A3B8", marginTop: "0.15rem" }}>
-                    {m.label}
-                  </div>
-                </div>
-              ))}
+              <span
+                className="tabular-nums"
+                style={{
+                  fontFamily: "var(--font-mono), monospace",
+                  fontSize: "clamp(1.35rem, 2.2vw, 1.7rem)",
+                  fontWeight: 700,
+                  color: "#f8fafc",
+                  letterSpacing: "-0.03em",
+                  lineHeight: 1.2,
+                }}
+              >
+                {item.value}
+              </span>
+              <span style={{ fontSize: "0.78rem", color: "var(--fg-secondary)" }}>{item.label}</span>
             </div>
-          </div>
-        </div>
+          ))}
+        </motion.div>
       </div>
 
       <style>{`
-        @media (max-width: 960px) {
+        .hero-meta-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.4rem;
+          color: var(--fg-secondary);
+          text-decoration: none;
+          transition: color 0.18s ease;
+        }
+        .hero-meta-link:hover {
+          color: #38bdf8;
+        }
+        @media (max-width: 920px) {
           .hero-grid {
             grid-template-columns: 1fr !important;
-            gap: 3rem !important;
+            gap: 2.5rem !important;
           }
-          .hero-portrait-wrapper {
-            order: -1;
+        }
+        @media (max-width: 640px) {
+          .hero-metrics {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            margin-top: 2.5rem !important;
           }
         }
       `}</style>

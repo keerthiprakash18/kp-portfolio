@@ -1,36 +1,45 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  weight: ["400", "500", "600", "700", "800"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
 });
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#030712",
+  themeColor: "#06090f",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://keerthiprakashportfolio.vercel.app"),
-  title: "Keerthi Prakash T | Data Analyst & AI-Assisted Product Developer",
+  title: "Keerthi Prakash T — Data Analyst & AI Product Developer",
   description:
-    "Data Analyst graduating with B.Tech in Artificial Intelligence & Data Science (CARE College of Engineering, CGPA 7.29). Specialized in SQL, Python, Power BI, Advanced Excel, and production systems. Creator of FC Arena & published author in IJFMR.",
+    "B.Tech AI & Data Science graduate (CGPA 7.29) specializing in SQL, PostgreSQL, Python, Power BI, and Advanced Excel. Builder of FC Arena, MatchMind Hybrid, FairFlow AI, and Smart Expense Tracker V3. Published researcher in IJFMR.",
   keywords: [
     "Keerthi Prakash T",
     "Data Analyst",
     "Business Analyst",
     "BI Analyst",
-    "SQL Specialist",
-    "Python Data Science",
-    "Power BI Dashboards",
+    "SQL",
+    "PostgreSQL",
+    "Python",
+    "Power BI",
     "FC Arena",
+    "MatchMind Hybrid",
+    "FairFlow AI",
     "CARE College of Engineering",
-    "AI-Assisted Developer",
   ],
   authors: [{ name: "Keerthi Prakash T", url: "https://keerthiprakashportfolio.vercel.app" }],
   creator: "Keerthi Prakash T",
@@ -38,23 +47,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://keerthiprakashportfolio.vercel.app",
-    siteName: "Keerthi Prakash T Portfolio",
-    title: "Keerthi Prakash T | Data Analyst & AI-Assisted Developer",
+    siteName: "Keerthi Prakash T",
+    title: "Keerthi Prakash T — Data Analyst & AI Product Developer",
     description:
-      "Turning Data into Decisions. Building Ideas into Real Products. Explore interactive SQL studio, verified research, and live deployments.",
+      "Turning raw data into decisions and ideas into production products. Explore interactive SQL Data Studio, 6 shipped projects, and published IJFMR research.",
     images: [
       {
         url: "/profile.jpg",
         width: 800,
         height: 1000,
-        alt: "Keerthi Prakash T — Data Analyst & Product Developer",
+        alt: "Keerthi Prakash T — Data Analyst & AI Product Developer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Keerthi Prakash T | Data Analyst & Product Developer",
-    description: "Explore interactive SQL Data Lab, live full-stack projects, and verified research publication.",
+    title: "Keerthi Prakash T — Data Analyst & AI Product Developer",
+    description:
+      "Interactive SQL Data Studio, FC Arena, MatchMind Hybrid, FairFlow AI, Smart Expense Tracker V3, and IJFMR research.",
     images: ["/profile.jpg"],
   },
   robots: {
@@ -68,12 +78,12 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Structured Data (JSON-LD) for Google & LinkedIn SEO indexing
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Keerthi Prakash T",
-    jobTitle: "Data Analyst",
+    jobTitle: "Data Analyst & AI Product Developer",
+    email: "mailto:keerthiprakash.kp33@gmail.com",
     alumniOf: {
       "@type": "EducationalOrganization",
       name: "CARE College of Engineering",
@@ -87,6 +97,7 @@ export default function RootLayout({
       "Pandas",
       "Power BI",
       "Advanced Excel",
+      "AI-Assisted Engineering",
       "Full-Stack Development",
     ],
     url: "https://keerthiprakashportfolio.vercel.app",
@@ -97,14 +108,8 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

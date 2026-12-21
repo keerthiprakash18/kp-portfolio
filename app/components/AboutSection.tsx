@@ -1,170 +1,225 @@
 "use client";
 
+import { motion } from "framer-motion";
+import { BarChart3, BookOpen, GraduationCap, Layers } from "lucide-react";
+
+const PILLARS = [
+  {
+    icon: BarChart3,
+    title: "Data & BI",
+    desc: "SQL, Power BI, Excel, MIS Reporting",
+  },
+  {
+    icon: GraduationCap,
+    title: "B.Tech AI & DS",
+    desc: "CARE College of Engg · CGPA 7.29",
+  },
+  {
+    icon: Layers,
+    title: "Product Builder",
+    desc: "FC Arena, MatchMind & Expense OCR",
+  },
+  {
+    icon: BookOpen,
+    title: "Published Author",
+    desc: "IJFMR Vol. 8 Issue 2 · AI Reporting",
+  },
+];
+
+const PROFILE_ROWS = [
+  { label: "Full Name", value: "Keerthi Prakash T" },
+  { label: "Education", value: "B.Tech — AI & Data Science (2022–2026)" },
+  { label: "Institution", value: "CARE College of Engineering" },
+  { label: "CGPA", value: "7.29 / 10" },
+  { label: "Programs", value: "AccioJob Data Analytics · PwC Business Analytics" },
+  { label: "Target Roles", value: "Data Analyst · Business Analyst · BI Analyst" },
+  { label: "Location", value: "Tamil Nadu, India (Open to Remote)" },
+  { label: "Availability", value: "Immediate Placement / Internship" },
+];
+
+const COMPETENCY_GROUPS = [
+  {
+    label: "Analytics & BI",
+    items: ["SQL", "PostgreSQL", "Python", "Pandas", "NumPy", "Power BI", "DAX", "Advanced Excel", "Power Query", "KPI Tracking", "MIS Reporting"],
+  },
+  {
+    label: "Engineering & AI",
+    items: ["React", "Next.js", "TypeScript", "NestJS", "Django REST", "Prisma", "Redis", "Firebase AI Logic", "OCR Pipelines", "Docker"],
+  },
+];
+
 export default function AboutSection() {
   return (
     <section id="about" className="section">
       <div className="container">
         <div
+          className="about-grid"
           style={{
             display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: "5rem",
+            gridTemplateColumns: "minmax(0, 1.05fr) minmax(0, 0.95fr)",
+            gap: "clamp(2.5rem, 5vw, 4.5rem)",
             alignItems: "start",
           }}
-          className="about-grid"
         >
-          {/* Left — text */}
-          <div>
-            <div className="section-label">Who I Am</div>
+          {/* Left Narrative */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div className="section-eyebrow">About</div>
             <h2 className="section-title">
-              Data Analyst &amp; AI-Assisted
-              <br />
-              <span className="gradient-text">Product Developer</span>
+              Analytics depth meets{" "}
+              <span className="text-accent-gradient">real product shipping.</span>
             </h2>
 
-            <p style={{ marginBottom: "1.25rem" }}>
-              I hold a <strong>B.Tech in Artificial Intelligence &amp; Data Science</strong> from CARE College of Engineering (2022–2026), combining strong statistical foundation and machine learning principles with practical business analytics.
-            </p>
-
-            <p style={{ marginBottom: "1.25rem" }}>
-              My technical expertise spans <strong>SQL, PostgreSQL, Python (Pandas, NumPy), Advanced Excel, Power Query, and Power BI</strong> for end-to-end data pipelines, MIS reporting, and KPI dashboards. I am also advancing through the <strong>AccioJob Data Analytics Program</strong> and the <strong>PwC Business Analytics Program</strong>.
-            </p>
-
-            <p style={{ marginBottom: "2rem" }}>
-              Beyond analytics, I build and deploy production digital products like <strong>FC Arena</strong> (live tournament platform) and <strong>Smart Expense Tracker</strong> (personal finance with receipt OCR). My published research in IJFMR validates an automated daily reporting pipeline that reduced reporting turnaround by <strong>70%+</strong>.
-            </p>
-
-            {/* Key attributes */}
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "1fr 1fr",
-                gap: "1rem",
-              }}
-            >
-              {[
-                { icon: "📊", title: "Data & BI", desc: "SQL, Power BI, Advanced Excel, MIS" },
-                { icon: "🎓", title: "B.Tech AI & DS", desc: "CARE College of Engg (CGPA 7.29)" },
-                { icon: "🏆", title: "Product Builder", desc: "FC Arena & Smart Expense Tracker" },
-                { icon: "📄", title: "Published Author", desc: "IJFMR Vol 8 Issue 2 (AI Reporting)" },
-              ].map((item) => (
-                <div
-                  key={item.title}
-                  className="glass-card"
-                  style={{ padding: "1.25rem" }}
-                >
-                  <div style={{ fontSize: "1.5rem", marginBottom: "0.5rem" }}>
-                    {item.icon}
-                  </div>
-                  <div style={{ fontWeight: 600, color: "var(--fg-primary)", fontSize: "0.9rem", marginBottom: "0.25rem" }}>
-                    {item.title}
-                  </div>
-                  <div style={{ fontSize: "0.8rem", color: "var(--fg-muted)" }}>
-                    {item.desc}
-                  </div>
-                </div>
-              ))}
+            <div style={{ display: "flex", flexDirection: "column", gap: "1rem", color: "var(--fg-secondary)", fontSize: "0.97rem", lineHeight: 1.75, marginBottom: "2rem" }}>
+              <p style={{ margin: 0 }}>
+                I hold a <strong style={{ color: "#f1f5f9" }}>B.Tech in Artificial Intelligence &amp; Data Science</strong> from
+                CARE College of Engineering (2022–2026), pairing statistics and machine learning fundamentals
+                with day-to-day business analytics.
+              </p>
+              <p style={{ margin: 0 }}>
+                My core toolkit spans <strong style={{ color: "#f1f5f9" }}>SQL, PostgreSQL, Python (Pandas, NumPy), Advanced Excel, Power Query, and Power BI</strong> —
+                turning messy datasets into clean KPI models, automated MIS reports, and decision-ready dashboards.
+                I am also sharpening executive analytics through the <strong style={{ color: "#f1f5f9" }}>AccioJob</strong> and{" "}
+                <strong style={{ color: "#f1f5f9" }}>PwC Business Analytics</strong> programs.
+              </p>
+              <p style={{ margin: 0 }}>
+                Unlike tutorial-only portfolios, I build and operate live software used by real people:
+                from <strong style={{ color: "#f1f5f9" }}>FC Arena</strong> (tournament operations) and{" "}
+                <strong style={{ color: "#f1f5f9" }}>MatchMind Hybrid</strong> (on-device + cloud football AI) to
+                published IJFMR research that cut manual reporting turnaround by <strong style={{ color: "#38bdf8" }}>70%+</strong>.
+              </p>
             </div>
-          </div>
 
-          {/* Right — details */}
-          <div>
-            <div
-              className="glass-card"
-              style={{ padding: "2rem", marginBottom: "1.5rem" }}
-            >
+            {/* 2x2 Highlights */}
+            <div className="about-highlights" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.85rem" }}>
+              {PILLARS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.title}
+                    className="surface-card"
+                    style={{ padding: "1.15rem 1.2rem", display: "flex", alignItems: "flex-start", gap: "0.85rem" }}
+                  >
+                    <div
+                      style={{
+                        width: "34px",
+                        height: "34px",
+                        borderRadius: "9px",
+                        background: "rgba(56, 189, 248, 0.1)",
+                        border: "1px solid rgba(56, 189, 248, 0.2)",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        color: "#38bdf8",
+                        flexShrink: 0,
+                      }}
+                    >
+                      <Icon size={16} />
+                    </div>
+                    <div>
+                      <div style={{ fontSize: "0.88rem", fontWeight: 600, color: "#f8fafc", marginBottom: "0.15rem" }}>
+                        {item.title}
+                      </div>
+                      <div style={{ fontSize: "0.78rem", color: "var(--fg-secondary)", lineHeight: 1.45 }}>
+                        {item.desc}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </motion.div>
+
+          {/* Right Profile Table & Competencies */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            style={{ display: "flex", flexDirection: "column", gap: "1rem" }}
+          >
+            <div className="surface-card" style={{ padding: "1.65rem 1.75rem" }}>
               <h3
                 style={{
-                  fontSize: "0.75rem",
-                  fontWeight: 700,
-                  color: "var(--accent-blue-bright)",
-                  marginBottom: "1.25rem",
+                  fontFamily: "var(--font-mono), monospace",
+                  fontSize: "0.72rem",
+                  fontWeight: 600,
+                  letterSpacing: "0.1em",
                   textTransform: "uppercase",
-                  letterSpacing: "0.08em",
+                  color: "var(--accent-sky)",
+                  margin: "0 0 1rem",
                 }}
               >
-                Quick Profile
+                Snapshot
               </h3>
-
-              {[
-                { label: "Name", value: "Keerthi Prakash T" },
-                { label: "Degree", value: "B.Tech — AI & Data Science (2022–2026)" },
-                { label: "College", value: "CARE College of Engineering" },
-                { label: "CGPA", value: "7.29 / 10" },
-                { label: "Location", value: "Tamil Nadu, India" },
-                { label: "Target Roles", value: "Data Analyst · Business Analyst · BI Analyst" },
-                { label: "Training", value: "AccioJob & PwC Business Analytics" },
-                { label: "Availability", value: "Open to opportunities" },
-              ].map((item) => (
-                <div
-                  key={item.label}
-                  style={{
-                    display: "flex",
-                    gap: "1rem",
-                    padding: "0.65rem 0",
-                    borderBottom: "1px solid var(--border-subtle)",
-                    alignItems: "flex-start",
-                  }}
-                >
-                  <span
+              <dl style={{ margin: 0 }}>
+                {PROFILE_ROWS.map((row, idx) => (
+                  <div
+                    key={row.label}
                     style={{
-                      minWidth: "120px",
-                      fontSize: "0.8rem",
-                      color: "var(--fg-muted)",
-                      fontWeight: 500,
+                      display: "grid",
+                      gridTemplateColumns: "110px minmax(0, 1fr)",
+                      gap: "0.75rem",
+                      padding: "0.62rem 0",
+                      borderBottom: idx === PROFILE_ROWS.length - 1 ? "none" : "1px solid var(--border-subtle)",
+                      alignItems: "baseline",
                     }}
                   >
-                    {item.label}
-                  </span>
-                  <span
-                    style={{
-                      fontSize: "0.875rem",
-                      color: "var(--fg-primary)",
-                      fontWeight: 500,
-                    }}
-                  >
-                    {item.value}
-                  </span>
-                </div>
-              ))}
+                    <dt style={{ fontSize: "0.78rem", color: "var(--fg-muted)", fontWeight: 500 }}>{row.label}</dt>
+                    <dd style={{ margin: 0, fontSize: "0.86rem", color: "#f1f5f9", fontWeight: 500 }}>{row.value}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
 
-            {/* Core competencies */}
-            <div className="glass-card" style={{ padding: "2rem" }}>
+            <div className="surface-card" style={{ padding: "1.65rem 1.75rem" }}>
               <h3
                 style={{
-                  fontSize: "0.75rem",
-                  fontWeight: 700,
-                  color: "var(--accent-blue-bright)",
-                  marginBottom: "1.25rem",
+                  fontFamily: "var(--font-mono), monospace",
+                  fontSize: "0.72rem",
+                  fontWeight: 600,
+                  letterSpacing: "0.1em",
                   textTransform: "uppercase",
-                  letterSpacing: "0.08em",
+                  color: "var(--accent-sky)",
+                  margin: "0 0 1.1rem",
                 }}
               >
                 Core Competencies
               </h3>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-                {[
-                  "SQL", "PostgreSQL", "Python", "Pandas", "NumPy",
-                  "Power BI", "Advanced Excel", "Power Query", "Data Cleaning",
-                  "KPI Tracking", "MIS Reporting", "React", "Next.js",
-                  "NestJS", "Django REST", "Docker",
-                ].map((skill) => (
-                  <span key={skill} className="skill-pill">
-                    {skill}
-                  </span>
+              <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+                {COMPETENCY_GROUPS.map((group) => (
+                  <div key={group.label}>
+                    <div style={{ fontSize: "0.76rem", color: "var(--fg-muted)", marginBottom: "0.5rem", fontWeight: 500 }}>
+                      {group.label}
+                    </div>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: "0.42rem" }}>
+                      {group.items.map((item) => (
+                        <span key={item} className="badge badge-neutral" style={{ fontSize: "0.73rem", padding: "0.28rem 0.65rem", fontWeight: 500 }}>
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 ))}
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
 
       <style>{`
-        @media (max-width: 768px) {
+        @media (max-width: 900px) {
           .about-grid {
             grid-template-columns: 1fr !important;
-            gap: 3rem !important;
+          }
+        }
+        @media (max-width: 520px) {
+          .about-highlights {
+            grid-template-columns: 1fr !important;
           }
         }
       `}</style>
