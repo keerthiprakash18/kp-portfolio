@@ -1,270 +1,385 @@
 import os
 from reportlab.lib.pagesizes import letter
 from reportlab.lib import colors
-from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, HRFlowable
-from reportlab.lib.enums import TA_CENTER, TA_LEFT, TA_RIGHT
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.platypus import (
+    SimpleDocTemplate,
+    Paragraph,
+    Spacer,
+    Table,
+    TableStyle,
+    HRFlowable,
+)
+from reportlab.lib.enums import TA_CENTER, TA_RIGHT
 
-def create_executive_resume(output_path):
-    # Generous margins for a clean, open executive layout
+
+def create_executive_resume(output_path: str) -> None:
+    os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)
+
+    # Single-page crisp executive layout (Letter: 612 x 792 pt)
+    # Content width = 612 - 36 - 36 = 540 pt
+    CONTENT_W = 544
+
     doc = SimpleDocTemplate(
         output_path,
         pagesize=letter,
-        rightMargin=44,
-        leftMargin=44,
-        topMargin=40,
-        bottomMargin=40
+        rightMargin=34,
+        leftMargin=34,
+        topMargin=22,
+        bottomMargin=20,
+        title="Keerthi Prakash T — Resume",
+        author="Keerthi Prakash T",
+        subject="Data Analyst | Business Intelligence | AI-Assisted Product Developer",
     )
 
     story = []
-    
-    # Modern Executive Palette (Deep Slate Navy, Graphite, Cool Accent)
-    PRIMARY = colors.HexColor("#0B1B3D")       # Authority Navy
-    ACCENT = colors.HexColor("#1A56DB")        # Professional Blue
-    DARK_TEXT = colors.HexColor("#111827")     # Charcoal Black (High contrast, easy on eyes)
-    SUB_TEXT = colors.HexColor("#374151")      # Slate Dark
-    MUTED = colors.HexColor("#4B5563")         # Neutral Grey
-    BORDER = colors.HexColor("#D1D5DB")        # Subtle Divider
 
-    # Large, Highly Readable Typography (10pt - 10.5pt body for effortless reading)
+    PRIMARY = colors.HexColor("#0B1B3D")
+    ACCENT = colors.HexColor("#1D4ED8")
+    DARK_TEXT = colors.HexColor("#111827")
+    MUTED = colors.HexColor("#4B5563")
+    DIVIDER = colors.HexColor("#CBD5E1")
+
     title_style = ParagraphStyle(
-        'DocTitle',
-        fontName='Helvetica-Bold',
-        fontSize=24,
-        leading=28,
+        "DocTitle",
+        fontName="Helvetica-Bold",
+        fontSize=19.5,
+        leading=22,
         alignment=TA_CENTER,
-        textColor=PRIMARY
+        textColor=PRIMARY,
     )
 
     tagline_style = ParagraphStyle(
-        'Tagline',
-        fontName='Helvetica-Bold',
-        fontSize=11.5,
-        leading=16,
+        "Tagline",
+        fontName="Helvetica-Bold",
+        fontSize=9.3,
+        leading=12,
         alignment=TA_CENTER,
-        textColor=ACCENT
+        textColor=ACCENT,
     )
 
     contact_style = ParagraphStyle(
-        'Contact',
-        fontName='Helvetica',
-        fontSize=9.5,
-        leading=14,
+        "Contact",
+        fontName="Helvetica",
+        fontSize=8.3,
+        leading=11.2,
         alignment=TA_CENTER,
-        textColor=MUTED
+        textColor=MUTED,
     )
 
     section_heading = ParagraphStyle(
-        'SectionHeading',
-        fontName='Helvetica-Bold',
-        fontSize=12,
-        leading=16,
+        "SectionHeading",
+        fontName="Helvetica-Bold",
+        fontSize=9.4,
+        leading=11.5,
         textColor=PRIMARY,
-        spaceAfter=3
+        spaceBefore=0,
+        spaceAfter=1,
     )
 
     item_title = ParagraphStyle(
-        'ItemTitle',
-        fontName='Helvetica-Bold',
-        fontSize=10.5,
-        leading=14,
-        textColor=DARK_TEXT
-    )
-
-    item_sub = ParagraphStyle(
-        'ItemSub',
-        fontName='Helvetica-Bold',
-        fontSize=10,
-        leading=13.5,
-        textColor=ACCENT
+        "ItemTitle",
+        fontName="Helvetica-Bold",
+        fontSize=8.9,
+        leading=11.2,
+        textColor=DARK_TEXT,
     )
 
     right_meta = ParagraphStyle(
-        'RightMeta',
-        fontName='Helvetica-Bold',
-        fontSize=10,
-        leading=14,
+        "RightMeta",
+        fontName="Helvetica-Bold",
+        fontSize=8.1,
+        leading=10.8,
         alignment=TA_RIGHT,
-        textColor=MUTED
+        textColor=MUTED,
     )
 
     body_style = ParagraphStyle(
-        'Body',
-        fontName='Helvetica',
-        fontSize=10,
-        leading=14.5,
-        textColor=DARK_TEXT
+        "Body",
+        fontName="Helvetica",
+        fontSize=8.35,
+        leading=10.9,
+        textColor=DARK_TEXT,
+    )
+
+    skill_label_style = ParagraphStyle(
+        "SkillLabel",
+        fontName="Helvetica-Bold",
+        fontSize=8.35,
+        leading=10.8,
+        textColor=PRIMARY,
     )
 
     bullet_style = ParagraphStyle(
-        'Bullet',
-        fontName='Helvetica',
-        fontSize=10,
-        leading=14.5,
+        "Bullet",
+        fontName="Helvetica",
+        fontSize=8.25,
+        leading=10.45,
         textColor=DARK_TEXT,
-        leftIndent=14,
-        firstLineIndent=-9,
-        spaceAfter=3
+        leftIndent=10,
+        firstLineIndent=-6.5,
+        spaceAfter=1.0,
     )
+
+    def add_section_header(title: str) -> None:
+        story.append(Spacer(1, 3.5))
+        story.append(Paragraph(title.upper(), section_heading))
+        story.append(HRFlowable(width="100%", thickness=0.9, color=PRIMARY, spaceBefore=0.5, spaceAfter=2.5))
+
+    def add_two_col_header(left_html: str, right_html: str, right_w: int = 165) -> None:
+        tbl = Table(
+            [[Paragraph(left_html, item_title), Paragraph(right_html, right_meta)]],
+            colWidths=[CONTENT_W - right_w, right_w],
+        )
+        tbl.setStyle(
+            TableStyle(
+                [
+                    ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                    ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                    ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                    ("TOPPADDING", (0, 0), (-1, -1), 0),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 0.8),
+                ]
+            )
+        )
+        story.append(tbl)
 
     # 1. HEADER
     story.append(Paragraph("KEERTHI PRAKASH T", title_style))
+    story.append(Spacer(1, 2))
+    story.append(
+        Paragraph(
+            "Data Analyst &nbsp;|&nbsp; Business Intelligence &nbsp;|&nbsp; AI-Assisted Product Developer",
+            tagline_style,
+        )
+    )
     story.append(Spacer(1, 4))
-    story.append(Paragraph("Data Analyst &nbsp;|&nbsp; Business Intelligence &nbsp;|&nbsp; Software Developer", tagline_style))
-    story.append(Spacer(1, 6))
-    
-    contacts = "Tamil Nadu, India &nbsp;&bull;&nbsp; +91 63819 81530 &nbsp;&bull;&nbsp; keerthiprakash.kp33@gmail.com<br/><b>LinkedIn:</b> linkedin.com/in/keerthiprakasht &nbsp;&bull;&nbsp; <b>GitHub:</b> github.com/keerthiprakash18"
+    contacts = (
+        "Tamil Nadu, India &nbsp;&bull;&nbsp; "
+        "<link href='tel:+916381981530' color='#374151'>+91 63819 81530</link> &nbsp;&bull;&nbsp; "
+        "<link href='mailto:keerthiprakash.kp33@gmail.com' color='#1D4ED8'>keerthiprakash.kp33@gmail.com</link><br/>"
+        "<link href='https://keerthiprakashportfolio.vercel.app' color='#1D4ED8'>keerthiprakashportfolio.vercel.app</link>"
+        " &nbsp;&bull;&nbsp; "
+        "<link href='https://linkedin.com/in/keerthiprakasht' color='#1D4ED8'>linkedin.com/in/keerthiprakasht</link>"
+        " &nbsp;&bull;&nbsp; "
+        "<link href='https://github.com/keerthiprakash18' color='#1D4ED8'>github.com/keerthiprakash18</link>"
+    )
     story.append(Paragraph(contacts, contact_style))
-    story.append(Spacer(1, 14))
-
-    def add_section_header(title):
-        story.append(Paragraph(title.upper(), section_heading))
-        story.append(HRFlowable(width="100%", thickness=1.5, color=PRIMARY, spaceBefore=3, spaceAfter=8))
+    story.append(Spacer(1, 4))
+    story.append(HRFlowable(width="100%", thickness=0.6, color=DIVIDER, spaceBefore=1, spaceAfter=2))
 
     # 2. PROFESSIONAL SUMMARY
     add_section_header("Professional Summary")
     summary_text = (
-        "Analytical and product-driven Data Analyst graduating with a <b>B.Tech in Artificial Intelligence & Data Science</b> "
-        "from CARE College of Engineering (CGPA: 7.29/10). Strong hands-on competence in <b>SQL, PostgreSQL, Python (Pandas, NumPy), "
-        "Advanced Excel, and Power BI</b> for data modeling, exploratory data analysis, and decision-support dashboards. "
-        "Published author in <i>IJFMR</i> for developing an automated analytical reporting pipeline that cut reporting turnaround by <b>70%+</b>. "
-        "Proven ability to translate business requirements into working software, having engineered and launched production products including "
-        "<b>FC Arena</b> and <b>Smart Expense Tracker</b>."
+        "Analytical and product-focused <b>B.Tech AI &amp; Data Science</b> graduate (CARE College of Engineering, CGPA 7.29/10) "
+        "with hands-on strength in <b>SQL, PostgreSQL, Python (Pandas, NumPy), Power BI, and Advanced Excel</b> for ETL workflows, "
+        "KPI tracking, and executive reporting. Published author in <i>IJFMR</i> for an automated AI reporting pipeline that cut "
+        "daily reporting turnaround by <b>70%+</b>. Experienced in building and scaling live full-stack and AI products — including "
+        "<b>FC Arena</b> (<b>200+ players</b>), <b>MatchMind Hybrid</b>, and <b>Smart Expense Tracker V3</b>."
     )
     story.append(Paragraph(summary_text, body_style))
-    story.append(Spacer(1, 14))
 
-    # 3. CORE TECHNICAL SKILLS
-    add_section_header("Core Technical Skills")
+    # 3. TECHNICAL SKILLS
+    add_section_header("Technical Skills")
     skills_data = [
         [
-            Paragraph("<b>Data & BI Analytics:</b>", item_title),
-            Paragraph("SQL, PostgreSQL, Power BI, Advanced Excel (XLOOKUP, Pivot Tables, What-If Analysis), Power Query, Relational Database Modeling, KPI Tracking, Data Cleansing, MIS Reporting.", body_style)
+            Paragraph("Data &amp; BI Analytics:", skill_label_style),
+            Paragraph(
+                "SQL, PostgreSQL, MySQL, Power BI (DAX, Dashboards), Advanced Excel (Pivot Tables, XLOOKUP, Power Query), "
+                "KPI &amp; MIS Reporting, Data Cleaning, Relational Schema Modeling.",
+                body_style,
+            ),
         ],
         [
-            Paragraph("<b>Python & Data Science:</b>", item_title),
-            Paragraph("Python, Pandas, NumPy, Exploratory Data Analysis (EDA), Statistical Aggregations, Automated Reporting Pipelines, Anomaly Detection.", body_style)
+            Paragraph("Python &amp; AI Systems:", skill_label_style),
+            Paragraph(
+                "Python, Pandas, NumPy, Exploratory Data Analysis (EDA), Anomaly Detection, NLP Summarization, "
+                "Receipt OCR Pipelines, Firebase AI Logic (Gemini Nano / Cloud).",
+                body_style,
+            ),
         ],
         [
-            Paragraph("<b>Software Engineering:</b>", item_title),
-            Paragraph("React, Next.js, Django REST Framework, NestJS, RESTful APIs, Redis, Docker, Git / GitHub, Vercel & Railway Deployment.", body_style)
-        ]
+            Paragraph("Product Engineering:", skill_label_style),
+            Paragraph(
+                "React, Next.js, TypeScript, NestJS, Django REST Framework, Prisma ORM, Redis, JWT/2FA, "
+                "Docker, Git &amp; GitHub Actions, Vercel, Railway, Capacitor Android.",
+                body_style,
+            ),
+        ],
     ]
-    skills_table = Table(skills_data, colWidths=[150, 374])
-    skills_table.setStyle(TableStyle([
-        ('VALIGN', (0,0), (-1,-1), 'TOP'),
-        ('BOTTOMPADDING', (0,0), (-1,-1), 5),
-        ('TOPPADDING', (0,0), (-1,-1), 2),
-        ('LEFTPADDING', (0,0), (-1,-1), 0),
-        ('RIGHTPADDING', (0,0), (-1,-1), 0),
-    ]))
-    story.append(skills_table)
-    story.append(Spacer(1, 14))
+    skills_tbl = Table(skills_data, colWidths=[118, CONTENT_W - 118])
+    skills_tbl.setStyle(
+        TableStyle(
+            [
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                ("TOPPADDING", (0, 0), (-1, -1), 1.5),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5),
+            ]
+        )
+    )
+    story.append(skills_tbl)
 
-    # 4. PROFESSIONAL EXPERIENCE
-    add_section_header("Professional Experience & Internships")
-    
-    # Corizo
-    exp1_header = [
-        Paragraph("<b>Data Science Intern</b> &nbsp;|&nbsp; <font color='#1A56DB'>Corizo EdTech Pvt Ltd</font>", item_title),
-        Paragraph("Aug 2025 &ndash; Sep 2025", right_meta)
-    ]
-    t_exp1 = Table([exp1_header], colWidths=[384, 140])
-    t_exp1.setStyle(TableStyle([('VALIGN', (0,0), (-1,-1), 'TOP'), ('LEFTPADDING', (0,0), (-1,-1), 0), ('RIGHTPADDING', (0,0), (-1,-1), 0)]))
-    story.append(t_exp1)
-    story.append(Spacer(1, 3))
-    story.append(Paragraph("&bull; Conducted exploratory data analysis (EDA) across structured academic and business datasets using Python (Pandas, NumPy) to evaluate student engagement patterns.", bullet_style))
-    story.append(Paragraph("&bull; Built multi-dimensional Excel reporting templates utilizing dynamic formulas, pivot tables, and conditional logic to support operational decision-making.", bullet_style))
-    story.append(Paragraph("&bull; Synthesized analytical findings into structured summary reports, communicating insights and data trends clearly to mentors and stakeholders.", bullet_style))
-    story.append(Spacer(1, 9))
+    # 4. EXPERIENCE & INTERNSHIPS
+    add_section_header("Experience & Internships")
 
-    # Kaashiv
-    exp2_header = [
-        Paragraph("<b>Networking & Systems Intern</b> &nbsp;|&nbsp; <font color='#1A56DB'>Kaashiv InfoTech</font>", item_title),
-        Paragraph("Aug 2024 &ndash; Sep 2024", right_meta)
-    ]
-    t_exp2 = Table([exp2_header], colWidths=[384, 140])
-    t_exp2.setStyle(TableStyle([('VALIGN', (0,0), (-1,-1), 'TOP'), ('LEFTPADDING', (0,0), (-1,-1), 0), ('RIGHTPADDING', (0,0), (-1,-1), 0)]))
-    story.append(t_exp2)
-    story.append(Spacer(1, 3))
-    story.append(Paragraph("&bull; Configured network topologies, IP addressing schemes, subnet masks, and packet routing protocols in simulated enterprise networking labs.", bullet_style))
-    story.append(Paragraph("&bull; Performed connectivity troubleshooting, traffic diagnostics, and technical system documentation to maintain operational continuity.", bullet_style))
-    story.append(Spacer(1, 14))
+    add_two_col_header(
+        "Data Science Intern &nbsp;|&nbsp; <font color='#1D4ED8'>Corizo EdTech Pvt Ltd</font>",
+        "Aug 2025 &ndash; Sep 2025 &middot; Remote",
+        right_w=160,
+    )
+    story.append(
+        Paragraph(
+            "&bull; Performed exploratory data analysis (EDA) on structured business datasets using Python (Pandas, NumPy) to identify engagement trends and operational bottlenecks.",
+            bullet_style,
+        )
+    )
+    story.append(
+        Paragraph(
+            "&bull; Designed dynamic Excel reporting templates with pivot tables, lookup formulas, and summary KPIs to communicate clear findings to mentors and stakeholders.",
+            bullet_style,
+        )
+    )
+    story.append(Spacer(1, 4))
 
-    # 5. KEY PROJECTS
-    add_section_header("Key Projects")
+    add_two_col_header(
+        "Networking &amp; Systems Intern &nbsp;|&nbsp; <font color='#1D4ED8'>Kaashiv InfoTech</font>",
+        "Aug 2024 &ndash; Sep 2024 &middot; Chennai",
+        right_w=160,
+    )
+    story.append(
+        Paragraph(
+            "&bull; Configured network topologies, IP addressing, subnetting, and routing fundamentals while completing structured troubleshooting and technical documentation.",
+            bullet_style,
+        )
+    )
 
-    # FC Arena
-    proj1_header = [
-        Paragraph("<b>FC Arena &ndash; Football Esports Tournament Platform</b> &nbsp;[<i>fcarena.in</i>]", item_title),
-        Paragraph("Next.js &bull; NestJS &bull; PostgreSQL &bull; Redis", right_meta)
-    ]
-    t_proj1 = Table([proj1_header], colWidths=[354, 170])
-    t_proj1.setStyle(TableStyle([('VALIGN', (0,0), (-1,-1), 'TOP'), ('LEFTPADDING', (0,0), (-1,-1), 0), ('RIGHTPADDING', (0,0), (-1,-1), 0)]))
-    story.append(t_proj1)
-    story.append(Spacer(1, 3))
-    story.append(Paragraph("&bull; Engineered and deployed a comprehensive full-stack tournament platform handling team registrations, live fixtures, and tournament brackets.", bullet_style))
-    story.append(Paragraph("&bull; Designed automated Round-Robin and Home/Away match scheduling algorithms with strict result validation and anti-duplicate count logic.", bullet_style))
-    story.append(Paragraph("&bull; Structured relational database schemas in PostgreSQL using Prisma ORM; actively deployed with 20+ competitive esports players.", bullet_style))
-    story.append(Spacer(1, 9))
+    # 5. SELECTED PROJECTS
+    add_section_header("Selected Projects")
 
-    # Smart Expense Tracker
-    proj2_header = [
-        Paragraph("<b>Smart Expense Tracker &ndash; Personal Finance Application</b> &nbsp;[<i>Live on Vercel</i>]", item_title),
-        Paragraph("Django REST &bull; React &bull; PostgreSQL &bull; OCR", right_meta)
-    ]
-    t_proj2 = Table([proj2_header], colWidths=[354, 170])
-    t_proj2.setStyle(TableStyle([('VALIGN', (0,0), (-1,-1), 'TOP'), ('LEFTPADDING', (0,0), (-1,-1), 0), ('RIGHTPADDING', (0,0), (-1,-1), 0)]))
-    story.append(t_proj2)
-    story.append(Spacer(1, 3))
-    story.append(Paragraph("&bull; Developed a responsive financial management application with category budgeting, recurring expense rules, and cash-flow analytics.", bullet_style))
-    story.append(Paragraph("&bull; Integrated an OCR receipt ingestion pipeline that automatically extracts merchant, date, amount, and GSTIN into verified database records.", bullet_style))
-    story.append(Paragraph("&bull; Implemented JWT authentication, email 2FA verification, data backup/restore utilities, and custom CSV financial reporting.", bullet_style))
-    story.append(Spacer(1, 14))
+    add_two_col_header(
+        "FC Arena &ndash; Football Esports Tournament Platform &nbsp;<link href='https://fcarena.in' color='#1D4ED8'>[fcarena.in]</link>",
+        "Next.js &middot; NestJS &middot; PostgreSQL &middot; Redis",
+        right_w=190,
+    )
+    story.append(
+        Paragraph(
+            "&bull; Built and operate a live tournament platform serving <b>200+ competitive players</b> across SOLO, DUO, and TEAM modes, replacing manual spreadsheets and chat coordination.",
+            bullet_style,
+        )
+    )
+    story.append(
+        Paragraph(
+            "&bull; Engineered automated Round-Robin &amp; Knockout fixture scheduling, OTP auth, Match Center, anti-duplicate score validation, and Redis-cached live standings on PostgreSQL/Prisma.",
+            bullet_style,
+        )
+    )
+    story.append(Spacer(1, 2.5))
+
+    add_two_col_header(
+        "MatchMind Hybrid &ndash; Football Match Intelligence &nbsp;<link href='https://matchmind-hybrid.vercel.app' color='#1D4ED8'>[Live Demo]</link>",
+        "Firebase AI Logic &middot; Gemini Nano &middot; JS",
+        right_w=190,
+    )
+    story.append(
+        Paragraph(
+            "&bull; Developed a 50-event coaching analytics workspace (#BuildHybridAI 2026) combining on-device Gemini Nano with opt-in Cloud fallback and deterministic event signals.",
+            bullet_style,
+        )
+    )
+    story.append(
+        Paragraph(
+            "&bull; Added inference provenance receipts, formula-safe CSV export, Markdown coaching briefs, and automated Chromium CI + accessibility gates verifying Hybrid-to-Cloud fallback.",
+            bullet_style,
+        )
+    )
+    story.append(Spacer(1, 2.5))
+
+    add_two_col_header(
+        "Smart Expense Tracker V3 &ndash; Finance &amp; OCR App &nbsp;<link href='https://smart-expense-tracker-v3.vercel.app' color='#1D4ED8'>[Live Demo]</link>",
+        "Django REST &middot; React &middot; PostgreSQL",
+        right_w=190,
+    )
+    story.append(
+        Paragraph(
+            "&bull; Shipped a full-stack finance app with camera/image/PDF receipt OCR extracting merchant, amount, tax, GSTIN, and UPI reference directly into normalized PostgreSQL tables.",
+            bullet_style,
+        )
+    )
+    story.append(
+        Paragraph(
+            "&bull; Implemented category budgets, cash-flow dashboards, credit-card utilization, recurring rules, email/authenticator 2FA, CSV/JSON backups, PWA, and Capacitor Android packaging.",
+            bullet_style,
+        )
+    )
+    story.append(Spacer(1, 2.5))
+
+    add_two_col_header(
+        "Customer Shopping Behaviour Analysis &nbsp;<link href='https://github.com/keerthiprakash18/customer_shopping_behaviour_analysis' color='#1D4ED8'>[GitHub]</link>",
+        "Python &middot; SQL &middot; Power BI",
+        right_w=155,
+    )
+    story.append(
+        Paragraph(
+            "&bull; Built a reproducible end-to-end analytics pipeline spanning Python (Pandas) cleaning and EDA, PostgreSQL/MySQL KPI queries, interactive Power BI visuals, and stakeholder summary.",
+            bullet_style,
+        )
+    )
+    story.append(Spacer(1, 2.5))
+    story.append(
+        Paragraph(
+            "<i>Additional builds:</i> <b>FairFlow AI</b> (<link href='https://github.com/keerthiprakash18/fairflow-ai' color='#1D4ED8'>GitHub</link> &ndash; PayPal AI Hackathon 2026, Gemini + PayPal Orders v2, zero NPM deps) &amp; "
+            "<b>LUCIFER Assistant</b> (<link href='https://github.com/keerthiprakash18/LUCIFER-ASSISTANT' color='#1D4ED8'>GitHub</link> &ndash; voice-enabled desktop AI workspace for CSV/PDF reports &amp; reminders).",
+            bullet_style,
+        )
+    )
 
     # 6. RESEARCH PUBLICATION
     add_section_header("Research Publication")
-    pub_title = Paragraph("<b>Smart Daily Report Automation System Using AI</b> &nbsp;|&nbsp; <i>IJFMR, Vol. 8, Issue 2, Mar-Apr 2026 (Paper ID: 72819)</i>", item_title)
-    story.append(pub_title)
-    story.append(Spacer(1, 3))
-    story.append(Paragraph("&bull; Authored research demonstrating automated data extraction, cleaning, and aggregation from multi-source databases using Python and Pandas.", bullet_style))
-    story.append(Paragraph("&bull; Integrated automated KPI computation, variance tracking, and NLP-driven narrative summaries, reducing manual daily report turnaround by <b>70%+</b>.", bullet_style))
-    story.append(Spacer(1, 14))
+    add_two_col_header(
+        "Smart Daily Report Automation System Using AI",
+        "IJFMR Vol. 8, Issue 2 &middot; Mar&ndash;Apr 2026",
+        right_w=185,
+    )
+    story.append(
+        Paragraph(
+            "&bull; Published paper (<b>Paper ID: 72819</b>) presenting an automated Python, Pandas, and SQL pipeline with anomaly detection and NLP-driven executive summaries.",
+            bullet_style,
+        )
+    )
+    story.append(
+        Paragraph(
+            "&bull; Cut daily operational reporting turnaround by <b>70%+</b>, automating 2&ndash;3 hours of repetitive manual data compilation and commentary each day.",
+            bullet_style,
+        )
+    )
 
-    # 7. EDUCATION & PROFESSIONAL TRAINING
-    add_section_header("Education & Professional Training")
-    
-    edu_header = [
-        Paragraph("<b>B.Tech &ndash; Artificial Intelligence & Data Science</b><br/><font color='#4B5563'>CARE College of Engineering, Tamil Nadu</font>", item_title),
-        Paragraph("<b>2022 &ndash; 2026</b><br/><font color='#1A56DB'><b>CGPA: 7.29 / 10</b></font>", right_meta)
-    ]
-    t_edu = Table([edu_header], colWidths=[384, 140])
-    t_edu.setStyle(TableStyle([('VALIGN', (0,0), (-1,-1), 'TOP'), ('LEFTPADDING', (0,0), (-1,-1), 0), ('RIGHTPADDING', (0,0), (-1,-1), 0)]))
-    story.append(t_edu)
-    story.append(Spacer(1, 5))
-
-    programs_data = [
-        [
-            Paragraph("&bull; <b>Data Analytics Intensive Program:</b> AccioJob &ndash; 6-Month Hands-on Program covering SQL, Python & Power BI (Ongoing)", bullet_style)
-        ],
-        [
-            Paragraph("&bull; <b>PwC Business Analytics Program:</b> Industry Simulation, Financial KPIs & Corporate Case Studies (Ongoing)", bullet_style)
-        ],
-        [
-            Paragraph("&bull; <b>Certifications:</b> Business Analytics with Excel (Simplilearn) &bull; Data Science Training (Corizo) &bull; Networking (Kaashiv InfoTech)", bullet_style)
-        ]
-    ]
-    t_prog = Table(programs_data, colWidths=[524])
-    t_prog.setStyle(TableStyle([
-        ('VALIGN', (0,0), (-1,-1), 'TOP'),
-        ('LEFTPADDING', (0,0), (-1,-1), 0),
-        ('RIGHTPADDING', (0,0), (-1,-1), 0),
-        ('BOTTOMPADDING', (0,0), (-1,-1), 2)
-    ]))
-    story.append(t_prog)
+    # 7. EDUCATION, PROGRAMS & CERTIFICATIONS
+    add_section_header("Education, Programs & Certifications")
+    add_two_col_header(
+        "B.Tech &ndash; AI &amp; Data Science &nbsp;|&nbsp; <font color='#4B5563'>CARE College of Engineering, Tamil Nadu</font>",
+        "2022 &ndash; 2026 &middot; <font color='#1D4ED8'>CGPA: 7.29 / 10</font>",
+        right_w=155,
+    )
+    story.append(Spacer(1, 1.5))
+    story.append(
+        Paragraph(
+            "&bull; <b>Programs:</b> AccioJob Data Analytics (6-Month, Ongoing) &nbsp;&bull;&nbsp; PwC Business Analytics Program (2026, Ongoing)",
+            bullet_style,
+        )
+    )
+    story.append(
+        Paragraph(
+            "&bull; <b>Certifications:</b> Excel Analytics (Simplilearn, 2023) &nbsp;&bull;&nbsp; Data Science (Corizo, 2025) &nbsp;&bull;&nbsp; Networking (Kaashiv, 2024)",
+            bullet_style,
+        )
+    )
 
     doc.build(story)
-    print("Executive Large-Font Resume successfully generated at:", output_path)
+    print("Resume generated successfully at:", output_path)
+
 
 if __name__ == "__main__":
-    create_executive_resume(r"C:\Users\micha\keerthi-portfolio\public\resume.pdf")
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    create_executive_resume(os.path.join(base_dir, "public", "resume.pdf"))

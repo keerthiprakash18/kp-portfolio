@@ -42,7 +42,7 @@ function getAnswerLines(question: string): string[] {
   if (q.includes("fc arena") || q.includes("esport") || q.includes("tournament")) {
     return [
       "FC Arena (fcarena.in) is a live football esports tournament management platform:",
-      "• Supports SOLO, DUO & TEAM modes with Round-Robin and Knockout brackets",
+      "• Supports SOLO, DUO & TEAM modes with Round-Robin and Knockout brackets (200+ players)",
       "• Includes OTP auth, Match Center, anti-duplicate score validation & live standings",
       "• Stack: TypeScript, Next.js, NestJS, PostgreSQL, Prisma, Redis.",
     ];

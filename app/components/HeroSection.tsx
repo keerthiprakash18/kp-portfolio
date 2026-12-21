@@ -114,7 +114,7 @@ export default function HeroSection() {
               <strong style={{ color: "#f1f5f9", fontWeight: 600 }}>CARE College of Engineering</strong>{" "}
               (2022–2026). Hands-on with SQL, PostgreSQL, Python, Power BI, and Advanced Excel —
               paired with live production builds like{" "}
-              <strong style={{ color: "#f1f5f9", fontWeight: 600 }}>FC Arena</strong>,{" "}
+              <strong style={{ color: "#f1f5f9", fontWeight: 600 }}>FC Arena</strong> (200+ players),{" "}
               <strong style={{ color: "#f1f5f9", fontWeight: 600 }}>MatchMind Hybrid</strong>, and{" "}
               <strong style={{ color: "#f1f5f9", fontWeight: 600 }}>Smart Expense Tracker V3</strong>.
             </p>

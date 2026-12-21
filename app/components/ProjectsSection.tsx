@@ -52,11 +52,11 @@ const PROJECTS: ProjectItem[] = [
     impact: [
       "Supports SOLO, DUO, and TEAM tournament modes with automated bracket scheduling.",
       "Relational database constraints prevent duplicate match result submissions.",
-      "Real players, real matches, and live production deployment at fcarena.in.",
+      "Real matches and live production deployment at fcarena.in serving 200+ players.",
     ],
     stack: ["TypeScript", "Next.js", "NestJS", "PostgreSQL", "Prisma", "Redis", "JWT"],
     metrics: [
-      { label: "Active Users", value: "20+ Players" },
+      { label: "Players", value: "200+ Users" },
       { label: "Formats", value: "RR & Knockout" },
       { label: "Data Layer", value: "PostgreSQL" },
     ],
