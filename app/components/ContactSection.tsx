@@ -3,10 +3,13 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { motion } from "framer-motion";
 import {
+  AlertCircle,
   Check,
   CheckCircle2,
   Copy,
   Download,
+  ExternalLink,
+  Loader2,
   Mail,
   MapPin,
   Phone,
@@ -16,11 +19,14 @@ import { GithubIcon, LinkedinIcon } from "./BrandIcons";
 
 const EMAIL = "keerthiprakash.kp33@gmail.com";
 const PHONE = "+91 63819 81530";
+const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${EMAIL}`;
 
 export default function ContactSection() {
-  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
-  const [submitted, setSubmitted] = useState(false);
+  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "", honey: "" });
+  const [submitState, setSubmitState] = useState<"idle" | "sending" | "sent" | "activation" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
   const [lastDraft, setLastDraft] = useState("");
+  const [lastMailto, setLastMailto] = useState(`mailto:${EMAIL}`);
   const [copiedField, setCopiedField] = useState<"email" | "phone" | "draft" | null>(null);
 
   const handleChange = (
@@ -39,16 +45,69 @@ export default function ContactSection() {
     }
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    const subjText = form.subject || "Portfolio Inquiry";
-    const bodyText = `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`;
-    setLastDraft(`Subject: ${subjText}\n\n${bodyText}`);
-    const subject = encodeURIComponent(subjText);
-    const body = encodeURIComponent(bodyText);
-    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
-    setSubmitted(true);
-    setForm({ name: "", email: "", subject: "", message: "" });
+    if (submitState === "sending") return;
+
+    const topicText = form.subject || "Portfolio Inquiry";
+    const bodyText = `Name: ${form.name.trim()}\nEmail: ${form.email.trim()}\n\n${form.message.trim()}`;
+    const mailtoHref = `mailto:${EMAIL}?subject=${encodeURIComponent(topicText)}&body=${encodeURIComponent(bodyText)}`;
+    setLastDraft(`Subject: ${topicText}\n\n${bodyText}`);
+    setLastMailto(mailtoHref);
+    setErrorMessage("");
+
+    // Honeypot check — silently skip spam bot fills
+    if (form.honey.trim().length > 0) {
+      setSubmitState("sent");
+      setForm({ name: "", email: "", subject: "", message: "", honey: "" });
+      return;
+    }
+
+    setSubmitState("sending");
+    try {
+      const response = await fetch(FORMSUBMIT_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          topic: topicText,
+          message: form.message.trim(),
+          _subject: `Portfolio Contact: ${topicText} — ${form.name.trim()}`,
+          _template: "table",
+          _honey: "",
+        }),
+      });
+
+      const data = (await response.json().catch(() => ({}))) as {
+        success?: string | boolean;
+        message?: string;
+      };
+      const isOk = data.success === true || data.success === "true";
+
+      if (response.ok && isOk) {
+        setSubmitState("sent");
+        setForm({ name: "", email: "", subject: "", message: "", honey: "" });
+        return;
+      }
+
+      if (typeof data.message === "string" && /activat/i.test(data.message)) {
+        setSubmitState("activation");
+        setErrorMessage(data.message);
+        return;
+      }
+
+      setSubmitState("error");
+      setErrorMessage(
+        data.message || "Could not deliver right now. Please use the email app or copy your message below."
+      );
+    } catch {
+      setSubmitState("error");
+      setErrorMessage("Network error while sending. Please use the email app or copy your message below.");
+    }
   };
 
   return (
@@ -194,7 +253,7 @@ export default function ContactSection() {
             className="surface-card"
             style={{ padding: "2rem" }}
           >
-            {submitted ? (
+            {submitState === "sent" ? (
               <div
                 style={{
                   textAlign: "center",
@@ -221,42 +280,103 @@ export default function ContactSection() {
                   <CheckCircle2 size={24} />
                 </div>
                 <h3 style={{ margin: 0, fontSize: "1.2rem", color: "var(--fg-bright)" }}>
-                  Email draft ready!
+                  Message sent successfully
                 </h3>
-                <p style={{ margin: 0, fontSize: "0.88rem", color: "var(--fg-secondary)", maxWidth: "360px" }}>
-                  Your mail client was triggered with your message. You can also copy{" "}
-                  <strong style={{ color: "var(--fg-bright)" }}>{EMAIL}</strong> directly.
+                <p style={{ margin: 0, fontSize: "0.88rem", color: "var(--fg-secondary)", maxWidth: "380px" }}>
+                  Thanks for reaching out — your note was sent directly to{" "}
+                  <strong style={{ color: "var(--fg-bright)" }}>{EMAIL}</strong>. I&rsquo;ll reply within 24–48 hours.
                 </p>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem", justifyContent: "center", marginTop: "0.4rem" }}>
                   <button
                     type="button"
                     onClick={() => copyValue("draft", lastDraft)}
-                    className="btn-primary"
+                    className="btn-secondary"
                   >
                     {copiedField === "draft" ? <Check size={14} /> : <Copy size={14} />}
-                    <span>{copiedField === "draft" ? "Message Copied" : "Copy Message"}</span>
+                    <span>{copiedField === "draft" ? "Copied" : "Copy Message"}</span>
                   </button>
-                  <button type="button" onClick={() => setSubmitted(false)} className="btn-secondary">
+                  <button type="button" onClick={() => setSubmitState("idle")} className="btn-primary">
                     Send Another
                   </button>
                 </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "1.15rem" }}>
+                {/* Honeypot anti-spam field */}
+                <input
+                  type="text"
+                  name="honey"
+                  value={form.honey}
+                  onChange={handleChange}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  style={{ position: "absolute", left: "-9999px", opacity: 0, pointerEvents: "none" }}
+                />
+
+                {(submitState === "activation" || submitState === "error") && (
+                  <div
+                    role="alert"
+                    style={{
+                      padding: "0.9rem 1rem",
+                      borderRadius: "10px",
+                      background: submitState === "activation" ? "var(--badge-amber-bg)" : "var(--badge-rose-bg)",
+                      border: `1px solid ${submitState === "activation" ? "var(--badge-amber-border)" : "var(--badge-rose-border)"}`,
+                      color: submitState === "activation" ? "var(--badge-amber-fg)" : "var(--badge-rose-fg)",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "0.6rem",
+                      fontSize: "0.82rem",
+                      lineHeight: 1.5,
+                    }}
+                  >
+                    <div style={{ display: "flex", alignItems: "flex-start", gap: "0.55rem" }}>
+                      <AlertCircle size={16} style={{ flexShrink: 0, marginTop: "2px" }} />
+                      <div>
+                        <strong style={{ display: "block", marginBottom: "0.15rem" }}>
+                          {submitState === "activation"
+                            ? "One-time inbox activation pending"
+                            : "Direct send didn't go through"}
+                        </strong>
+                        <span>{errorMessage}</span>
+                      </div>
+                    </div>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+                      <a
+                        href={lastMailto}
+                        className="btn-secondary"
+                        style={{ padding: "0.4rem 0.85rem", fontSize: "0.75rem" }}
+                      >
+                        <ExternalLink size={12} />
+                        <span>Open Email App</span>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => copyValue("draft", lastDraft)}
+                        className="btn-secondary"
+                        style={{ padding: "0.4rem 0.85rem", fontSize: "0.75rem" }}
+                      >
+                        {copiedField === "draft" ? <Check size={12} /> : <Copy size={12} />}
+                        <span>{copiedField === "draft" ? "Copied" : "Copy Message"}</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+
                 <div className="form-two-col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
                   <div>
                     <label htmlFor="contact-name" className="field-label">Name</label>
-                    <input id="contact-name" name="name" type="text" required value={form.name} onChange={handleChange} placeholder="Your name" className="form-field" />
+                    <input id="contact-name" name="name" type="text" required value={form.name} onChange={handleChange} placeholder="Your name" className="form-field" disabled={submitState === "sending"} />
                   </div>
                   <div>
                     <label htmlFor="contact-email" className="field-label">Email</label>
-                    <input id="contact-email" name="email" type="email" required value={form.email} onChange={handleChange} placeholder="you@company.com" className="form-field" />
+                    <input id="contact-email" name="email" type="email" required value={form.email} onChange={handleChange} placeholder="you@company.com" className="form-field" disabled={submitState === "sending"} />
                   </div>
                 </div>
 
                 <div>
                   <label htmlFor="contact-subject" className="field-label">Topic</label>
-                  <select id="contact-subject" name="subject" value={form.subject} onChange={handleChange} className="form-field">
+                  <select id="contact-subject" name="subject" value={form.subject} onChange={handleChange} className="form-field" disabled={submitState === "sending"}>
                     <option value="">Select a topic...</option>
                     <option value="Job Opportunity — Data Analyst">Job Opportunity — Data Analyst</option>
                     <option value="Job Opportunity — Business Analyst">Job Opportunity — Business Analyst</option>
@@ -269,16 +389,34 @@ export default function ContactSection() {
 
                 <div>
                   <label htmlFor="contact-message" className="field-label">Message</label>
-                  <textarea id="contact-message" name="message" required rows={5} value={form.message} onChange={handleChange} placeholder="Share a quick note about the role, team, or project..." className="form-field" style={{ resize: "vertical" }} />
+                  <textarea id="contact-message" name="message" required rows={5} value={form.message} onChange={handleChange} placeholder="Share a quick note about the role, team, or project..." className="form-field" style={{ resize: "vertical" }} disabled={submitState === "sending"} />
                 </div>
 
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "0.75rem" }}>
-                  <button type="submit" className="btn-accent" style={{ padding: "0.72rem 1.65rem" }}>
-                    <Send size={14} />
-                    <span>Open Email Draft</span>
+                  <button
+                    type="submit"
+                    disabled={submitState === "sending"}
+                    className="btn-accent"
+                    style={{
+                      padding: "0.72rem 1.65rem",
+                      opacity: submitState === "sending" ? 0.75 : 1,
+                      cursor: submitState === "sending" ? "wait" : "pointer",
+                    }}
+                  >
+                    {submitState === "sending" ? (
+                      <>
+                        <Loader2 size={14} className="spin-icon" />
+                        <span>Sending...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Send size={14} />
+                        <span>Send Message</span>
+                      </>
+                    )}
                   </button>
                   <span style={{ fontSize: "0.74rem", color: "var(--fg-muted)" }}>
-                    Replies within 24–48 hours
+                    Direct inbox delivery · Replies within 24–48h
                   </span>
                 </div>
               </form>
@@ -330,6 +468,13 @@ export default function ContactSection() {
         .icon-copy-btn:hover {
           background: var(--bg-surface-strong);
           color: var(--fg-bright);
+        }
+        .spin-icon {
+          animation: contact-spin 0.8s linear infinite;
+        }
+        @keyframes contact-spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
         }
         @media (max-width: 860px) {
           .contact-grid {
