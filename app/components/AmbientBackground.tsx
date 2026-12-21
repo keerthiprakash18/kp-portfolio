@@ -11,21 +11,10 @@ export default function AmbientBackground() {
           left: "50%",
           transform: "translateX(-50%)",
           width: "min(1100px, 120vw)",
-          height: "520px",
+          height: "500px",
           background:
-            "radial-gradient(ellipse at center, rgba(56, 189, 248, 0.12) 0%, rgba(59, 130, 246, 0.05) 45%, transparent 72%)",
+            "radial-gradient(ellipse at center, var(--bg-glow-1) 0%, var(--bg-glow-2) 45%, transparent 72%)",
           filter: "blur(60px)",
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          bottom: "-200px",
-          right: "-100px",
-          width: "600px",
-          height: "600px",
-          background: "radial-gradient(circle, rgba(99, 102, 241, 0.06) 0%, transparent 70%)",
-          filter: "blur(80px)",
         }}
       />
     </div>

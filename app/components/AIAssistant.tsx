@@ -106,7 +106,7 @@ function getAnswerLines(question: string): string[] {
   return [
     "I can share verified details about Keerthi's background and work. Try asking about:",
     "• Target roles, education, or skills (SQL, Python, Power BI, Excel)",
-    "• FC Arena, MatchMind Hybrid, FairFlow AI, or Smart Expense Tracker V3",
+    "• FC Arena (200+ players), MatchMind Hybrid, FairFlow AI, or Expense Tracker V3",
     "• IJFMR research paper (Paper ID: 72819) or contact details.",
   ];
 }
@@ -151,7 +151,6 @@ export default function AIAssistant() {
 
   return (
     <>
-      {/* Floating Trigger */}
       <motion.button
         type="button"
         whileHover={{ scale: 1.05 }}
@@ -167,20 +166,19 @@ export default function AIAssistant() {
           width: "52px",
           height: "52px",
           borderRadius: "999px",
-          background: "linear-gradient(145deg, #2563eb, #0ea5e9)",
+          background: "linear-gradient(145deg, #0f766e, #14b8a6)",
           border: "1px solid rgba(255,255,255,0.22)",
           color: "#ffffff",
           display: "inline-flex",
           alignItems: "center",
           justifyContent: "center",
           cursor: "pointer",
-          boxShadow: "0 12px 32px -6px rgba(37, 99, 235, 0.65)",
+          boxShadow: "0 12px 30px -8px rgba(15, 118, 110, 0.55)",
         }}
       >
         {open ? <X size={20} /> : <MessageSquare size={20} />}
       </motion.button>
 
-      {/* Drawer */}
       <AnimatePresence>
         {open && (
           <motion.aside
@@ -199,7 +197,7 @@ export default function AIAssistant() {
               display: "flex",
               flexDirection: "column",
               borderRadius: "18px",
-              background: "rgba(10, 14, 23, 0.95)",
+              background: "var(--bg-drawer)",
               backdropFilter: "blur(24px)",
               WebkitBackdropFilter: "blur(24px)",
               border: "1px solid var(--border-default)",
@@ -208,7 +206,6 @@ export default function AIAssistant() {
               transformOrigin: "bottom right",
             }}
           >
-            {/* Header */}
             <div
               style={{
                 padding: "0.9rem 1.1rem",
@@ -216,7 +213,7 @@ export default function AIAssistant() {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
-                background: "rgba(255,255,255,0.025)",
+                background: "var(--bg-surface-soft)",
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: "0.65rem" }}>
@@ -225,9 +222,9 @@ export default function AIAssistant() {
                     width: "32px",
                     height: "32px",
                     borderRadius: "9px",
-                    background: "rgba(56, 189, 248, 0.14)",
-                    border: "1px solid rgba(56, 189, 248, 0.25)",
-                    color: "#38bdf8",
+                    background: "var(--accent-soft)",
+                    border: "1px solid var(--accent-border)",
+                    color: "var(--accent)",
                     display: "inline-flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -236,10 +233,10 @@ export default function AIAssistant() {
                   <Bot size={16} />
                 </div>
                 <div>
-                  <div style={{ fontSize: "0.86rem", fontWeight: 700, color: "#f8fafc" }}>
+                  <div style={{ fontSize: "0.86rem", fontWeight: 700, color: "var(--fg-bright)" }}>
                     Portfolio Guide
                   </div>
-                  <div style={{ fontSize: "0.7rem", color: "#6ee7b7", display: "flex", alignItems: "center", gap: "0.35rem" }}>
+                  <div style={{ fontSize: "0.7rem", color: "var(--badge-emerald-fg)", display: "flex", alignItems: "center", gap: "0.35rem" }}>
                     <span className="status-beacon" style={{ width: 6, height: 6 }} />
                     Instant answers
                   </div>
@@ -261,7 +258,6 @@ export default function AIAssistant() {
               </button>
             </div>
 
-            {/* Messages */}
             <div
               style={{
                 flex: 1,
@@ -273,13 +269,7 @@ export default function AIAssistant() {
               }}
             >
               {messages.map((msg, i) => (
-                <div
-                  key={i}
-                  style={{
-                    display: "flex",
-                    justifyContent: msg.role === "user" ? "flex-end" : "flex-start",
-                  }}
-                >
+                <div key={i} style={{ display: "flex", justifyContent: msg.role === "user" ? "flex-end" : "flex-start" }}>
                   <div
                     style={{
                       maxWidth: "88%",
@@ -287,12 +277,12 @@ export default function AIAssistant() {
                       borderRadius: msg.role === "user" ? "13px 13px 4px 13px" : "13px 13px 13px 4px",
                       background:
                         msg.role === "user"
-                          ? "linear-gradient(135deg, #2563eb, #0ea5e9)"
-                          : "rgba(255, 255, 255, 0.05)",
+                          ? "linear-gradient(135deg, #0f766e, #14b8a6)"
+                          : "var(--bg-surface-soft)",
                       border: msg.role === "user" ? "none" : "1px solid var(--border-subtle)",
                       fontSize: "0.81rem",
                       lineHeight: 1.55,
-                      color: msg.role === "user" ? "#ffffff" : "#e2e8f0",
+                      color: msg.role === "user" ? "#ffffff" : "var(--fg-primary)",
                     }}
                   >
                     {msg.lines.map((line, lIdx) => (
@@ -306,7 +296,6 @@ export default function AIAssistant() {
               <div ref={endRef} />
             </div>
 
-            {/* Wrapped Quick Chips (Zero horizontal overflow clipping) */}
             <div
               style={{
                 padding: "0.65rem 0.85rem",
@@ -314,7 +303,7 @@ export default function AIAssistant() {
                 display: "flex",
                 flexWrap: "wrap",
                 gap: "0.35rem",
-                background: "rgba(255,255,255,0.015)",
+                background: "var(--bg-surface-soft)",
               }}
             >
               {QUICK_QUESTIONS.map((q) => (
@@ -325,11 +314,11 @@ export default function AIAssistant() {
                   style={{
                     padding: "0.26rem 0.58rem",
                     borderRadius: "999px",
-                    background: "rgba(56, 189, 248, 0.09)",
-                    border: "1px solid rgba(56, 189, 248, 0.22)",
-                    color: "#7dd3fc",
+                    background: "var(--accent-soft)",
+                    border: "1px solid var(--accent-border)",
+                    color: "var(--accent)",
                     fontSize: "0.69rem",
-                    fontWeight: 500,
+                    fontWeight: 600,
                     cursor: "pointer",
                   }}
                 >
@@ -338,7 +327,6 @@ export default function AIAssistant() {
               ))}
             </div>
 
-            {/* Input */}
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -359,12 +347,7 @@ export default function AIAssistant() {
                 className="form-field"
                 style={{ padding: "0.5rem 0.75rem", fontSize: "0.82rem" }}
               />
-              <button
-                type="submit"
-                aria-label="Send message"
-                className="btn-accent"
-                style={{ padding: "0.5rem 0.85rem", borderRadius: "8px" }}
-              >
+              <button type="submit" aria-label="Send message" className="btn-accent" style={{ padding: "0.5rem 0.85rem", borderRadius: "8px" }}>
                 <Send size={14} />
               </button>
             </form>

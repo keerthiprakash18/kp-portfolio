@@ -8,7 +8,7 @@ const SKILL_GROUPS = [
     title: "Data & Analytics",
     subtitle: "Querying, cleaning, and transforming raw datasets into reliable metrics.",
     icon: Database,
-    accent: "#38bdf8",
+    accent: "#14b8a6",
     skills: [
       { name: "SQL (PostgreSQL / MySQL)", level: 90, note: "CTEs, window functions, joins, indexing" },
       { name: "Microsoft Excel (Advanced)", level: 88, note: "Pivot tables, XLOOKUP, Power Query, MIS" },
@@ -20,7 +20,7 @@ const SKILL_GROUPS = [
     title: "Business Intelligence",
     subtitle: "Translating metrics into executive dashboards and clear narratives.",
     icon: LineChart,
-    accent: "#818cf8",
+    accent: "#0d9488",
     skills: [
       { name: "Power BI & DAX", level: 85, note: "Interactive KPI dashboards & drill-downs" },
       { name: "Business Analysis", level: 84, note: "Requirement framing & stakeholder reporting" },
@@ -32,7 +32,7 @@ const SKILL_GROUPS = [
     title: "Full-Stack Product Delivery",
     subtitle: "Turning analytical workflows into deployed, database-backed web apps.",
     icon: BarChart3,
-    accent: "#60a5fa",
+    accent: "#10b981",
     skills: [
       { name: "PostgreSQL & Prisma Design", level: 82, note: "Normalized schemas, constraints, pooling" },
       { name: "Django REST Framework", level: 78, note: "Auth, JWT, OCR APIs, CSV exports" },
@@ -44,7 +44,7 @@ const SKILL_GROUPS = [
     title: "AI & Automation Systems",
     subtitle: "Shipping practical AI features with grounded verification and guardrails.",
     icon: Cpu,
-    accent: "#34d399",
+    accent: "#059669",
     skills: [
       { name: "AI-Assisted Engineering", level: 86, note: "Rapid prototyping, audits & refactoring" },
       { name: "Prompt & Workflow Design", level: 82, note: "Structured outputs & evaluation checks" },
@@ -84,7 +84,7 @@ export default function SkillsSection() {
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           style={{ marginBottom: "2.75rem" }}
         >
-          <div className="section-eyebrow">Capabilities</div>
+          <div className="section-eyebrow">02 / Capabilities</div>
           <h2 className="section-title">
             Skills &amp; <span className="text-accent-gradient">Technical Stack</span>
           </h2>
@@ -122,9 +122,9 @@ export default function SkillsSection() {
                       width: "36px",
                       height: "36px",
                       borderRadius: "10px",
-                      background: `${group.accent}18`,
-                      border: `1px solid ${group.accent}38`,
-                      color: group.accent,
+                      background: "var(--accent-soft)",
+                      border: "1px solid var(--accent-border)",
+                      color: "var(--accent)",
                       display: "inline-flex",
                       alignItems: "center",
                       justifyContent: "center",
@@ -133,7 +133,7 @@ export default function SkillsSection() {
                   >
                     <Icon size={17} />
                   </div>
-                  <h3 style={{ margin: 0, fontSize: "1.02rem", fontWeight: 700, color: "#f8fafc", letterSpacing: "-0.015em" }}>
+                  <h3 style={{ margin: 0, fontSize: "1.02rem", fontWeight: 700, color: "var(--fg-bright)", letterSpacing: "-0.015em" }}>
                     {group.title}
                   </h3>
                 </div>
@@ -153,7 +153,7 @@ export default function SkillsSection() {
                           marginBottom: "0.3rem",
                         }}
                       >
-                        <span style={{ fontSize: "0.855rem", fontWeight: 600, color: "#f1f5f9" }}>
+                        <span style={{ fontSize: "0.855rem", fontWeight: 600, color: "var(--fg-bright)" }}>
                           {skill.name}
                         </span>
                         <span
@@ -161,7 +161,7 @@ export default function SkillsSection() {
                           style={{
                             fontFamily: "var(--font-mono), monospace",
                             fontSize: "0.74rem",
-                            color: group.accent,
+                            color: "var(--accent)",
                             fontWeight: 600,
                           }}
                         >
@@ -169,13 +169,12 @@ export default function SkillsSection() {
                         </span>
                       </div>
 
-                      {/* Reliable Progress Track & Animated Bar */}
                       <div
                         style={{
                           width: "100%",
                           height: "6px",
                           borderRadius: "999px",
-                          background: "rgba(255, 255, 255, 0.07)",
+                          background: "var(--bg-surface-strong)",
                           overflow: "hidden",
                         }}
                       >
@@ -183,12 +182,11 @@ export default function SkillsSection() {
                           initial={{ width: 0 }}
                           whileInView={{ width: `${skill.level}%` }}
                           viewport={{ once: true, amount: "some" }}
-                          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+                          transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
                           style={{
                             height: "100%",
                             borderRadius: "999px",
                             background: `linear-gradient(90deg, ${group.accent}cc 0%, ${group.accent} 100%)`,
-                            boxShadow: `0 0 12px ${group.accent}55`,
                           }}
                         />
                       </div>
@@ -204,7 +202,7 @@ export default function SkillsSection() {
           })}
         </div>
 
-        {/* Tools & Platforms Strip */}
+        {/* Tools Strip */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -233,9 +231,9 @@ export default function SkillsSection() {
                 style={{
                   padding: "0.3rem 0.72rem",
                   borderRadius: "999px",
-                  background: "rgba(255, 255, 255, 0.035)",
+                  background: "var(--bg-surface-soft)",
                   border: "1px solid var(--border-subtle)",
-                  color: "#cbd5e1",
+                  color: "var(--fg-primary)",
                   fontSize: "0.76rem",
                   fontFamily: "var(--font-mono), monospace",
                 }}

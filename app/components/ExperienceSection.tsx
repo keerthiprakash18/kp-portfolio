@@ -47,18 +47,8 @@ const TIMELINE = [
 ];
 
 const PROGRAMS = [
-  {
-    title: "Data Analytics Program",
-    issuer: "AccioJob",
-    meta: "6-Month Intensive",
-    status: "Ongoing",
-  },
-  {
-    title: "Business Analytics Program",
-    issuer: "PricewaterhouseCoopers (PwC)",
-    meta: "2026 Cohort",
-    status: "Ongoing",
-  },
+  { title: "Data Analytics Program", issuer: "AccioJob", meta: "6-Month Intensive", status: "Ongoing" },
+  { title: "Business Analytics Program", issuer: "PricewaterhouseCoopers (PwC)", meta: "2026 Cohort", status: "Ongoing" },
 ];
 
 const CERTS = [
@@ -96,20 +86,18 @@ export default function ExperienceSection() {
             alignItems: "start",
           }}
         >
-          {/* Left Timeline */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="section-eyebrow">Track Record</div>
+            <div className="section-eyebrow">05 / Track Record</div>
             <h2 className="section-title" style={{ marginBottom: "2.25rem" }}>
               Experience &amp; <span className="text-accent-gradient">Education</span>
             </h2>
 
             <div style={{ position: "relative", paddingLeft: "1.65rem" }}>
-              {/* Vertical Rail */}
               <div
                 aria-hidden="true"
                 style={{
@@ -118,7 +106,7 @@ export default function ExperienceSection() {
                   top: "10px",
                   bottom: "10px",
                   width: "1px",
-                  background: "linear-gradient(180deg, rgba(56,189,248,0.5), rgba(255,255,255,0.08))",
+                  background: "linear-gradient(180deg, var(--accent), var(--border-subtle))",
                 }}
               />
 
@@ -127,7 +115,6 @@ export default function ExperienceSection() {
                   const Icon = item.icon;
                   return (
                     <div key={item.title} style={{ position: "relative" }}>
-                      {/* Node Dot */}
                       <span
                         aria-hidden="true"
                         style={{
@@ -137,9 +124,8 @@ export default function ExperienceSection() {
                           width: "11px",
                           height: "11px",
                           borderRadius: "50%",
-                          background: "#06090f",
-                          border: "2px solid #38bdf8",
-                          boxShadow: "0 0 10px rgba(56, 189, 248, 0.5)",
+                          background: "var(--bg-base)",
+                          border: "2px solid var(--accent)",
                         }}
                       />
 
@@ -160,9 +146,9 @@ export default function ExperienceSection() {
                                 width: "32px",
                                 height: "32px",
                                 borderRadius: "8px",
-                                background: "rgba(56, 189, 248, 0.1)",
-                                border: "1px solid rgba(56, 189, 248, 0.2)",
-                                color: "#38bdf8",
+                                background: "var(--accent-soft)",
+                                border: "1px solid var(--accent-border)",
+                                color: "var(--accent)",
                                 display: "inline-flex",
                                 alignItems: "center",
                                 justifyContent: "center",
@@ -172,17 +158,17 @@ export default function ExperienceSection() {
                               <Icon size={15} />
                             </div>
                             <div>
-                              <h3 style={{ margin: 0, fontSize: "0.98rem", fontWeight: 700, color: "#f8fafc" }}>
+                              <h3 style={{ margin: 0, fontSize: "0.98rem", fontWeight: 700, color: "var(--fg-bright)" }}>
                                 {item.title}
                               </h3>
-                              <div style={{ fontSize: "0.82rem", color: "#7dd3fc", fontWeight: 500, marginTop: "0.1rem" }}>
+                              <div style={{ fontSize: "0.82rem", color: "var(--accent)", fontWeight: 600, marginTop: "0.1rem" }}>
                                 {item.org}
                               </div>
                             </div>
                           </div>
 
                           <div style={{ textAlign: "right" }}>
-                            <span className="badge badge-sky">{item.period}</span>
+                            <span className="badge badge-teal">{item.period}</span>
                             <div style={{ fontSize: "0.72rem", color: "var(--fg-muted)", marginTop: "0.28rem" }}>
                               {item.location}
                             </div>
@@ -208,7 +194,6 @@ export default function ExperienceSection() {
             </div>
           </motion.div>
 
-          {/* Right Column: Programs, Certs & Research */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -216,7 +201,6 @@ export default function ExperienceSection() {
             transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             style={{ display: "flex", flexDirection: "column", gap: "2rem" }}
           >
-            {/* Training Programs */}
             <div>
               <h3
                 style={{
@@ -225,11 +209,11 @@ export default function ExperienceSection() {
                   gap: "0.5rem",
                   fontSize: "1.05rem",
                   fontWeight: 700,
-                  color: "#f8fafc",
+                  color: "var(--fg-bright)",
                   margin: "0 0 0.9rem",
                 }}
               >
-                <TrendingUp size={16} style={{ color: "#38bdf8" }} />
+                <TrendingUp size={16} style={{ color: "var(--accent)" }} />
                 Executive &amp; Analytics Programs
               </h3>
               <div className="two-col-mini" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.75rem" }}>
@@ -239,7 +223,7 @@ export default function ExperienceSection() {
                       <span className="badge badge-emerald" style={{ fontSize: "0.64rem" }}>{prog.status}</span>
                       <span style={{ fontSize: "0.7rem", color: "var(--fg-muted)" }}>{prog.meta}</span>
                     </div>
-                    <div style={{ fontSize: "0.88rem", fontWeight: 600, color: "#f1f5f9", marginBottom: "0.2rem" }}>
+                    <div style={{ fontSize: "0.88rem", fontWeight: 600, color: "var(--fg-bright)", marginBottom: "0.2rem" }}>
                       {prog.title}
                     </div>
                     <div style={{ fontSize: "0.76rem", color: "var(--fg-secondary)" }}>{prog.issuer}</div>
@@ -248,7 +232,6 @@ export default function ExperienceSection() {
               </div>
             </div>
 
-            {/* Certifications */}
             <div>
               <h3
                 style={{
@@ -257,21 +240,21 @@ export default function ExperienceSection() {
                   gap: "0.5rem",
                   fontSize: "1.05rem",
                   fontWeight: 700,
-                  color: "#f8fafc",
+                  color: "var(--fg-bright)",
                   margin: "0 0 0.9rem",
                 }}
               >
-                <Award size={16} style={{ color: "#38bdf8" }} />
+                <Award size={16} style={{ color: "var(--accent)" }} />
                 Certifications
               </h3>
               <div className="two-col-mini" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.75rem" }}>
                 {CERTS.map((cert) => (
                   <div key={cert.title} className="surface-card" style={{ padding: "1.1rem 1.2rem" }}>
-                    <div style={{ fontSize: "0.85rem", fontWeight: 600, color: "#f1f5f9", lineHeight: 1.4, marginBottom: "0.25rem" }}>
+                    <div style={{ fontSize: "0.85rem", fontWeight: 600, color: "var(--fg-bright)", lineHeight: 1.4, marginBottom: "0.25rem" }}>
                       {cert.title}
                     </div>
                     <div style={{ fontSize: "0.75rem", color: "var(--fg-secondary)" }}>{cert.issuer}</div>
-                    <div style={{ fontSize: "0.7rem", color: "#7dd3fc", marginTop: "0.4rem", fontFamily: "var(--font-mono), monospace" }}>
+                    <div style={{ fontSize: "0.7rem", color: "var(--accent)", marginTop: "0.4rem", fontFamily: "var(--font-mono), monospace", fontWeight: 600 }}>
                       {cert.note}
                     </div>
                   </div>
@@ -279,7 +262,6 @@ export default function ExperienceSection() {
               </div>
             </div>
 
-            {/* Research Publication */}
             <div>
               <h3
                 style={{
@@ -288,11 +270,11 @@ export default function ExperienceSection() {
                   gap: "0.5rem",
                   fontSize: "1.05rem",
                   fontWeight: 700,
-                  color: "#f8fafc",
+                  color: "var(--fg-bright)",
                   margin: "0 0 0.9rem",
                 }}
               >
-                <FileText size={16} style={{ color: "#a5b4fc" }} />
+                <FileText size={16} style={{ color: "var(--accent)" }} />
                 Published Research
               </h3>
 
@@ -300,18 +282,19 @@ export default function ExperienceSection() {
                 className="surface-card"
                 style={{
                   padding: "1.45rem 1.55rem",
-                  borderColor: "rgba(129, 140, 248, 0.28)",
-                  background: "linear-gradient(180deg, rgba(129, 140, 248, 0.08) 0%, rgba(13, 19, 30, 0.78) 100%)",
+                  borderColor: "var(--accent-border)",
+                  background: "var(--accent-soft)",
                 }}
               >
-                <h4 style={{ margin: "0 0 0.35rem", fontSize: "1.02rem", fontWeight: 700, color: "#ffffff", lineHeight: 1.38 }}>
+                <h4 style={{ margin: "0 0 0.35rem", fontSize: "1.02rem", fontWeight: 700, color: "var(--fg-bright)", lineHeight: 1.38 }}>
                   Smart Daily Report Automation System Using AI
                 </h4>
                 <div
                   style={{
                     fontFamily: "var(--font-mono), monospace",
                     fontSize: "0.72rem",
-                    color: "#a5b4fc",
+                    color: "var(--accent)",
+                    fontWeight: 600,
                     marginBottom: "0.75rem",
                   }}
                 >
@@ -319,12 +302,12 @@ export default function ExperienceSection() {
                 </div>
 
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem", marginBottom: "0.95rem" }}>
-                  <span className="badge badge-indigo">IJFMR Published</span>
-                  <span className="badge badge-indigo">NLP &amp; Python</span>
+                  <span className="badge badge-teal">IJFMR Published</span>
+                  <span className="badge badge-slate">NLP &amp; Python</span>
                   <span className="badge badge-emerald">70%+ Time Saved</span>
                 </div>
 
-                <p style={{ margin: "0 0 1.1rem", fontSize: "0.85rem", color: "var(--fg-secondary)", lineHeight: 1.68 }}>
+                <p style={{ margin: "0 0 1.1rem", fontSize: "0.85rem", color: "var(--fg-primary)", lineHeight: 1.68 }}>
                   Investigates automated business reporting pipelines using Python, Pandas, KPI
                   tracking, anomaly detection, and NLP-driven executive summaries — reducing daily
                   reporting turnaround by over 70% and automating 2–3 hours of manual effort.
@@ -334,7 +317,7 @@ export default function ExperienceSection() {
                   type="button"
                   onClick={handleCopyCitation}
                   className="btn-secondary"
-                  style={{ padding: "0.42rem 0.9rem", fontSize: "0.76rem" }}
+                  style={{ padding: "0.42rem 0.9rem", fontSize: "0.76rem", background: "var(--bg-card-solid)" }}
                 >
                   {copiedCitation ? <Check size={13} /> : <Copy size={13} />}
                   <span>{copiedCitation ? "Citation Copied" : "Copy Citation"}</span>

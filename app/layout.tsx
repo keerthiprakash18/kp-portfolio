@@ -19,14 +19,17 @@ const jetbrainsMono = JetBrains_Mono({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#06090f",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#080b10" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f6f2" },
+  ],
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://keerthiprakashportfolio.vercel.app"),
   title: "Keerthi Prakash T — Data Analyst & AI Product Developer",
   description:
-    "B.Tech AI & Data Science graduate (CGPA 7.29) specializing in SQL, PostgreSQL, Python, Power BI, and Advanced Excel. Builder of FC Arena, MatchMind Hybrid, FairFlow AI, and Smart Expense Tracker V3. Published researcher in IJFMR.",
+    "B.Tech AI & Data Science graduate (CGPA 7.29) specializing in SQL, PostgreSQL, Python, Power BI, and Advanced Excel. Builder of FC Arena (200+ players), MatchMind Hybrid, FairFlow AI, and Smart Expense Tracker V3. Published researcher in IJFMR.",
   keywords: [
     "Keerthi Prakash T",
     "Data Analyst",
@@ -50,7 +53,7 @@ export const metadata: Metadata = {
     siteName: "Keerthi Prakash T",
     title: "Keerthi Prakash T — Data Analyst & AI Product Developer",
     description:
-      "Turning raw data into decisions and ideas into production products. Explore interactive SQL Data Studio, 6 shipped projects, and published IJFMR research.",
+      "Turning raw data into decisions and ideas into production products. Explore interactive SQL Data Studio, 6 shipped projects with live previews, and published IJFMR research.",
     images: [
       {
         url: "/profile.jpg",
@@ -64,7 +67,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Keerthi Prakash T — Data Analyst & AI Product Developer",
     description:
-      "Interactive SQL Data Studio, FC Arena, MatchMind Hybrid, FairFlow AI, Smart Expense Tracker V3, and IJFMR research.",
+      "Interactive SQL Data Studio, FC Arena (200+ players), MatchMind Hybrid, FairFlow AI, Smart Expense Tracker V3, and IJFMR research.",
     images: ["/profile.jpg"],
   },
   robots: {
@@ -72,6 +75,18 @@ export const metadata: Metadata = {
     follow: true,
   },
 };
+
+const themeInitScript = `
+(function(){
+  try {
+    var t = localStorage.getItem('kp-theme');
+    if (t !== 'light' && t !== 'dark') t = 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -108,8 +123,14 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+    <html
+      lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${inter.variable} ${jetbrainsMono.variable}`}
+    >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

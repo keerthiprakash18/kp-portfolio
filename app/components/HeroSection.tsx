@@ -12,9 +12,9 @@ import {
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
 
 const METRICS = [
-  { value: "7.29", label: "CGPA · AI & DS" },
-  { value: "6+", label: "Shipped Systems" },
+  { value: "200+", label: "FC Arena Players" },
   { value: "70%+", label: "Report Time Cut" },
+  { value: "7.29", label: "CGPA · AI & DS" },
   { value: "IJFMR", label: "Published Paper" },
 ];
 
@@ -25,8 +25,8 @@ export default function HeroSection() {
       style={{
         position: "relative",
         zIndex: 1,
-        paddingTop: "clamp(104px, 12vh, 136px)",
-        paddingBottom: "4.5rem",
+        paddingTop: "clamp(104px, 12vh, 134px)",
+        paddingBottom: "4.25rem",
         minHeight: "min(96vh, 920px)",
         display: "flex",
         alignItems: "center",
@@ -42,7 +42,7 @@ export default function HeroSection() {
             alignItems: "center",
           }}
         >
-          {/* Left Column — Text First on BOTH Desktop and Mobile */}
+          {/* Left Column — Text First on Desktop & Mobile */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -56,13 +56,13 @@ export default function HeroSection() {
                 gap: "0.6rem",
                 padding: "0.35rem 0.85rem",
                 borderRadius: "999px",
-                background: "rgba(16, 185, 129, 0.08)",
-                border: "1px solid rgba(16, 185, 129, 0.24)",
+                background: "var(--badge-emerald-bg)",
+                border: "1px solid var(--badge-emerald-border)",
                 marginBottom: "1.5rem",
               }}
             >
               <span className="status-beacon" />
-              <span style={{ fontSize: "0.78rem", fontWeight: 500, color: "#6ee7b7" }}>
+              <span style={{ fontSize: "0.78rem", fontWeight: 600, color: "var(--badge-emerald-fg)" }}>
                 Open to Data, BI &amp; Business Analyst roles
               </span>
             </div>
@@ -70,11 +70,11 @@ export default function HeroSection() {
             {/* Name */}
             <h1
               style={{
-                fontSize: "clamp(2.65rem, 5.4vw, 4.5rem)",
+                fontSize: "clamp(2.7rem, 5.4vw, 4.55rem)",
                 fontWeight: 800,
                 letterSpacing: "-0.04em",
                 lineHeight: 1.03,
-                color: "#ffffff",
+                color: "var(--fg-bright)",
                 margin: "0 0 1rem",
               }}
             >
@@ -85,11 +85,11 @@ export default function HeroSection() {
             {/* Subtitle */}
             <p
               style={{
-                fontSize: "clamp(1.1rem, 2vw, 1.38rem)",
+                fontSize: "clamp(1.1rem, 2vw, 1.35rem)",
                 fontWeight: 600,
                 letterSpacing: "-0.02em",
                 lineHeight: 1.38,
-                color: "#e2e8f0",
+                color: "var(--fg-bright)",
                 margin: "0 0 1.25rem",
                 maxWidth: "580px",
               }}
@@ -100,7 +100,7 @@ export default function HeroSection() {
               </span>
             </p>
 
-            {/* Focused Bio */}
+            {/* Bio */}
             <p
               style={{
                 fontSize: "0.98rem",
@@ -111,15 +111,22 @@ export default function HeroSection() {
               }}
             >
               B.Tech in Artificial Intelligence &amp; Data Science graduate from{" "}
-              <strong style={{ color: "#f1f5f9", fontWeight: 600 }}>CARE College of Engineering</strong>{" "}
+              <strong style={{ color: "var(--fg-bright)", fontWeight: 600 }}>
+                CARE College of Engineering
+              </strong>{" "}
               (2022–2026). Hands-on with SQL, PostgreSQL, Python, Power BI, and Advanced Excel —
               paired with live production builds like{" "}
-              <strong style={{ color: "#f1f5f9", fontWeight: 600 }}>FC Arena</strong> (200+ players),{" "}
-              <strong style={{ color: "#f1f5f9", fontWeight: 600 }}>MatchMind Hybrid</strong>, and{" "}
-              <strong style={{ color: "#f1f5f9", fontWeight: 600 }}>Smart Expense Tracker V3</strong>.
+              <strong style={{ color: "var(--fg-bright)", fontWeight: 600 }}>FC Arena</strong>{" "}
+              (200+ players),{" "}
+              <strong style={{ color: "var(--fg-bright)", fontWeight: 600 }}>MatchMind Hybrid</strong>,
+              and{" "}
+              <strong style={{ color: "var(--fg-bright)", fontWeight: 600 }}>
+                Smart Expense Tracker V3
+              </strong>
+              .
             </p>
 
-            {/* Primary CTAs */}
+            {/* CTAs */}
             <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", marginBottom: "1.75rem" }}>
               <a href="#projects" className="btn-primary">
                 <span>View Selected Work</span>
@@ -140,7 +147,7 @@ export default function HeroSection() {
               </a>
             </div>
 
-            {/* Social & Meta Row */}
+            {/* Social Row */}
             <div
               style={{
                 display: "flex",
@@ -191,12 +198,11 @@ export default function HeroSection() {
               className="surface-card"
               style={{
                 width: "100%",
-                maxWidth: "350px",
+                maxWidth: "348px",
                 padding: "12px",
                 borderRadius: "22px",
-                background: "rgba(13, 19, 30, 0.8)",
-                border: "1px solid rgba(255, 255, 255, 0.1)",
-                boxShadow: "0 28px 64px -18px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.08)",
+                border: "1px solid var(--border-default)",
+                boxShadow: "var(--shadow-lg)",
               }}
             >
               <div
@@ -206,20 +212,19 @@ export default function HeroSection() {
                   aspectRatio: "4 / 4.5",
                   borderRadius: "14px",
                   overflow: "hidden",
-                  background: "#0b1019",
+                  background: "var(--bg-elevated)",
                 }}
               >
                 <Image
                   src="/profile.jpg"
                   alt="Keerthi Prakash T"
                   fill
-                  sizes="(max-width: 900px) 90vw, 350px"
+                  sizes="(max-width: 900px) 90vw, 348px"
                   style={{ objectFit: "cover", objectPosition: "center 12%" }}
                   priority
                 />
               </div>
 
-              {/* Clean Caption Below Image (Never obscures the portrait) */}
               <div
                 style={{
                   display: "flex",
@@ -230,24 +235,31 @@ export default function HeroSection() {
                 }}
               >
                 <div>
-                  <div style={{ fontSize: "0.9rem", fontWeight: 700, color: "#f8fafc", letterSpacing: "-0.01em" }}>
+                  <div
+                    style={{
+                      fontSize: "0.9rem",
+                      fontWeight: 700,
+                      color: "var(--fg-bright)",
+                      letterSpacing: "-0.01em",
+                    }}
+                  >
                     Keerthi Prakash T
                   </div>
                   <div style={{ fontSize: "0.75rem", color: "var(--fg-secondary)" }}>
                     Data Analyst · AI &amp; DS &apos;26
                   </div>
                 </div>
-                <span className="badge badge-sky">AccioJob · PwC</span>
+                <span className="badge badge-teal">AccioJob · PwC</span>
               </div>
             </div>
           </motion.div>
         </div>
 
-        {/* Bottom Metric Strip */}
+        {/* Metrics Strip */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.45, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
           className="hero-metrics"
           style={{
             marginTop: "3.5rem",
@@ -273,14 +285,16 @@ export default function HeroSection() {
                   fontFamily: "var(--font-mono), monospace",
                   fontSize: "clamp(1.35rem, 2.2vw, 1.7rem)",
                   fontWeight: 700,
-                  color: "#f8fafc",
+                  color: "var(--fg-bright)",
                   letterSpacing: "-0.03em",
                   lineHeight: 1.2,
                 }}
               >
                 {item.value}
               </span>
-              <span style={{ fontSize: "0.78rem", color: "var(--fg-secondary)" }}>{item.label}</span>
+              <span style={{ fontSize: "0.78rem", color: "var(--fg-secondary)" }}>
+                {item.label}
+              </span>
             </div>
           ))}
         </motion.div>
@@ -296,7 +310,7 @@ export default function HeroSection() {
           transition: color 0.18s ease;
         }
         .hero-meta-link:hover {
-          color: #38bdf8;
+          color: var(--accent);
         }
         @media (max-width: 920px) {
           .hero-grid {

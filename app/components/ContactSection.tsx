@@ -58,7 +58,7 @@ export default function ContactSection() {
           style={{ textAlign: "center", maxWidth: "600px", margin: "0 auto 3rem" }}
         >
           <div className="section-eyebrow" style={{ justifyContent: "center" }}>
-            Get In Touch
+            06 / Get In Touch
           </div>
           <h2 className="section-title">
             Let&rsquo;s Build Something <span className="text-accent-gradient">Useful</span>
@@ -78,7 +78,6 @@ export default function ContactSection() {
             alignItems: "start",
           }}
         >
-          {/* Direct Channels */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -86,7 +85,6 @@ export default function ContactSection() {
             transition={{ duration: 0.45 }}
             style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}
           >
-            {/* Email Card with Copy */}
             <div className="surface-card" style={{ padding: "1rem 1.15rem", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.75rem" }}>
               <a
                 href={`mailto:${EMAIL}`}
@@ -97,7 +95,7 @@ export default function ContactSection() {
                 </span>
                 <div style={{ minWidth: 0 }}>
                   <div className="contact-label">Email</div>
-                  <div style={{ fontSize: "0.85rem", color: "#f1f5f9", fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                  <div style={{ fontSize: "0.85rem", color: "var(--fg-bright)", fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                     {EMAIL}
                   </div>
                 </div>
@@ -108,11 +106,10 @@ export default function ContactSection() {
                 onClick={() => copyValue("email", EMAIL)}
                 className="icon-copy-btn"
               >
-                {copiedField === "email" ? <Check size={14} style={{ color: "#34d399" }} /> : <Copy size={14} />}
+                {copiedField === "email" ? <Check size={14} style={{ color: "var(--accent-strong)" }} /> : <Copy size={14} />}
               </button>
             </div>
 
-            {/* Phone Card with Copy */}
             <div className="surface-card" style={{ padding: "1rem 1.15rem", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.75rem" }}>
               <a
                 href="tel:+916381981530"
@@ -123,7 +120,7 @@ export default function ContactSection() {
                 </span>
                 <div>
                   <div className="contact-label">Phone</div>
-                  <div style={{ fontSize: "0.85rem", color: "#f1f5f9", fontWeight: 500 }}>{PHONE}</div>
+                  <div style={{ fontSize: "0.85rem", color: "var(--fg-bright)", fontWeight: 500 }}>{PHONE}</div>
                 </div>
               </a>
               <button
@@ -132,11 +129,10 @@ export default function ContactSection() {
                 onClick={() => copyValue("phone", PHONE)}
                 className="icon-copy-btn"
               >
-                {copiedField === "phone" ? <Check size={14} style={{ color: "#34d399" }} /> : <Copy size={14} />}
+                {copiedField === "phone" ? <Check size={14} style={{ color: "var(--accent-strong)" }} /> : <Copy size={14} />}
               </button>
             </div>
 
-            {/* Social Links */}
             {[
               { icon: LinkedinIcon, label: "LinkedIn", value: "linkedin.com/in/keerthiprakasht", href: "https://linkedin.com/in/keerthiprakasht" },
               { icon: GithubIcon, label: "GitHub", value: "github.com/keerthiprakash18", href: "https://github.com/keerthiprakash18" },
@@ -149,20 +145,14 @@ export default function ContactSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="surface-card"
-                  style={{
-                    padding: "1rem 1.15rem",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "0.8rem",
-                    textDecoration: "none",
-                  }}
+                  style={{ padding: "1rem 1.15rem", display: "flex", alignItems: "center", gap: "0.8rem", textDecoration: "none" }}
                 >
                   <span className="contact-icon-box">
                     <Icon size={16} />
                   </span>
                   <div>
                     <div className="contact-label">{item.label}</div>
-                    <div style={{ fontSize: "0.85rem", color: "#7dd3fc", fontWeight: 500 }}>{item.value}</div>
+                    <div style={{ fontSize: "0.85rem", color: "var(--accent)", fontWeight: 600 }}>{item.value}</div>
                   </div>
                 </a>
               );
@@ -174,7 +164,7 @@ export default function ContactSection() {
               </span>
               <div>
                 <div className="contact-label">Location</div>
-                <div style={{ fontSize: "0.85rem", color: "#e2e8f0", fontWeight: 500 }}>
+                <div style={{ fontSize: "0.85rem", color: "var(--fg-bright)", fontWeight: 500 }}>
                   Tamil Nadu, India · Remote Friendly
                 </div>
               </div>
@@ -192,7 +182,6 @@ export default function ContactSection() {
             </a>
           </motion.div>
 
-          {/* Form Card */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -217,9 +206,9 @@ export default function ContactSection() {
                     width: "48px",
                     height: "48px",
                     borderRadius: "50%",
-                    background: "rgba(16, 185, 129, 0.14)",
-                    border: "1px solid rgba(16, 185, 129, 0.3)",
-                    color: "#34d399",
+                    background: "var(--badge-emerald-bg)",
+                    border: "1px solid var(--badge-emerald-border)",
+                    color: "var(--badge-emerald-fg)",
                     display: "inline-flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -227,19 +216,14 @@ export default function ContactSection() {
                 >
                   <CheckCircle2 size={24} />
                 </div>
-                <h3 style={{ margin: 0, fontSize: "1.2rem", color: "#f8fafc" }}>
+                <h3 style={{ margin: 0, fontSize: "1.2rem", color: "var(--fg-bright)" }}>
                   Email draft ready!
                 </h3>
                 <p style={{ margin: 0, fontSize: "0.88rem", color: "var(--fg-secondary)", maxWidth: "360px" }}>
                   Your mail client was triggered with your message. You can also copy{" "}
-                  <strong style={{ color: "#f1f5f9" }}>{EMAIL}</strong> directly.
+                  <strong style={{ color: "var(--fg-bright)" }}>{EMAIL}</strong> directly.
                 </p>
-                <button
-                  type="button"
-                  onClick={() => setSubmitted(false)}
-                  className="btn-secondary"
-                  style={{ marginTop: "0.4rem" }}
-                >
+                <button type="button" onClick={() => setSubmitted(false)} className="btn-secondary" style={{ marginTop: "0.4rem" }}>
                   Send Another Message
                 </button>
               </div>
@@ -247,48 +231,18 @@ export default function ContactSection() {
               <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "1.15rem" }}>
                 <div className="form-two-col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
                   <div>
-                    <label htmlFor="contact-name" className="field-label">
-                      Name
-                    </label>
-                    <input
-                      id="contact-name"
-                      name="name"
-                      type="text"
-                      required
-                      value={form.name}
-                      onChange={handleChange}
-                      placeholder="Your name"
-                      className="form-field"
-                    />
+                    <label htmlFor="contact-name" className="field-label">Name</label>
+                    <input id="contact-name" name="name" type="text" required value={form.name} onChange={handleChange} placeholder="Your name" className="form-field" />
                   </div>
                   <div>
-                    <label htmlFor="contact-email" className="field-label">
-                      Email
-                    </label>
-                    <input
-                      id="contact-email"
-                      name="email"
-                      type="email"
-                      required
-                      value={form.email}
-                      onChange={handleChange}
-                      placeholder="you@company.com"
-                      className="form-field"
-                    />
+                    <label htmlFor="contact-email" className="field-label">Email</label>
+                    <input id="contact-email" name="email" type="email" required value={form.email} onChange={handleChange} placeholder="you@company.com" className="form-field" />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="contact-subject" className="field-label">
-                    Topic
-                  </label>
-                  <select
-                    id="contact-subject"
-                    name="subject"
-                    value={form.subject}
-                    onChange={handleChange}
-                    className="form-field"
-                  >
+                  <label htmlFor="contact-subject" className="field-label">Topic</label>
+                  <select id="contact-subject" name="subject" value={form.subject} onChange={handleChange} className="form-field">
                     <option value="">Select a topic...</option>
                     <option value="Job Opportunity — Data Analyst">Job Opportunity — Data Analyst</option>
                     <option value="Job Opportunity — Business Analyst">Job Opportunity — Business Analyst</option>
@@ -300,20 +254,8 @@ export default function ContactSection() {
                 </div>
 
                 <div>
-                  <label htmlFor="contact-message" className="field-label">
-                    Message
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    name="message"
-                    required
-                    rows={5}
-                    value={form.message}
-                    onChange={handleChange}
-                    placeholder="Share a quick note about the role, team, or project..."
-                    className="form-field"
-                    style={{ resize: "vertical" }}
-                  />
+                  <label htmlFor="contact-message" className="field-label">Message</label>
+                  <textarea id="contact-message" name="message" required rows={5} value={form.message} onChange={handleChange} placeholder="Share a quick note about the role, team, or project..." className="form-field" style={{ resize: "vertical" }} />
                 </div>
 
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "0.75rem" }}>
@@ -336,9 +278,9 @@ export default function ContactSection() {
           width: 34px;
           height: 34px;
           border-radius: 9px;
-          background: rgba(56, 189, 248, 0.1);
-          border: 1px solid rgba(56, 189, 248, 0.2);
-          color: #38bdf8;
+          background: var(--accent-soft);
+          border: 1px solid var(--accent-border);
+          color: var(--accent);
           display: inline-flex;
           align-items: center;
           justify-content: center;
@@ -363,7 +305,7 @@ export default function ContactSection() {
           height: 32px;
           border-radius: 8px;
           border: 1px solid var(--border-subtle);
-          background: rgba(255,255,255,0.03);
+          background: var(--bg-surface-soft);
           color: var(--fg-secondary);
           display: inline-flex;
           align-items: center;
@@ -372,8 +314,8 @@ export default function ContactSection() {
           flex-shrink: 0;
         }
         .icon-copy-btn:hover {
-          background: rgba(255,255,255,0.08);
-          color: #f8fafc;
+          background: var(--bg-surface-strong);
+          color: var(--fg-bright);
         }
         @media (max-width: 860px) {
           .contact-grid {

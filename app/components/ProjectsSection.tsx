@@ -1,17 +1,22 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  ArrowRight,
   ArrowUpRight,
   BarChart3,
   Bot,
   CheckCircle2,
   Cpu,
+  Database,
+  FileSpreadsheet,
   FileText,
   Mic,
   Receipt,
   ShieldCheck,
+  Sparkles,
   Trophy,
 } from "lucide-react";
 import { GithubIcon } from "./BrandIcons";
@@ -24,9 +29,8 @@ interface ProjectItem {
   subtitle: string;
   categories: Exclude<CategoryFilter, "All">[];
   status: string;
-  statusVariant: "badge-emerald" | "badge-sky" | "badge-indigo" | "badge-amber";
+  statusVariant: "badge-emerald" | "badge-teal" | "badge-amber" | "badge-slate";
   icon: typeof Trophy;
-  accent: string;
   summary: string;
   impact: string[];
   stack: string[];
@@ -34,7 +38,8 @@ interface ProjectItem {
   liveUrl?: string;
   githubUrl?: string;
   previewHeader: string;
-  previewNote: string;
+  previewImage?: string;
+  customVisual?: "fairflow" | "shopping" | "reporting";
 }
 
 const PROJECTS: ProjectItem[] = [
@@ -43,27 +48,26 @@ const PROJECTS: ProjectItem[] = [
     title: "FC Arena",
     subtitle: "Football Esports Tournament Platform",
     categories: ["Full-Stack"],
-    status: "Live Production",
+    status: "Live · 200+ Players",
     statusVariant: "badge-emerald",
     icon: Trophy,
-    accent: "#10b981",
     summary:
-      "End-to-end tournament management platform replacing spreadsheet and WhatsApp coordination with automated Round-Robin & Knockout fixture generation, OTP auth, Match Center, and real-time standings.",
+      "End-to-end tournament management platform replacing spreadsheet and WhatsApp coordination with automated Round-Robin & Knockout brackets, OTP auth, Match Center, and real-time standings.",
     impact: [
-      "Supports SOLO, DUO, and TEAM tournament modes with automated bracket scheduling.",
-      "Relational database constraints prevent duplicate match result submissions.",
-      "Real matches and live production deployment at fcarena.in serving 200+ players.",
+      "Serving 200+ competitive players across SOLO, DUO, and TEAM tournament modes.",
+      "Relational constraints prevent duplicate match result submissions.",
+      "Live production deployment at fcarena.in with automated scheduling.",
     ],
     stack: ["TypeScript", "Next.js", "NestJS", "PostgreSQL", "Prisma", "Redis", "JWT"],
     metrics: [
       { label: "Players", value: "200+ Users" },
-      { label: "Formats", value: "RR & Knockout" },
-      { label: "Data Layer", value: "PostgreSQL" },
+      { label: "Formats", value: "RR & KO" },
+      { label: "Database", value: "PostgreSQL" },
     ],
     liveUrl: "https://fcarena.in",
     githubUrl: "https://github.com/keerthiprakash18/FC-ARENA-",
     previewHeader: "fcarena.in",
-    previewNote: "League standings · Match Center · Organizer admin",
+    previewImage: "/projects/fcarena.jpg",
   },
   {
     id: "matchmind",
@@ -71,26 +75,25 @@ const PROJECTS: ProjectItem[] = [
     subtitle: "Hybrid AI Football Match Intelligence",
     categories: ["AI Systems", "Data & BI"],
     status: "Live · #BuildHybridAI",
-    statusVariant: "badge-sky",
+    statusVariant: "badge-teal",
     icon: Cpu,
-    accent: "#38bdf8",
     summary:
       "Football coaching analytics workspace powered by Firebase AI Logic hybrid inference — running Gemini Nano on compatible Chrome desktop devices with opt-in Gemini Cloud fallback and deterministic event signals.",
     impact: [
       "Verified real Hybrid → Cloud fallback via automated headless Chromium CI checks.",
-      "50-event match notebook with deterministic coaching signals separate from generative AI.",
+      "50-event match notebook with deterministic signals kept separate from generative AI.",
       "Inference provenance receipt, CSV formula-injection guard, and accessible Markdown briefs.",
     ],
     stack: ["JavaScript", "Firebase AI Logic", "Gemini Nano", "Gemini Cloud", "Chromium CI", "A11y Gates"],
     metrics: [
-      { label: "AI Routing", value: "On-Device / Cloud" },
+      { label: "Routing", value: "Local / Cloud" },
       { label: "Notebook", value: "50 Events" },
-      { label: "Exports", value: "CSV & MD Brief" },
+      { label: "Exports", value: "CSV & MD" },
     ],
     liveUrl: "https://matchmind-hybrid.vercel.app",
     githubUrl: "https://github.com/keerthiprakash18/matchmind-hybrid",
     previewHeader: "matchmind-hybrid.vercel.app",
-    previewNote: "Deterministic metrics + provenance-tracked AI reports",
+    previewImage: "/projects/matchmind.jpg",
   },
   {
     id: "smart-expense",
@@ -98,26 +101,25 @@ const PROJECTS: ProjectItem[] = [
     subtitle: "Personal Finance & Receipt OCR Engine",
     categories: ["Full-Stack", "Data & BI"],
     status: "Deployed · PWA + Android",
-    statusVariant: "badge-sky",
+    statusVariant: "badge-teal",
     icon: Receipt,
-    accent: "#60a5fa",
     summary:
       "Production personal finance platform with automatic receipt OCR from camera, image, and scanned PDFs — extracting merchant, amount, tax, GSTIN, and UPI reference into structured budget analytics.",
     impact: [
-      "Smart merchant memory, recurring rules, multi-account transfers, and credit-card utilization.",
+      "Smart merchant memory, recurring rules, multi-account transfers, and card utilization.",
       "Monthly cash-flow dashboards, category budgets, financial calendar, and CSV/JSON backup.",
       "Email verification, optional authenticator 2FA, installable PWA, and Capacitor Android build.",
     ],
     stack: ["Python", "Django REST", "React / Vite", "PostgreSQL", "OCR Pipeline", "Capacitor"],
     metrics: [
-      { label: "OCR Fields", value: "GSTIN · UPI · Tax" },
+      { label: "OCR", value: "GSTIN · UPI" },
       { label: "Security", value: "2FA & Vault" },
-      { label: "Platforms", value: "Web · PWA · APK" },
+      { label: "Build", value: "Web · APK" },
     ],
     liveUrl: "https://smart-expense-tracker-v3.vercel.app",
     githubUrl: "https://github.com/keerthiprakash18/smart-expense-tracker-v3",
     previewHeader: "smart-expense-tracker-v3.vercel.app",
-    previewNote: "Receipt OCR → PostgreSQL ledger → budget alerts",
+    previewImage: "/projects/expense-tracker.jpg",
   },
   {
     id: "fairflow",
@@ -125,25 +127,24 @@ const PROJECTS: ProjectItem[] = [
     subtitle: "Freelancer Trust & Payment OS",
     categories: ["AI Systems", "Full-Stack"],
     status: "PayPal AI Hackathon 2026",
-    statusVariant: "badge-indigo",
+    statusVariant: "badge-slate",
     icon: ShieldCheck,
-    accent: "#818cf8",
     summary:
       "Turns conversational project briefs into structured freelancer agreements with scope-creep checks powered by Google Gemini and PayPal Sandbox Orders v2 capture — zero external NPM dependencies.",
     impact: [
       "Bridges client-freelancer trust with structured milestones and clear no-escrow safeguards.",
-      "Includes offline simulated demo mode (`npm run demo:offline`) plus real API provider mode.",
+      "Includes offline simulated demo mode plus real API provider mode.",
       "Backed by documented DESIGN.md tokens, accessibility checks, and automated quality gates.",
     ],
     stack: ["JavaScript", "Gemini API", "PayPal Orders v2", "Zero Dependencies", "REST API"],
     metrics: [
-      { label: "Event", value: "PayPal Hackathon" },
-      { label: "Runtime", value: "Zero NPM Deps" },
-      { label: "Payment", value: "Orders v2 Sandbox" },
+      { label: "Hackathon", value: "PayPal AI '26" },
+      { label: "Deps", value: "Zero NPM" },
+      { label: "Checkout", value: "Orders v2" },
     ],
     githubUrl: "https://github.com/keerthiprakash18/fairflow-ai",
-    previewHeader: "github.com/fairflow-ai",
-    previewNote: "Brief → AI agreement → milestone approval → PayPal",
+    previewHeader: "fairflow-ai · workflow architecture",
+    customVisual: "fairflow",
   },
   {
     id: "shopping-analysis",
@@ -153,33 +154,31 @@ const PROJECTS: ProjectItem[] = [
     status: "Analytics Pipeline",
     statusVariant: "badge-amber",
     icon: BarChart3,
-    accent: "#f59e0b",
     summary:
       "Complete analyst workflow transforming raw retail customer transaction data through Python cleaning and EDA, PostgreSQL/MySQL business querying, interactive Power BI dashboards, and executive reporting.",
     impact: [
-      "Structured reproducible pipeline across raw ingestion, preprocessing, SQL KPIs, and BI visuals.",
+      "Reproducible pipeline across raw ingestion, preprocessing, SQL KPIs, and BI visuals.",
       "Surfaces customer segmentation, spending patterns, and repeat-purchase drivers.",
-      "Packaged into presentation-ready findings for non-technical business stakeholders.",
+      "Packaged into presentation-ready findings for business stakeholders.",
     ],
     stack: ["Python", "Pandas", "Matplotlib", "SQL", "PostgreSQL", "Power BI", "Jupyter"],
     metrics: [
       { label: "Stage 1", value: "Python EDA" },
-      { label: "Stage 2", value: "SQL Queries" },
-      { label: "Stage 3", value: "Power BI Report" },
+      { label: "Stage 2", value: "SQL KPIs" },
+      { label: "Stage 3", value: "Power BI" },
     ],
     githubUrl: "https://github.com/keerthiprakash18/customer_shopping_behaviour_analysis",
     previewHeader: "customer_shopping_behaviour_analysis",
-    previewNote: "Raw CSV → Python cleaning → SQL → Power BI",
+    customVisual: "shopping",
   },
   {
     id: "ai-reporting",
     title: "Smart Daily Report Automation",
     subtitle: "Published IJFMR Research & Pipeline",
     categories: ["Data & BI", "AI Systems"],
-    status: "IJFMR Published · ID 72819",
-    statusVariant: "badge-indigo",
+    status: "IJFMR · Paper ID 72819",
+    statusVariant: "badge-teal",
     icon: FileText,
-    accent: "#a78bfa",
     summary:
       "Automated daily business reporting pipeline built with Python, Pandas, SQL aggregation, and NLP summarization — computing KPIs, flagging anomalies, and generating structured executive reports.",
     impact: [
@@ -189,16 +188,215 @@ const PROJECTS: ProjectItem[] = [
     ],
     stack: ["Python", "Pandas", "NumPy", "SQL", "NLP Summarization", "Automated Reporting"],
     metrics: [
-      { label: "Turnaround", value: "70%+ Faster" },
-      { label: "Daily Saved", value: "2–3 Hours" },
+      { label: "Speedup", value: "70%+ Faster" },
+      { label: "Saved", value: "2–3 hrs/day" },
       { label: "Journal", value: "IJFMR Vol. 8" },
     ],
     previewHeader: "IJFMR · Vol. 8 Issue 2 · ID 72819",
-    previewNote: "Automated ETL → KPI variance → NLP summary",
+    customVisual: "reporting",
   },
 ];
 
 const FILTERS: CategoryFilter[] = ["All", "Data & BI", "AI Systems", "Full-Stack"];
+
+function CustomProjectVisual({ kind }: { kind: "fairflow" | "shopping" | "reporting" }) {
+  if (kind === "fairflow") {
+    const steps = [
+      { icon: FileText, label: "Project Brief", sub: "Raw chat scope" },
+      { icon: Sparkles, label: "Gemini AI", sub: "Structured terms" },
+      { icon: ShieldCheck, label: "PayPal v2", sub: "Sandbox capture" },
+    ];
+    return (
+      <div
+        style={{
+          height: "100%",
+          width: "100%",
+          background: "linear-gradient(145deg, #0b1420 0%, #0f1b24 100%)",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          padding: "1.2rem",
+          gap: "0.95rem",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.4rem" }}>
+          {steps.map((step, i) => {
+            const Icon = step.icon;
+            return (
+              <div key={step.label} style={{ display: "flex", alignItems: "center", gap: "0.4rem", flex: 1 }}>
+                <div
+                  style={{
+                    flex: 1,
+                    padding: "0.65rem 0.5rem",
+                    borderRadius: "10px",
+                    background: "rgba(255,255,255,0.04)",
+                    border: "1px solid rgba(45, 212, 191, 0.22)",
+                    textAlign: "center",
+                  }}
+                >
+                  <Icon size={15} style={{ color: "#2dd4bf", margin: "0 auto 0.25rem", display: "block" }} />
+                  <div style={{ fontSize: "0.7rem", fontWeight: 700, color: "#f1f5f9" }}>{step.label}</div>
+                  <div style={{ fontSize: "0.6rem", color: "#94a3b8" }}>{step.sub}</div>
+                </div>
+                {i < steps.length - 1 && (
+                  <ArrowRight size={13} style={{ color: "#2dd4bf", flexShrink: 0, opacity: 0.7 }} />
+                )}
+              </div>
+            );
+          })}
+        </div>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            fontFamily: "var(--font-mono), monospace",
+            fontSize: "0.64rem",
+            color: "#94a3b8",
+            padding: "0.42rem 0.7rem",
+            borderRadius: "8px",
+            background: "rgba(20, 184, 166, 0.08)",
+            border: "1px solid rgba(20, 184, 166, 0.2)",
+          }}
+        >
+          <span>PAYPAL AI HACKATHON 2026</span>
+          <span style={{ color: "#5eead4" }}>ZERO NPM DEPS</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (kind === "shopping") {
+    const bars = [
+      { label: "Seg A", pct: 86 },
+      { label: "Seg B", pct: 64 },
+      { label: "Seg C", pct: 74 },
+      { label: "Seg D", pct: 52 },
+      { label: "Seg E", pct: 92 },
+      { label: "Seg F", pct: 68 },
+    ];
+    return (
+      <div
+        style={{
+          height: "100%",
+          width: "100%",
+          background: "linear-gradient(145deg, #0b1118 0%, #101922 100%)",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          padding: "1rem 1.2rem",
+        }}
+      >
+        <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
+          {[
+            { icon: FileSpreadsheet, label: "Raw CSV" },
+            { icon: Database, label: "SQL KPIs" },
+            { icon: BarChart3, label: "Power BI" },
+          ].map((s) => {
+            const Icon = s.icon;
+            return (
+              <span
+                key={s.label}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "0.3rem",
+                  padding: "0.2rem 0.5rem",
+                  borderRadius: "6px",
+                  background: "rgba(255,255,255,0.05)",
+                  border: "1px solid rgba(255,255,255,0.09)",
+                  fontSize: "0.62rem",
+                  color: "#cbd5e1",
+                  fontFamily: "var(--font-mono), monospace",
+                }}
+              >
+                <Icon size={11} style={{ color: "#fbbf24" }} />
+                {s.label}
+              </span>
+            );
+          })}
+        </div>
+        <div style={{ display: "flex", alignItems: "flex-end", gap: "0.55rem", height: "86px", paddingTop: "0.4rem" }}>
+          {bars.map((b) => (
+            <div key={b.label} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: "0.25rem", height: "100%", justifyContent: "flex-end" }}>
+              <div
+                style={{
+                  width: "100%",
+                  height: `${b.pct}%`,
+                  borderRadius: "5px 5px 2px 2px",
+                  background:
+                    b.pct >= 85
+                      ? "linear-gradient(180deg, #2dd4bf 0%, #0d9488 100%)"
+                      : "rgba(148, 163, 184, 0.35)",
+                }}
+              />
+              <span style={{ fontSize: "0.56rem", color: "#94a3b8", fontFamily: "var(--font-mono), monospace" }}>
+                {b.label}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      style={{
+        height: "100%",
+        width: "100%",
+        background: "linear-gradient(145deg, #0b141a 0%, #0e1d1c 100%)",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        padding: "1.15rem 1.25rem",
+        gap: "0.85rem",
+      }}
+    >
+      <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "0.75rem" }}>
+        <div>
+          <div style={{ fontSize: "0.62rem", color: "#5eead4", fontFamily: "var(--font-mono), monospace", letterSpacing: "0.08em" }}>
+            IJFMR · VOL 8 ISSUE 2
+          </div>
+          <div style={{ fontSize: "1.55rem", fontWeight: 800, color: "#f8fafc", letterSpacing: "-0.03em", lineHeight: 1.15 }}>
+            70%+ Faster
+          </div>
+        </div>
+        <div
+          style={{
+            padding: "0.3rem 0.6rem",
+            borderRadius: "8px",
+            background: "rgba(16, 185, 129, 0.16)",
+            border: "1px solid rgba(16, 185, 129, 0.35)",
+            fontFamily: "var(--font-mono), monospace",
+            fontSize: "0.65rem",
+            color: "#6ee7b7",
+          }}
+        >
+          2–3 hrs/day saved
+        </div>
+      </div>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "0.45rem" }}>
+        {["Multi-source ETL", "KPI Variance", "NLP Summary"].map((pill) => (
+          <div
+            key={pill}
+            style={{
+              padding: "0.42rem 0.4rem",
+              borderRadius: "7px",
+              background: "rgba(255,255,255,0.04)",
+              border: "1px solid rgba(255,255,255,0.08)",
+              textAlign: "center",
+              fontSize: "0.64rem",
+              color: "#cbd5e1",
+              fontWeight: 500,
+            }}
+          >
+            {pill}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function ProjectsSection() {
   const [filter, setFilter] = useState<CategoryFilter>("All");
@@ -212,7 +410,6 @@ export default function ProjectsSection() {
   return (
     <section id="projects" className="section">
       <div className="container">
-        {/* Header + Filter Bar */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -228,17 +425,16 @@ export default function ProjectsSection() {
           }}
         >
           <div>
-            <div className="section-eyebrow">Selected Work</div>
+            <div className="section-eyebrow">03 / Selected Work</div>
             <h2 className="section-title">
               Projects &amp; <span className="text-accent-gradient">Case Studies</span>
             </h2>
             <p className="section-subtitle">
-              Real products, analytics pipelines, and published research built directly from my
-              GitHub repositories and live deployments.
+              Real products, analytics pipelines, and published research — featuring live previews
+              straight from production.
             </p>
           </div>
 
-          {/* Segmented Filter Tabs */}
           <div
             role="tablist"
             aria-label="Filter projects by category"
@@ -248,7 +444,7 @@ export default function ProjectsSection() {
               gap: "0.25rem",
               padding: "4px",
               borderRadius: "999px",
-              background: "rgba(255, 255, 255, 0.04)",
+              background: "var(--bg-surface-soft)",
               border: "1px solid var(--border-subtle)",
             }}
           >
@@ -267,7 +463,7 @@ export default function ProjectsSection() {
                     borderRadius: "999px",
                     border: "none",
                     background: "transparent",
-                    color: selected ? "#06090f" : "var(--fg-secondary)",
+                    color: selected ? "var(--btn-primary-fg)" : "var(--fg-secondary)",
                     fontSize: "0.78rem",
                     fontWeight: 600,
                     cursor: "pointer",
@@ -282,7 +478,7 @@ export default function ProjectsSection() {
                         position: "absolute",
                         inset: 0,
                         borderRadius: "999px",
-                        background: "#f8fafc",
+                        background: "var(--btn-primary-bg)",
                         zIndex: 0,
                       }}
                     />
@@ -294,14 +490,13 @@ export default function ProjectsSection() {
           </div>
         </motion.div>
 
-        {/* Responsive 2-Column Project Cards */}
         <motion.div
           layout
           className="projects-grid"
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-            gap: "1.25rem",
+            gap: "1.3rem",
           }}
         >
           <AnimatePresence mode="popLayout">
@@ -317,116 +512,133 @@ export default function ProjectsSection() {
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.97 }}
                   transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                  className="surface-card"
+                  className="surface-card project-card"
                   style={{
-                    padding: "1.5rem",
+                    overflow: "hidden",
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "space-between",
-                    gap: "1.25rem",
                   }}
                 >
-                  <div>
-                    {/* Top Row: Icon + Status */}
+                  {/* Top Browser Frame with Real Screenshot or Custom Visual */}
+                  <div
+                    style={{
+                      borderBottom: "1px solid var(--border-subtle)",
+                      background: "#0a0e14",
+                    }}
+                  >
                     <div
                       style={{
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "space-between",
-                        gap: "0.75rem",
-                        marginBottom: "1rem",
-                        flexWrap: "wrap",
+                        padding: "0.45rem 0.85rem",
+                        background: "rgba(255,255,255,0.03)",
+                        borderBottom: "1px solid rgba(255,255,255,0.07)",
+                        fontFamily: "var(--font-mono), monospace",
+                        fontSize: "0.66rem",
+                        color: "#94a3b8",
                       }}
                     >
-                      <div style={{ display: "flex", alignItems: "center", gap: "0.65rem" }}>
-                        <div
-                          style={{
-                            width: "36px",
-                            height: "36px",
-                            borderRadius: "10px",
-                            background: `${project.accent}1a`,
-                            border: `1px solid ${project.accent}38`,
-                            color: project.accent,
-                            display: "inline-flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            flexShrink: 0,
-                          }}
-                        >
-                          <Icon size={17} />
-                        </div>
-                        <span style={{ fontSize: "0.75rem", color: "var(--fg-muted)", fontWeight: 500 }}>
-                          {project.subtitle}
-                        </span>
+                      <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
+                        <span style={{ width: 7, height: 7, borderRadius: "50%", background: "rgba(255,255,255,0.2)" }} />
+                        <span style={{ width: 7, height: 7, borderRadius: "50%", background: "rgba(255,255,255,0.2)" }} />
+                        <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#14b8a6" }} />
                       </div>
-                      <span className={`badge ${project.statusVariant}`}>{project.status}</span>
+                      <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                        {project.previewHeader}
+                      </span>
                     </div>
 
-                    {/* Title */}
-                    <h3
-                      style={{
-                        margin: "0 0 0.85rem",
-                        fontSize: "1.3rem",
-                        fontWeight: 700,
-                        letterSpacing: "-0.025em",
-                        color: "#ffffff",
-                      }}
-                    >
-                      {project.title}
-                    </h3>
-
-                    {/* Compact Window Telemetry Preview */}
                     <div
                       style={{
-                        borderRadius: "11px",
-                        background: "rgba(5, 8, 14, 0.85)",
-                        border: "1px solid var(--border-subtle)",
+                        position: "relative",
+                        width: "100%",
+                        aspectRatio: "16 / 9",
                         overflow: "hidden",
-                        marginBottom: "1.1rem",
                       }}
                     >
+                      {project.previewImage ? (
+                        <Image
+                          src={project.previewImage}
+                          alt={`${project.title} live preview`}
+                          fill
+                          sizes="(max-width: 900px) 100vw, 560px"
+                          className="project-preview-img"
+                          style={{ objectFit: "cover", objectPosition: "top center" }}
+                        />
+                      ) : project.customVisual ? (
+                        <CustomProjectVisual kind={project.customVisual} />
+                      ) : null}
+                    </div>
+                  </div>
+
+                  {/* Card Body */}
+                  <div
+                    style={{
+                      padding: "1.35rem 1.45rem 1.25rem",
+                      display: "flex",
+                      flexDirection: "column",
+                      flex: 1,
+                      justifyContent: "space-between",
+                      gap: "1rem",
+                    }}
+                  >
+                    <div>
                       <div
                         style={{
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "space-between",
-                          padding: "0.45rem 0.75rem",
-                          borderBottom: "1px solid var(--border-subtle)",
-                          background: "rgba(255, 255, 255, 0.025)",
-                          fontFamily: "var(--font-mono), monospace",
-                          fontSize: "0.67rem",
-                          color: "var(--fg-muted)",
+                          gap: "0.6rem",
+                          marginBottom: "0.65rem",
+                          flexWrap: "wrap",
                         }}
                       >
-                        <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
-                          <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#334155" }} />
-                          <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#334155" }} />
-                          <span style={{ width: 7, height: 7, borderRadius: "50%", background: project.accent }} />
+                        <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                          <Icon size={15} style={{ color: "var(--accent)", flexShrink: 0 }} />
+                          <span style={{ fontSize: "0.74rem", color: "var(--fg-muted)", fontWeight: 500 }}>
+                            {project.subtitle}
+                          </span>
                         </div>
-                        <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                          {project.previewHeader}
-                        </span>
+                        <span className={`badge ${project.statusVariant}`}>{project.status}</span>
                       </div>
+
+                      <h3
+                        style={{
+                          margin: "0 0 0.75rem",
+                          fontSize: "1.24rem",
+                          fontWeight: 700,
+                          letterSpacing: "-0.025em",
+                          color: "var(--fg-bright)",
+                        }}
+                      >
+                        {project.title}
+                      </h3>
+
+                      {/* Quick 3-Stat Row */}
                       <div
                         style={{
                           display: "grid",
                           gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
                           gap: "0.5rem",
-                          padding: "0.75rem",
+                          padding: "0.6rem 0.75rem",
+                          borderRadius: "10px",
+                          background: "var(--bg-surface-soft)",
+                          border: "1px solid var(--border-subtle)",
+                          marginBottom: "0.95rem",
                         }}
                       >
                         {project.metrics.map((m) => (
                           <div key={m.label} style={{ minWidth: 0 }}>
-                            <div style={{ fontSize: "0.64rem", color: "var(--fg-muted)", marginBottom: "0.15rem" }}>
-                              {m.label}
-                            </div>
+                            <div style={{ fontSize: "0.62rem", color: "var(--fg-muted)" }}>{m.label}</div>
                             <div
                               className="tabular-nums"
                               style={{
                                 fontFamily: "var(--font-mono), monospace",
-                                fontSize: "0.74rem",
+                                fontSize: "0.72rem",
                                 fontWeight: 600,
-                                color: "#e2e8f0",
+                                color: "var(--fg-bright)",
                                 overflow: "hidden",
                                 textOverflow: "ellipsis",
                                 whiteSpace: "nowrap",
@@ -437,103 +649,99 @@ export default function ProjectsSection() {
                           </div>
                         ))}
                       </div>
+
+                      {/* Inner Tab Switcher */}
+                      <div
+                        style={{
+                          display: "inline-flex",
+                          gap: "0.2rem",
+                          padding: "3px",
+                          borderRadius: "8px",
+                          background: "var(--bg-surface-soft)",
+                          border: "1px solid var(--border-subtle)",
+                          marginBottom: "0.75rem",
+                        }}
+                      >
+                        {(["overview", "impact", "stack"] as const).map((t) => (
+                          <button
+                            key={t}
+                            type="button"
+                            onClick={() => setActiveTabs((prev) => ({ ...prev, [project.id]: t }))}
+                            style={{
+                              padding: "0.26rem 0.68rem",
+                              borderRadius: "6px",
+                              border: "none",
+                              fontSize: "0.71rem",
+                              fontWeight: 600,
+                              textTransform: "capitalize",
+                              cursor: "pointer",
+                              background: tab === t ? "var(--accent-soft)" : "transparent",
+                              color: tab === t ? "var(--accent)" : "var(--fg-muted)",
+                              transition: "all 0.15s ease",
+                            }}
+                          >
+                            {t}
+                          </button>
+                        ))}
+                      </div>
+
+                      <div style={{ minHeight: "76px" }}>
+                        {tab === "overview" && (
+                          <p style={{ margin: 0, fontSize: "0.855rem", color: "var(--fg-secondary)", lineHeight: 1.65 }}>
+                            {project.summary}
+                          </p>
+                        )}
+                        {tab === "impact" && (
+                          <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: "0.4rem" }}>
+                            {project.impact.map((bullet, i) => (
+                              <li key={i} style={{ display: "flex", gap: "0.45rem", fontSize: "0.82rem", color: "var(--fg-primary)", lineHeight: 1.5 }}>
+                                <CheckCircle2 size={14} style={{ color: "var(--accent)", flexShrink: 0, marginTop: "3px" }} />
+                                <span>{bullet}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        {tab === "stack" && (
+                          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.36rem" }}>
+                            {project.stack.map((tech) => (
+                              <span
+                                key={tech}
+                                style={{
+                                  padding: "0.22rem 0.56rem",
+                                  borderRadius: "6px",
+                                  background: "var(--bg-surface-soft)",
+                                  border: "1px solid var(--border-subtle)",
+                                  color: "var(--fg-bright)",
+                                  fontFamily: "var(--font-mono), monospace",
+                                  fontSize: "0.7rem",
+                                }}
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
                     </div>
 
-                    {/* Inner Tab Switcher */}
+                    {/* Action Footer */}
                     <div
                       style={{
-                        display: "inline-flex",
-                        gap: "0.2rem",
-                        padding: "3px",
-                        borderRadius: "8px",
-                        background: "rgba(255, 255, 255, 0.035)",
-                        border: "1px solid var(--border-subtle)",
-                        marginBottom: "0.9rem",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "0.55rem",
+                        paddingTop: "0.95rem",
+                        borderTop: "1px solid var(--border-subtle)",
+                        flexWrap: "wrap",
                       }}
                     >
-                      {(["overview", "impact", "stack"] as const).map((t) => (
-                        <button
-                          key={t}
-                          type="button"
-                          onClick={() => setActiveTabs((prev) => ({ ...prev, [project.id]: t }))}
-                          style={{
-                            padding: "0.28rem 0.7rem",
-                            borderRadius: "6px",
-                            border: "none",
-                            fontSize: "0.72rem",
-                            fontWeight: 600,
-                            textTransform: "capitalize",
-                            cursor: "pointer",
-                            background: tab === t ? "rgba(56, 189, 248, 0.16)" : "transparent",
-                            color: tab === t ? "#7dd3fc" : "var(--fg-muted)",
-                            transition: "all 0.15s ease",
-                          }}
-                        >
-                          {t}
-                        </button>
-                      ))}
-                    </div>
-
-                    {/* Tab Body */}
-                    <div style={{ minHeight: "86px" }}>
-                      {tab === "overview" && (
-                        <p style={{ margin: 0, fontSize: "0.87rem", color: "var(--fg-secondary)", lineHeight: 1.68 }}>
-                          {project.summary}
-                        </p>
-                      )}
-                      {tab === "impact" && (
-                        <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: "0.45rem" }}>
-                          {project.impact.map((bullet, i) => (
-                            <li key={i} style={{ display: "flex", gap: "0.5rem", fontSize: "0.83rem", color: "#cbd5e1", lineHeight: 1.55 }}>
-                              <CheckCircle2 size={14} style={{ color: project.accent, flexShrink: 0, marginTop: "3px" }} />
-                              <span>{bullet}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                      {tab === "stack" && (
-                        <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
-                          {project.stack.map((tech) => (
-                            <span
-                              key={tech}
-                              style={{
-                                padding: "0.25rem 0.6rem",
-                                borderRadius: "6px",
-                                background: "rgba(255,255,255,0.04)",
-                                border: "1px solid var(--border-subtle)",
-                                color: "#e2e8f0",
-                                fontFamily: "var(--font-mono), monospace",
-                                fontSize: "0.72rem",
-                              }}
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Footer Actions */}
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      gap: "0.75rem",
-                      paddingTop: "1rem",
-                      borderTop: "1px solid var(--border-subtle)",
-                      flexWrap: "wrap",
-                    }}
-                  >
-                    <div style={{ display: "flex", gap: "0.55rem", flexWrap: "wrap" }}>
                       {project.liveUrl && (
                         <a
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="btn-primary"
-                          style={{ padding: "0.45rem 0.95rem", fontSize: "0.78rem" }}
+                          style={{ padding: "0.42rem 0.92rem", fontSize: "0.77rem" }}
                         >
                           <span>Live Demo</span>
                           <ArrowUpRight size={13} />
@@ -545,7 +753,7 @@ export default function ProjectsSection() {
                           target="_blank"
                           rel="noopener noreferrer"
                           className="btn-secondary"
-                          style={{ padding: "0.45rem 0.95rem", fontSize: "0.78rem" }}
+                          style={{ padding: "0.42rem 0.92rem", fontSize: "0.77rem" }}
                         >
                           <GithubIcon size={13} />
                           <span>Source Code</span>
@@ -555,14 +763,13 @@ export default function ProjectsSection() {
                         <a
                           href="#experience"
                           className="btn-secondary"
-                          style={{ padding: "0.45rem 0.95rem", fontSize: "0.78rem" }}
+                          style={{ padding: "0.42rem 0.92rem", fontSize: "0.77rem" }}
                         >
                           <FileText size={13} />
                           <span>Citation Details</span>
                         </a>
                       )}
                     </div>
-                    <span style={{ fontSize: "0.71rem", color: "var(--fg-muted)" }}>{project.previewNote}</span>
                   </div>
                 </motion.article>
               );
@@ -570,7 +777,7 @@ export default function ProjectsSection() {
           </AnimatePresence>
         </motion.div>
 
-        {/* Compact Additional Build Strip: LUCIFER Assistant */}
+        {/* Additional Build Strip: LUCIFER Assistant */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -579,7 +786,7 @@ export default function ProjectsSection() {
           className="surface-card"
           style={{
             marginTop: "1.25rem",
-            padding: "1.2rem 1.5rem",
+            padding: "1.2rem 1.45rem",
             display: "flex",
             flexWrap: "wrap",
             alignItems: "center",
@@ -593,9 +800,9 @@ export default function ProjectsSection() {
                 width: "38px",
                 height: "38px",
                 borderRadius: "10px",
-                background: "rgba(56, 189, 248, 0.1)",
-                border: "1px solid rgba(56, 189, 248, 0.22)",
-                color: "#38bdf8",
+                background: "var(--accent-soft)",
+                border: "1px solid var(--accent-border)",
+                color: "var(--accent)",
                 display: "inline-flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -606,7 +813,7 @@ export default function ProjectsSection() {
             </div>
             <div>
               <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" }}>
-                <span style={{ fontSize: "0.92rem", fontWeight: 700, color: "#f8fafc" }}>
+                <span style={{ fontSize: "0.92rem", fontWeight: 700, color: "var(--fg-bright)" }}>
                   LUCIFER Assistant
                 </span>
                 <span className="badge badge-neutral" style={{ fontSize: "0.66rem" }}>
@@ -633,6 +840,12 @@ export default function ProjectsSection() {
       </div>
 
       <style>{`
+        .project-preview-img {
+          transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .project-card:hover .project-preview-img {
+          transform: scale(1.035);
+        }
         @media (max-width: 900px) {
           .projects-grid {
             grid-template-columns: 1fr !important;

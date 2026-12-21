@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Menu, Search, X } from "lucide-react";
+import { ArrowUpRight, Menu, Moon, Search, Sun, X } from "lucide-react";
+import { useTheme } from "./ThemeProvider";
 
 const NAV_ITEMS = [
   { label: "About", href: "#about", id: "about" },
@@ -17,11 +18,10 @@ export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>("");
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 24);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 24);
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
@@ -38,9 +38,7 @@ export default function Navigation() {
         const visible = entries
           .filter((e) => e.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]) {
-          setActiveId(visible[0].target.id);
-        }
+        if (visible[0]) setActiveId(visible[0].target.id);
       },
       { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] }
     );
@@ -64,11 +62,11 @@ export default function Navigation() {
         height: "70px",
         display: "flex",
         alignItems: "center",
-        transition: "background-color 0.25s ease, border-color 0.25s ease, backdrop-filter 0.25s ease",
-        backgroundColor: scrolled ? "rgba(6, 9, 15, 0.8)" : "rgba(6, 9, 15, 0.2)",
-        backdropFilter: scrolled ? "blur(20px) saturate(160%)" : "blur(8px)",
-        WebkitBackdropFilter: scrolled ? "blur(20px) saturate(160%)" : "blur(8px)",
-        borderBottom: scrolled ? "1px solid rgba(255, 255, 255, 0.08)" : "1px solid rgba(255, 255, 255, 0.03)",
+        transition: "background-color 0.25s ease, border-color 0.25s ease",
+        backgroundColor: scrolled ? "var(--bg-header)" : "transparent",
+        backdropFilter: scrolled ? "blur(20px) saturate(160%)" : "blur(6px)",
+        WebkitBackdropFilter: scrolled ? "blur(20px) saturate(160%)" : "blur(6px)",
+        borderBottom: scrolled ? "1px solid var(--border-subtle)" : "1px solid transparent",
       }}
     >
       <div
@@ -97,8 +95,8 @@ export default function Navigation() {
               width: "32px",
               height: "32px",
               borderRadius: "9px",
-              background: "linear-gradient(145deg, #1d4ed8, #0ea5e9)",
-              border: "1px solid rgba(255,255,255,0.2)",
+              background: "linear-gradient(145deg, #0f766e, #14b8a6)",
+              border: "1px solid rgba(255,255,255,0.22)",
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
@@ -107,7 +105,7 @@ export default function Navigation() {
               fontWeight: 700,
               color: "#ffffff",
               letterSpacing: "-0.04em",
-              boxShadow: "0 4px 16px -4px rgba(56, 189, 248, 0.45)",
+              boxShadow: "0 4px 16px -4px rgba(20, 184, 166, 0.45)",
             }}
           >
             KP
@@ -117,7 +115,7 @@ export default function Navigation() {
               fontSize: "0.9rem",
               fontWeight: 700,
               letterSpacing: "-0.02em",
-              color: "#f8fafc",
+              color: "var(--fg-bright)",
             }}
           >
             Keerthi<span style={{ color: "var(--fg-muted)", fontWeight: 500 }}> / portfolio</span>
@@ -125,7 +123,11 @@ export default function Navigation() {
         </a>
 
         {/* Desktop Nav */}
-        <nav aria-label="Primary navigation" className="nav-desktop" style={{ display: "flex", alignItems: "center", gap: "0.2rem" }}>
+        <nav
+          aria-label="Primary navigation"
+          className="nav-desktop"
+          style={{ display: "flex", alignItems: "center", gap: "0.2rem" }}
+        >
           {NAV_ITEMS.map((item) => {
             const isActive = activeId === item.id;
             return (
@@ -138,7 +140,7 @@ export default function Navigation() {
                   borderRadius: "999px",
                   fontSize: "0.825rem",
                   fontWeight: isActive ? 600 : 500,
-                  color: isActive ? "#ffffff" : "var(--fg-secondary)",
+                  color: isActive ? "var(--fg-bright)" : "var(--fg-secondary)",
                   textDecoration: "none",
                   transition: "color 0.2s ease",
                 }}
@@ -151,8 +153,8 @@ export default function Navigation() {
                       position: "absolute",
                       inset: 0,
                       borderRadius: "999px",
-                      background: "rgba(255, 255, 255, 0.08)",
-                      border: "1px solid rgba(255, 255, 255, 0.1)",
+                      background: "var(--bg-surface-strong)",
+                      border: "1px solid var(--border-subtle)",
                       zIndex: -1,
                     }}
                   />
@@ -164,7 +166,7 @@ export default function Navigation() {
         </nav>
 
         {/* Actions */}
-        <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", flexShrink: 0 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexShrink: 0 }}>
           <button
             type="button"
             onClick={openPalette}
@@ -174,14 +176,13 @@ export default function Navigation() {
               display: "inline-flex",
               alignItems: "center",
               gap: "0.45rem",
-              padding: "0.38rem 0.7rem",
+              padding: "0.38rem 0.68rem",
               borderRadius: "999px",
-              background: "rgba(255, 255, 255, 0.04)",
+              background: "var(--bg-surface-soft)",
               border: "1px solid var(--border-subtle)",
               color: "var(--fg-secondary)",
               fontSize: "0.75rem",
               cursor: "pointer",
-              transition: "border-color 0.2s ease, color 0.2s ease",
             }}
           >
             <Search size={13} />
@@ -191,12 +192,35 @@ export default function Navigation() {
                 fontSize: "0.68rem",
                 padding: "0.08rem 0.35rem",
                 borderRadius: "4px",
-                background: "rgba(255, 255, 255, 0.07)",
-                color: "var(--fg-primary)",
+                background: "var(--bg-surface-strong)",
+                color: "var(--fg-bright)",
               }}
             >
               ⌘K
             </kbd>
+          </button>
+
+          {/* Theme Toggle (Light / Dark) */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            style={{
+              width: "35px",
+              height: "35px",
+              borderRadius: "999px",
+              background: "var(--bg-surface-soft)",
+              border: "1px solid var(--border-default)",
+              color: "var(--fg-bright)",
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              cursor: "pointer",
+              transition: "background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease",
+            }}
+          >
+            {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
           </button>
 
           <a
@@ -223,9 +247,9 @@ export default function Navigation() {
               alignItems: "center",
               justifyContent: "center",
               borderRadius: "10px",
-              background: "rgba(255,255,255,0.05)",
+              background: "var(--bg-surface-soft)",
               border: "1px solid var(--border-default)",
-              color: "#ffffff",
+              color: "var(--fg-bright)",
               cursor: "pointer",
             }}
           >
@@ -248,7 +272,7 @@ export default function Navigation() {
               top: "70px",
               left: 0,
               right: 0,
-              background: "rgba(8, 12, 20, 0.96)",
+              background: "var(--bg-drawer)",
               backdropFilter: "blur(24px)",
               WebkitBackdropFilter: "blur(24px)",
               borderBottom: "1px solid var(--border-default)",
@@ -269,8 +293,8 @@ export default function Navigation() {
                   borderRadius: "10px",
                   fontSize: "0.95rem",
                   fontWeight: activeId === item.id ? 600 : 500,
-                  color: activeId === item.id ? "#38bdf8" : "#e2e8f0",
-                  background: activeId === item.id ? "rgba(56, 189, 248, 0.08)" : "transparent",
+                  color: activeId === item.id ? "var(--accent)" : "var(--fg-primary)",
+                  background: activeId === item.id ? "var(--accent-soft)" : "transparent",
                   textDecoration: "none",
                 }}
               >
@@ -282,7 +306,7 @@ export default function Navigation() {
       </AnimatePresence>
 
       <style>{`
-        @media (max-width: 900px) {
+        @media (max-width: 920px) {
           .nav-desktop {
             display: none !important;
           }

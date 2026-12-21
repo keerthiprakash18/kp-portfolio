@@ -1,5 +1,6 @@
 import MotionShell from "./components/MotionShell";
 import AmbientBackground from "./components/AmbientBackground";
+import ScrollProgress from "./components/ScrollProgress";
 import Navigation from "./components/Navigation";
 import CommandPalette from "./components/CommandPalette";
 import HeroSection from "./components/HeroSection";
@@ -16,6 +17,7 @@ export default function Home() {
   return (
     <MotionShell>
       <AmbientBackground />
+      <ScrollProgress />
       <CommandPalette />
       <Navigation />
 

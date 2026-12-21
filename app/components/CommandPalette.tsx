@@ -9,23 +9,27 @@ import {
   Database,
   FileText,
   Mail,
+  Moon,
   Receipt,
   Search,
   ShieldCheck,
+  Sun,
   Trophy,
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
+import { useTheme } from "./ThemeProvider";
 
 interface CommandItem {
   id: string;
   title: string;
   subtitle: string;
-  category: "Navigate" | "Projects" | "Connect";
+  category: "Navigate" | "Projects" | "Connect" | "Preferences";
   icon: ComponentType<{ size?: number; className?: string }>;
   run: () => void;
 }
 
 export default function CommandPalette() {
+  const { theme, toggleTheme } = useTheme();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(0);
@@ -33,6 +37,17 @@ export default function CommandPalette() {
 
   const items = useMemo<CommandItem[]>(
     () => [
+      {
+        id: "theme",
+        title: theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode",
+        subtitle: "Toggle warm paper light or charcoal dark theme",
+        category: "Preferences",
+        icon: theme === "dark" ? Sun : Moon,
+        run: () => {
+          toggleTheme();
+          setOpen(false);
+        },
+      },
       {
         id: "datalab",
         title: "Open SQL Data Studio",
@@ -47,7 +62,7 @@ export default function CommandPalette() {
       {
         id: "resume",
         title: "Open Resume PDF",
-        subtitle: "Download latest single-page resume",
+        subtitle: "Download latest single-page ATS resume",
         category: "Navigate",
         icon: FileText,
         run: () => {
@@ -57,7 +72,7 @@ export default function CommandPalette() {
       },
       {
         id: "fcarena",
-        title: "FC Arena (Live)",
+        title: "FC Arena (Live · 200+ Players)",
         subtitle: "fcarena.in — Football esports tournament platform",
         category: "Projects",
         icon: Trophy,
@@ -154,7 +169,7 @@ export default function CommandPalette() {
         },
       },
     ],
-    []
+    [theme, toggleTheme]
   );
 
   const filtered = useMemo(() => {
@@ -212,7 +227,7 @@ export default function CommandPalette() {
               position: "fixed",
               inset: 0,
               zIndex: 900,
-              background: "rgba(3, 6, 12, 0.72)",
+              background: "var(--scrim)",
               backdropFilter: "blur(10px)",
               WebkitBackdropFilter: "blur(10px)",
               display: "flex",
@@ -234,13 +249,12 @@ export default function CommandPalette() {
                 width: "100%",
                 maxWidth: "560px",
                 borderRadius: "16px",
-                background: "#0b1019",
+                background: "var(--bg-elevated)",
                 border: "1px solid var(--border-default)",
                 boxShadow: "var(--shadow-lg)",
                 overflow: "hidden",
               }}
             >
-              {/* Search Bar */}
               <div
                 style={{
                   display: "flex",
@@ -250,7 +264,7 @@ export default function CommandPalette() {
                   borderBottom: "1px solid var(--border-subtle)",
                 }}
               >
-                <Search size={16} style={{ color: "#38bdf8", flexShrink: 0 }} />
+                <Search size={16} style={{ color: "var(--accent)", flexShrink: 0 }} />
                 <input
                   autoFocus
                   type="text"
@@ -259,13 +273,13 @@ export default function CommandPalette() {
                     setQuery(e.target.value);
                     setSelected(0);
                   }}
-                  placeholder="Jump to a project, section, or link..."
+                  placeholder="Jump to a project, theme, section, or link..."
                   style={{
                     width: "100%",
                     background: "transparent",
                     border: "none",
                     outline: "none",
-                    color: "#f8fafc",
+                    color: "var(--fg-bright)",
                     fontSize: "0.92rem",
                     fontFamily: "inherit",
                   }}
@@ -276,7 +290,7 @@ export default function CommandPalette() {
                     fontSize: "0.66rem",
                     padding: "0.18rem 0.45rem",
                     borderRadius: "5px",
-                    background: "rgba(255,255,255,0.06)",
+                    background: "var(--bg-surface-soft)",
                     color: "var(--fg-secondary)",
                   }}
                 >
@@ -284,7 +298,6 @@ export default function CommandPalette() {
                 </kbd>
               </div>
 
-              {/* Items */}
               <div style={{ maxHeight: "340px", overflowY: "auto", padding: "0.45rem" }}>
                 {filtered.length === 0 ? (
                   <div style={{ padding: "2rem", textAlign: "center", fontSize: "0.85rem", color: "var(--fg-muted)" }}>
@@ -309,7 +322,7 @@ export default function CommandPalette() {
                           padding: "0.65rem 0.8rem",
                           borderRadius: "10px",
                           border: "none",
-                          background: active ? "rgba(56, 189, 248, 0.14)" : "transparent",
+                          background: active ? "var(--accent-soft)" : "transparent",
                           cursor: "pointer",
                           textAlign: "left",
                         }}
@@ -320,8 +333,8 @@ export default function CommandPalette() {
                               width: "30px",
                               height: "30px",
                               borderRadius: "8px",
-                              background: active ? "rgba(56, 189, 248, 0.2)" : "rgba(255,255,255,0.05)",
-                              color: active ? "#7dd3fc" : "var(--fg-secondary)",
+                              background: active ? "var(--accent-soft)" : "var(--bg-surface-soft)",
+                              color: active ? "var(--accent)" : "var(--fg-secondary)",
                               display: "inline-flex",
                               alignItems: "center",
                               justifyContent: "center",
@@ -331,18 +344,10 @@ export default function CommandPalette() {
                             <Icon size={15} />
                           </span>
                           <div style={{ minWidth: 0 }}>
-                            <div style={{ fontSize: "0.85rem", fontWeight: 600, color: "#f8fafc" }}>
+                            <div style={{ fontSize: "0.85rem", fontWeight: 600, color: "var(--fg-bright)" }}>
                               {item.title}
                             </div>
-                            <div
-                              style={{
-                                fontSize: "0.73rem",
-                                color: "var(--fg-muted)",
-                                overflow: "hidden",
-                                textOverflow: "ellipsis",
-                                whiteSpace: "nowrap",
-                              }}
-                            >
+                            <div style={{ fontSize: "0.73rem", color: "var(--fg-muted)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                               {item.subtitle}
                             </div>
                           </div>
@@ -356,12 +361,11 @@ export default function CommandPalette() {
                 )}
               </div>
 
-              {/* Footer */}
               <div
                 style={{
                   padding: "0.55rem 1rem",
                   borderTop: "1px solid var(--border-subtle)",
-                  background: "rgba(0,0,0,0.3)",
+                  background: "var(--bg-surface-soft)",
                   display: "flex",
                   justifyContent: "space-between",
                   fontSize: "0.7rem",
@@ -376,7 +380,6 @@ export default function CommandPalette() {
         )}
       </AnimatePresence>
 
-      {/* Subtle Copy Toast */}
       <AnimatePresence>
         {toast && (
           <motion.div
@@ -394,11 +397,11 @@ export default function CommandPalette() {
               gap: "0.45rem",
               padding: "0.55rem 1rem",
               borderRadius: "999px",
-              background: "#0d131e",
-              border: "1px solid rgba(16, 185, 129, 0.35)",
-              color: "#6ee7b7",
+              background: "var(--bg-card-solid)",
+              border: "1px solid var(--accent-border)",
+              color: "var(--accent)",
               fontSize: "0.8rem",
-              fontWeight: 500,
+              fontWeight: 600,
               boxShadow: "var(--shadow-md)",
             }}
           >

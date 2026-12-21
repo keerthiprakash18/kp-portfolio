@@ -15,13 +15,14 @@ import {
 import {
   BarChart2,
   Check,
+  Columns2,
   Copy,
   Download,
   Lightbulb,
   Play,
   Table2,
-  Columns2,
 } from "lucide-react";
+import { useTheme } from "./ThemeProvider";
 
 type ViewMode = "split" | "table" | "chart";
 
@@ -120,7 +121,7 @@ ORDER BY DATE_TRUNC('month', txn_date);`,
     chartLabel: "Inflow (₹)",
     secondaryLabel: "Outflow (₹)",
     insight:
-      "October 2026 shows the only net deficit (-₹9,900) in the 6-month window, driven by a ₹25.1K outflow spike over September. Average monthly surplus across the period sits at ₹9,733.",
+      "October 2026 shows the only net deficit (-₹9,900) in the 6-month window, driven by a ₹25.1K outflow spike over September. Average monthly surplus sits at ₹9,733.",
   },
   {
     id: "budget_variance",
@@ -190,7 +191,6 @@ function highlightSqlLine(line: string, lineIdx: number): ReactNode {
       </span>
     );
   }
-
   const tokens = line.split(/(\s+|'[^']*'|[(),;.*\/\-+=<>]+)/g);
   return (
     <span key={lineIdx}>
@@ -206,14 +206,14 @@ function highlightSqlLine(line: string, lineIdx: number): ReactNode {
         const upper = tok.toUpperCase();
         if (SQL_KEYWORDS.has(upper)) {
           return (
-            <span key={i} style={{ color: "#7dd3fc", fontWeight: 600 }}>
+            <span key={i} style={{ color: "#5eead4", fontWeight: 600 }}>
               {tok}
             </span>
           );
         }
         if (SQL_FUNCTIONS.has(upper)) {
           return (
-            <span key={i} style={{ color: "#a5b4fc" }}>
+            <span key={i} style={{ color: "#cbd5e1", fontWeight: 500 }}>
               {tok}
             </span>
           );
@@ -226,7 +226,7 @@ function highlightSqlLine(line: string, lineIdx: number): ReactNode {
           );
         }
         return (
-          <span key={i} style={{ color: "#e2e8f0" }}>
+          <span key={i} style={{ color: "#e5e7eb" }}>
             {tok}
           </span>
         );
@@ -245,16 +245,18 @@ function escapeCsvCell(val: string | number): string {
 }
 
 export default function DataLabSection() {
+  const { theme } = useTheme();
   const [activeIdx, setActiveIdx] = useState(0);
   const [viewMode, setViewMode] = useState<ViewMode>("split");
   const [running, setRunning] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const q = QUERIES[activeIdx];
+  const isLight = theme === "light";
 
   const handleRun = () => {
     setRunning(true);
-    window.setTimeout(() => setRunning(false), 420);
+    window.setTimeout(() => setRunning(false), 380);
   };
 
   const handleCopy = async () => {
@@ -263,7 +265,7 @@ export default function DataLabSection() {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1600);
     } catch {
-      // Ignore clipboard failures on restricted contexts
+      // ignore clipboard errors
     }
   };
 
@@ -284,10 +286,10 @@ export default function DataLabSection() {
   };
 
   const barColorForStatus = (status?: string) => {
-    if (status === "OVER") return "#f43f5e";
-    if (status === "NEAR") return "#f59e0b";
-    if (status === "OK") return "#10b981";
-    return "#38bdf8";
+    if (status === "OVER") return isLight ? "#be123c" : "#f43f5e";
+    if (status === "NEAR") return isLight ? "#b45309" : "#f59e0b";
+    if (status === "OK") return isLight ? "#047857" : "#10b981";
+    return isLight ? "#0f766e" : "#14b8a6";
   };
 
   return (
@@ -300,13 +302,13 @@ export default function DataLabSection() {
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           style={{ marginBottom: "2.25rem" }}
         >
-          <div className="section-eyebrow">Interactive Demo</div>
+          <div className="section-eyebrow">04 / Data Studio</div>
           <h2 className="section-title">
-            SQL <span className="text-accent-gradient">Data Studio</span>
+            SQL <span className="text-accent-gradient">Data Lab</span>
           </h2>
           <p className="section-subtitle">
-            Explore real PostgreSQL-style queries paired with live interactive charts, business
-            insights, Copy SQL, and safe CSV export. All records are simulated for demonstration.
+            Explore PostgreSQL-style queries paired with interactive charts, executive insights,
+            Copy SQL, and formula-safe CSV export. Simulated client-side dataset.
           </p>
         </motion.div>
 
@@ -317,7 +319,7 @@ export default function DataLabSection() {
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           style={{
             borderRadius: "18px",
-            background: "#090d16",
+            background: "var(--bg-card-solid)",
             border: "1px solid var(--border-default)",
             boxShadow: "var(--shadow-lg)",
             overflow: "hidden",
@@ -332,11 +334,10 @@ export default function DataLabSection() {
               justifyContent: "space-between",
               gap: "0.75rem",
               padding: "0.8rem 1.15rem",
-              background: "rgba(255, 255, 255, 0.025)",
+              background: "var(--bg-surface-soft)",
               borderBottom: "1px solid var(--border-subtle)",
             }}
           >
-            {/* Query Tabs */}
             <div style={{ display: "flex", flexWrap: "wrap", gap: "0.35rem" }}>
               {QUERIES.map((item, idx) => {
                 const active = activeIdx === idx;
@@ -349,10 +350,10 @@ export default function DataLabSection() {
                       padding: "0.38rem 0.78rem",
                       borderRadius: "8px",
                       border: active
-                        ? "1px solid rgba(56, 189, 248, 0.35)"
+                        ? "1px solid var(--accent-border)"
                         : "1px solid transparent",
-                      background: active ? "rgba(56, 189, 248, 0.14)" : "transparent",
-                      color: active ? "#7dd3fc" : "var(--fg-secondary)",
+                      background: active ? "var(--accent-soft)" : "transparent",
+                      color: active ? "var(--accent)" : "var(--fg-secondary)",
                       fontSize: "0.78rem",
                       fontWeight: 600,
                       cursor: "pointer",
@@ -365,23 +366,12 @@ export default function DataLabSection() {
               })}
             </div>
 
-            {/* Right Controls */}
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.45rem" }}>
-              <button
-                type="button"
-                onClick={handleCopy}
-                className="studio-btn"
-                title="Copy SQL query"
-              >
+              <button type="button" onClick={handleCopy} className="studio-btn">
                 {copied ? <Check size={13} /> : <Copy size={13} />}
                 <span>{copied ? "Copied" : "Copy SQL"}</span>
               </button>
-              <button
-                type="button"
-                onClick={handleExportCsv}
-                className="studio-btn"
-                title="Download results as CSV"
-              >
+              <button type="button" onClick={handleExportCsv} className="studio-btn">
                 <Download size={13} />
                 <span>CSV</span>
               </button>
@@ -398,7 +388,7 @@ export default function DataLabSection() {
             </div>
           </div>
 
-          {/* Workspace Split: SQL Editor (left) + Output (right) */}
+          {/* Split Workspace */}
           <div
             className="studio-workspace"
             style={{
@@ -406,11 +396,11 @@ export default function DataLabSection() {
               gridTemplateColumns: "minmax(0, 0.92fr) minmax(0, 1.08fr)",
             }}
           >
-            {/* SQL Editor */}
+            {/* Dark Terminal SQL Editor (Always crisp high-contrast dark in both themes) */}
             <div
               style={{
                 padding: "1.25rem",
-                background: "#05080f",
+                background: "#0a0f14",
                 borderRight: "1px solid var(--border-subtle)",
                 minWidth: 0,
               }}
@@ -422,7 +412,7 @@ export default function DataLabSection() {
                   justifyContent: "space-between",
                   fontFamily: "var(--font-mono), monospace",
                   fontSize: "0.68rem",
-                  color: "var(--fg-muted)",
+                  color: "#64748b",
                   marginBottom: "0.85rem",
                 }}
               >
@@ -443,7 +433,7 @@ export default function DataLabSection() {
                   <div key={i} style={{ display: "flex", gap: "0.9rem" }}>
                     <span
                       style={{
-                        color: "#3f4b5e",
+                        color: "#475569",
                         userSelect: "none",
                         minWidth: "18px",
                         textAlign: "right",
@@ -458,7 +448,7 @@ export default function DataLabSection() {
               </pre>
             </div>
 
-            {/* Output Pane */}
+            {/* Results Pane (Theme-aware!) */}
             <div
               style={{
                 padding: "1.25rem",
@@ -466,10 +456,9 @@ export default function DataLabSection() {
                 flexDirection: "column",
                 gap: "1rem",
                 minWidth: 0,
-                background: "#0a0f1a",
+                background: "var(--bg-card-solid)",
               }}
             >
-              {/* Status + View Mode Switch */}
               <div
                 style={{
                   display: "flex",
@@ -490,10 +479,10 @@ export default function DataLabSection() {
                   }}
                 >
                   <span>
-                    <strong style={{ color: "#34d399" }}>{q.rows.length}</strong> rows
+                    <strong style={{ color: "var(--accent-strong)" }}>{q.rows.length}</strong> rows
                   </span>
                   <span>
-                    <strong style={{ color: "#7dd3fc" }}>{q.latency}</strong> simulated
+                    <strong style={{ color: "var(--accent)" }}>{q.latency}</strong> simulated
                   </span>
                 </div>
 
@@ -503,7 +492,7 @@ export default function DataLabSection() {
                     gap: "2px",
                     padding: "2px",
                     borderRadius: "7px",
-                    background: "rgba(255,255,255,0.04)",
+                    background: "var(--bg-surface-soft)",
                     border: "1px solid var(--border-subtle)",
                   }}
                 >
@@ -531,8 +520,8 @@ export default function DataLabSection() {
                           fontSize: "0.7rem",
                           fontWeight: 600,
                           cursor: "pointer",
-                          background: active ? "rgba(255,255,255,0.12)" : "transparent",
-                          color: active ? "#f8fafc" : "var(--fg-muted)",
+                          background: active ? "var(--bg-surface-strong)" : "transparent",
+                          color: active ? "var(--fg-bright)" : "var(--fg-muted)",
                         }}
                       >
                         <Icon size={12} />
@@ -543,7 +532,6 @@ export default function DataLabSection() {
                 </div>
               </div>
 
-              {/* Loading State */}
               {running ? (
                 <div
                   style={{
@@ -562,8 +550,8 @@ export default function DataLabSection() {
                       width: "24px",
                       height: "24px",
                       borderRadius: "50%",
-                      border: "2.5px solid rgba(56, 189, 248, 0.2)",
-                      borderTopColor: "#38bdf8",
+                      border: "2.5px solid var(--accent-soft)",
+                      borderTopColor: "var(--accent)",
                       animation: "spin-loader 0.7s linear infinite",
                     }}
                   />
@@ -571,109 +559,189 @@ export default function DataLabSection() {
                 </div>
               ) : (
                 <>
-                  {/* Results Table */}
+                  {/* Desktop Table */}
                   {(viewMode === "split" || viewMode === "table") && (
-                    <div
-                      style={{
-                        width: "100%",
-                        overflowX: "auto",
-                        borderRadius: "10px",
-                        border: "1px solid var(--border-subtle)",
-                        background: "rgba(5, 8, 14, 0.6)",
-                      }}
-                    >
-                      <table
-                        className="tabular-nums"
+                    <>
+                      <div
+                        className="studio-table-desktop"
                         style={{
                           width: "100%",
-                          borderCollapse: "collapse",
-                          fontFamily: "var(--font-mono), monospace",
-                          fontSize: "0.74rem",
+                          overflowX: "auto",
+                          borderRadius: "10px",
+                          border: "1px solid var(--border-subtle)",
+                          background: "var(--bg-surface-soft)",
                         }}
                       >
-                        <thead>
-                          <tr>
-                            {q.columns.map((col) => (
-                              <th
-                                key={col.key}
+                        <table
+                          className="tabular-nums"
+                          style={{
+                            width: "100%",
+                            borderCollapse: "collapse",
+                            fontFamily: "var(--font-mono), monospace",
+                            fontSize: "0.74rem",
+                          }}
+                        >
+                          <thead>
+                            <tr>
+                              {q.columns.map((col) => (
+                                <th
+                                  key={col.key}
+                                  style={{
+                                    textAlign: col.align || "left",
+                                    padding: "0.58rem 0.72rem",
+                                    color: "var(--accent)",
+                                    fontWeight: 600,
+                                    fontSize: "0.67rem",
+                                    letterSpacing: "0.04em",
+                                    textTransform: "uppercase",
+                                    borderBottom: "1px solid var(--border-subtle)",
+                                    whiteSpace: "nowrap",
+                                  }}
+                                >
+                                  {col.label}
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {q.rows.map((row, rIdx) => (
+                              <tr
+                                key={rIdx}
                                 style={{
-                                  textAlign: col.align || "left",
-                                  padding: "0.58rem 0.72rem",
-                                  color: "#7dd3fc",
-                                  fontWeight: 600,
-                                  fontSize: "0.67rem",
-                                  letterSpacing: "0.04em",
-                                  textTransform: "uppercase",
-                                  borderBottom: "1px solid var(--border-subtle)",
-                                  whiteSpace: "nowrap",
-                                  background: "rgba(255,255,255,0.02)",
+                                  background:
+                                    rIdx % 2 === 1 ? "var(--bg-surface-soft)" : "transparent",
                                 }}
                               >
-                                {col.label}
-                              </th>
+                                {q.columns.map((col) => {
+                                  const val = row[col.key];
+                                  const isStatus = col.key === "status";
+                                  const isNet = col.key === "net" && typeof val === "number";
+                                  return (
+                                    <td
+                                      key={col.key}
+                                      style={{
+                                        textAlign: col.align || "left",
+                                        padding: "0.52rem 0.72rem",
+                                        whiteSpace: "nowrap",
+                                        borderBottom:
+                                          rIdx === q.rows.length - 1
+                                            ? "none"
+                                            : "1px solid var(--border-subtle)",
+                                        color: isNet
+                                          ? val < 0
+                                            ? isLight ? "#be123c" : "#fda4af"
+                                            : isLight ? "#047857" : "#6ee7b7"
+                                          : "var(--fg-bright)",
+                                      }}
+                                    >
+                                      {isStatus ? (
+                                        <span
+                                          className={`badge ${
+                                            val === "OVER"
+                                              ? "badge-rose"
+                                              : val === "NEAR"
+                                              ? "badge-amber"
+                                              : "badge-emerald"
+                                          }`}
+                                          style={{ fontSize: "0.64rem", padding: "0.14rem 0.45rem" }}
+                                        >
+                                          {val}
+                                        </span>
+                                      ) : typeof val === "number" ? (
+                                        val.toLocaleString("en-IN")
+                                      ) : (
+                                        val
+                                      )}
+                                    </td>
+                                  );
+                                })}
+                              </tr>
                             ))}
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {q.rows.map((row, rIdx) => (
-                            <tr
+                          </tbody>
+                        </table>
+                      </div>
+
+                      {/* Mobile Zero-Scroll Compact Cards (< 640px) */}
+                      <div className="studio-cards-mobile" style={{ display: "none", flexDirection: "column", gap: "0.5rem" }}>
+                        {q.rows.map((row, rIdx) => {
+                          const primaryCol = q.columns[0];
+                          const restCols = q.columns.slice(1);
+                          return (
+                            <div
                               key={rIdx}
                               style={{
-                                background:
-                                  rIdx % 2 === 1 ? "rgba(255,255,255,0.018)" : "transparent",
+                                padding: "0.7rem 0.85rem",
+                                borderRadius: "10px",
+                                border: "1px solid var(--border-subtle)",
+                                background: "var(--bg-surface-soft)",
+                                display: "flex",
+                                flexDirection: "column",
+                                gap: "0.45rem",
                               }}
                             >
-                              {q.columns.map((col) => {
-                                const val = row[col.key];
-                                const isStatus = col.key === "status";
-                                const isNet = col.key === "net" && typeof val === "number";
-                                return (
-                                  <td
-                                    key={col.key}
-                                    style={{
-                                      textAlign: col.align || "left",
-                                      padding: "0.52rem 0.72rem",
-                                      whiteSpace: "nowrap",
-                                      borderBottom:
-                                        rIdx === q.rows.length - 1
-                                          ? "none"
-                                          : "1px solid rgba(255,255,255,0.035)",
-                                      color: isNet
-                                        ? val < 0
-                                          ? "#fda4af"
-                                          : "#6ee7b7"
-                                        : "#e2e8f0",
-                                    }}
+                              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem" }}>
+                                <span style={{ fontSize: "0.84rem", fontWeight: 700, color: "var(--fg-bright)" }}>
+                                  {row[primaryCol.key]}
+                                </span>
+                                {"status" in row && (
+                                  <span
+                                    className={`badge ${
+                                      row.status === "OVER"
+                                        ? "badge-rose"
+                                        : row.status === "NEAR"
+                                        ? "badge-amber"
+                                        : "badge-emerald"
+                                    }`}
+                                    style={{ fontSize: "0.62rem" }}
                                   >
-                                    {isStatus ? (
-                                      <span
-                                        className={`badge ${
-                                          val === "OVER"
-                                            ? "badge-rose"
-                                            : val === "NEAR"
-                                            ? "badge-amber"
-                                            : "badge-emerald"
-                                        }`}
-                                        style={{ fontSize: "0.64rem", padding: "0.14rem 0.45rem" }}
-                                      >
-                                        {val}
-                                      </span>
-                                    ) : typeof val === "number" ? (
-                                      val.toLocaleString("en-IN")
-                                    ) : (
-                                      val
-                                    )}
-                                  </td>
-                                );
-                              })}
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
+                                    {row.status}
+                                  </span>
+                                )}
+                              </div>
+                              <div
+                                className="tabular-nums"
+                                style={{
+                                  display: "grid",
+                                  gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+                                  gap: "0.4rem",
+                                  fontFamily: "var(--font-mono), monospace",
+                                }}
+                              >
+                                {restCols
+                                  .filter((c) => c.key !== "status")
+                                  .map((c) => {
+                                    const v = row[c.key];
+                                    const isNet = c.key === "net" && typeof v === "number";
+                                    return (
+                                      <div key={c.key}>
+                                        <div style={{ fontSize: "0.6rem", color: "var(--fg-muted)", textTransform: "uppercase" }}>
+                                          {c.label}
+                                        </div>
+                                        <div
+                                          style={{
+                                            fontSize: "0.74rem",
+                                            fontWeight: 600,
+                                            color: isNet
+                                              ? v < 0
+                                                ? isLight ? "#be123c" : "#fda4af"
+                                                : isLight ? "#047857" : "#6ee7b7"
+                                              : "var(--fg-bright)",
+                                          }}
+                                        >
+                                          {typeof v === "number" ? v.toLocaleString("en-IN") : v}
+                                        </div>
+                                      </div>
+                                    );
+                                  })}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </>
                   )}
 
-                  {/* Interactive Recharts Chart */}
+                  {/* Recharts Visualization */}
                   {(viewMode === "split" || viewMode === "chart") && (
                     <div
                       style={{
@@ -682,7 +750,7 @@ export default function DataLabSection() {
                         padding: "0.6rem 0.5rem 0.25rem",
                         borderRadius: "10px",
                         border: "1px solid var(--border-subtle)",
-                        background: "rgba(5, 8, 14, 0.55)",
+                        background: "var(--bg-surface-soft)",
                       }}
                     >
                       <ResponsiveContainer width="100%" height="100%">
@@ -690,16 +758,16 @@ export default function DataLabSection() {
                           data={q.chartData}
                           margin={{ top: 8, right: 12, left: -8, bottom: 2 }}
                         >
-                          <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />
+                          <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
                           <XAxis
                             dataKey="name"
                             interval={0}
-                            tick={{ fill: "#9aa6b8", fontSize: 10.5 }}
-                            axisLine={{ stroke: "rgba(255,255,255,0.08)" }}
+                            tick={{ fill: "var(--chart-tick)", fontSize: 10.5 }}
+                            axisLine={{ stroke: "var(--border-subtle)" }}
                             tickLine={false}
                           />
                           <YAxis
-                            tick={{ fill: "#6c7a8f", fontSize: 10 }}
+                            tick={{ fill: "var(--chart-tick)", fontSize: 10 }}
                             axisLine={false}
                             tickLine={false}
                             width={48}
@@ -712,26 +780,26 @@ export default function DataLabSection() {
                             }
                           />
                           <Tooltip
-                            cursor={{ fill: "rgba(255,255,255,0.04)" }}
+                            cursor={{ fill: "var(--bg-surface-strong)" }}
                             contentStyle={{
-                              backgroundColor: "#0d131e",
-                              border: "1px solid rgba(255,255,255,0.14)",
+                              backgroundColor: "var(--chart-tooltip-bg)",
+                              border: "1px solid var(--border-default)",
                               borderRadius: "8px",
                               fontSize: "0.76rem",
-                              color: "#f1f5f9",
+                              color: "var(--chart-tooltip-fg)",
                             }}
                           />
                           <Bar dataKey="value" name={q.chartLabel} radius={[5, 5, 0, 0]} maxBarSize={38}>
                             {q.chartData.map((entry, idx) => (
-                              <Cell key={idx} fill={barColorForStatus(entry.status)} fillOpacity={0.9} />
+                              <Cell key={idx} fill={barColorForStatus(entry.status)} fillOpacity={0.92} />
                             ))}
                           </Bar>
                           {q.secondaryLabel && (
                             <Bar
                               dataKey="secondary"
                               name={q.secondaryLabel}
-                              fill="#818cf8"
-                              fillOpacity={0.85}
+                              fill={isLight ? "#64748b" : "#94a3b8"}
+                              fillOpacity={0.78}
                               radius={[5, 5, 0, 0]}
                               maxBarSize={38}
                             />
@@ -743,7 +811,7 @@ export default function DataLabSection() {
                 </>
               )}
 
-              {/* Insight Callout */}
+              {/* Insight */}
               <div
                 style={{
                   display: "flex",
@@ -751,16 +819,16 @@ export default function DataLabSection() {
                   alignItems: "flex-start",
                   padding: "0.85rem 1rem",
                   borderRadius: "10px",
-                  background: "rgba(56, 189, 248, 0.07)",
-                  border: "1px solid rgba(56, 189, 248, 0.2)",
+                  background: "var(--accent-soft)",
+                  border: "1px solid var(--accent-border)",
                   fontSize: "0.81rem",
-                  color: "#cbd5e1",
+                  color: "var(--fg-primary)",
                   lineHeight: 1.6,
                 }}
               >
-                <Lightbulb size={15} style={{ color: "#38bdf8", flexShrink: 0, marginTop: "2px" }} />
+                <Lightbulb size={15} style={{ color: "var(--accent)", flexShrink: 0, marginTop: "2px" }} />
                 <div>
-                  <strong style={{ color: "#7dd3fc" }}>Insight: </strong>
+                  <strong style={{ color: "var(--accent)" }}>Insight: </strong>
                   {q.insight}
                 </div>
               </div>
@@ -787,7 +855,7 @@ export default function DataLabSection() {
           gap: 0.35rem;
           padding: 0.38rem 0.72rem;
           border-radius: 7px;
-          background: rgba(255, 255, 255, 0.04);
+          background: var(--bg-card-solid);
           border: 1px solid var(--border-subtle);
           color: var(--fg-secondary);
           font-size: 0.74rem;
@@ -796,8 +864,8 @@ export default function DataLabSection() {
           transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
         }
         .studio-btn:hover {
-          background: rgba(255, 255, 255, 0.08);
-          color: #f8fafc;
+          background: var(--bg-surface-strong);
+          color: var(--fg-bright);
           border-color: var(--border-default);
         }
         @keyframes spin-loader {
@@ -811,6 +879,14 @@ export default function DataLabSection() {
           .studio-workspace > div:first-child {
             border-right: none !important;
             border-bottom: 1px solid var(--border-subtle);
+          }
+        }
+        @media (max-width: 640px) {
+          .studio-table-desktop {
+            display: none !important;
+          }
+          .studio-cards-mobile {
+            display: flex !important;
           }
         }
       `}</style>

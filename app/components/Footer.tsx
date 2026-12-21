@@ -17,7 +17,7 @@ export default function Footer() {
         zIndex: 1,
         borderTop: "1px solid var(--border-subtle)",
         padding: "2rem 0 5.5rem",
-        background: "rgba(6, 9, 15, 0.6)",
+        background: "var(--bg-footer)",
       }}
     >
       <div
@@ -31,7 +31,7 @@ export default function Footer() {
         }}
       >
         <div style={{ fontSize: "0.85rem", color: "var(--fg-secondary)" }}>
-          <strong style={{ color: "#f8fafc", fontWeight: 700 }}>Keerthi Prakash T</strong>{" "}
+          <strong style={{ color: "var(--fg-bright)", fontWeight: 700 }}>Keerthi Prakash T</strong>{" "}
           <span style={{ color: "var(--fg-muted)" }}>— Data Analyst &amp; AI Product Developer</span>
         </div>
 
@@ -66,7 +66,7 @@ export default function Footer() {
           transition: color 0.15s ease;
         }
         .footer-link:hover {
-          color: #f8fafc;
+          color: var(--accent);
         }
       `}</style>
     </footer>

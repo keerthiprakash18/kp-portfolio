@@ -4,26 +4,10 @@ import { motion } from "framer-motion";
 import { BarChart3, BookOpen, GraduationCap, Layers } from "lucide-react";
 
 const PILLARS = [
-  {
-    icon: BarChart3,
-    title: "Data & BI",
-    desc: "SQL, Power BI, Excel, MIS Reporting",
-  },
-  {
-    icon: GraduationCap,
-    title: "B.Tech AI & DS",
-    desc: "CARE College of Engg · CGPA 7.29",
-  },
-  {
-    icon: Layers,
-    title: "Product Builder",
-    desc: "FC Arena, MatchMind & Expense OCR",
-  },
-  {
-    icon: BookOpen,
-    title: "Published Author",
-    desc: "IJFMR Vol. 8 Issue 2 · AI Reporting",
-  },
+  { icon: BarChart3, title: "Data & BI", desc: "SQL, Power BI, Excel, MIS Reporting" },
+  { icon: GraduationCap, title: "B.Tech AI & DS", desc: "CARE College of Engg · CGPA 7.29" },
+  { icon: Layers, title: "Product Builder", desc: "FC Arena (200+), MatchMind & OCR" },
+  { icon: BookOpen, title: "Published Author", desc: "IJFMR Vol. 8 Issue 2 · AI Reporting" },
 ];
 
 const PROFILE_ROWS = [
@@ -68,33 +52,43 @@ export default function AboutSection() {
             viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="section-eyebrow">About</div>
+            <div className="section-eyebrow">01 / About</div>
             <h2 className="section-title">
               Analytics depth meets{" "}
               <span className="text-accent-gradient">real product shipping.</span>
             </h2>
 
-            <div style={{ display: "flex", flexDirection: "column", gap: "1rem", color: "var(--fg-secondary)", fontSize: "0.97rem", lineHeight: 1.75, marginBottom: "2rem" }}>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "1rem",
+                color: "var(--fg-secondary)",
+                fontSize: "0.97rem",
+                lineHeight: 1.75,
+                marginBottom: "2rem",
+              }}
+            >
               <p style={{ margin: 0 }}>
-                I hold a <strong style={{ color: "#f1f5f9" }}>B.Tech in Artificial Intelligence &amp; Data Science</strong> from
+                I hold a <strong style={{ color: "var(--fg-bright)" }}>B.Tech in Artificial Intelligence &amp; Data Science</strong> from
                 CARE College of Engineering (2022–2026), pairing statistics and machine learning fundamentals
                 with day-to-day business analytics.
               </p>
               <p style={{ margin: 0 }}>
-                My core toolkit spans <strong style={{ color: "#f1f5f9" }}>SQL, PostgreSQL, Python (Pandas, NumPy), Advanced Excel, Power Query, and Power BI</strong> —
+                My core toolkit spans <strong style={{ color: "var(--fg-bright)" }}>SQL, PostgreSQL, Python (Pandas, NumPy), Advanced Excel, Power Query, and Power BI</strong> —
                 turning messy datasets into clean KPI models, automated MIS reports, and decision-ready dashboards.
-                I am also sharpening executive analytics through the <strong style={{ color: "#f1f5f9" }}>AccioJob</strong> and{" "}
-                <strong style={{ color: "#f1f5f9" }}>PwC Business Analytics</strong> programs.
+                I am also sharpening executive analytics through the <strong style={{ color: "var(--fg-bright)" }}>AccioJob</strong> and{" "}
+                <strong style={{ color: "var(--fg-bright)" }}>PwC Business Analytics</strong> programs.
               </p>
               <p style={{ margin: 0 }}>
-                Unlike tutorial-only portfolios, I build and operate live software used by real people:
-                from <strong style={{ color: "#f1f5f9" }}>FC Arena</strong> (tournament operations) and{" "}
-                <strong style={{ color: "#f1f5f9" }}>MatchMind Hybrid</strong> (on-device + cloud football AI) to
-                published IJFMR research that cut manual reporting turnaround by <strong style={{ color: "#38bdf8" }}>70%+</strong>.
+                Unlike tutorial-only portfolios, I build and operate live software used by real communities:
+                from <strong style={{ color: "var(--fg-bright)" }}>FC Arena</strong> (200+ players) and{" "}
+                <strong style={{ color: "var(--fg-bright)" }}>MatchMind Hybrid</strong> (on-device + cloud football AI) to
+                published IJFMR research that cut manual reporting turnaround by{" "}
+                <strong style={{ color: "var(--accent)" }}>70%+</strong>.
               </p>
             </div>
 
-            {/* 2x2 Highlights */}
             <div className="about-highlights" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.85rem" }}>
               {PILLARS.map((item) => {
                 const Icon = item.icon;
@@ -109,19 +103,19 @@ export default function AboutSection() {
                         width: "34px",
                         height: "34px",
                         borderRadius: "9px",
-                        background: "rgba(56, 189, 248, 0.1)",
-                        border: "1px solid rgba(56, 189, 248, 0.2)",
+                        background: "var(--accent-soft)",
+                        border: "1px solid var(--accent-border)",
                         display: "inline-flex",
                         alignItems: "center",
                         justifyContent: "center",
-                        color: "#38bdf8",
+                        color: "var(--accent)",
                         flexShrink: 0,
                       }}
                     >
                       <Icon size={16} />
                     </div>
                     <div>
-                      <div style={{ fontSize: "0.88rem", fontWeight: 600, color: "#f8fafc", marginBottom: "0.15rem" }}>
+                      <div style={{ fontSize: "0.88rem", fontWeight: 600, color: "var(--fg-bright)", marginBottom: "0.15rem" }}>
                         {item.title}
                       </div>
                       <div style={{ fontSize: "0.78rem", color: "var(--fg-secondary)", lineHeight: 1.45 }}>
@@ -150,7 +144,7 @@ export default function AboutSection() {
                   fontWeight: 600,
                   letterSpacing: "0.1em",
                   textTransform: "uppercase",
-                  color: "var(--accent-sky)",
+                  color: "var(--accent)",
                   margin: "0 0 1rem",
                 }}
               >
@@ -170,7 +164,7 @@ export default function AboutSection() {
                     }}
                   >
                     <dt style={{ fontSize: "0.78rem", color: "var(--fg-muted)", fontWeight: 500 }}>{row.label}</dt>
-                    <dd style={{ margin: 0, fontSize: "0.86rem", color: "#f1f5f9", fontWeight: 500 }}>{row.value}</dd>
+                    <dd style={{ margin: 0, fontSize: "0.86rem", color: "var(--fg-bright)", fontWeight: 500 }}>{row.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -184,7 +178,7 @@ export default function AboutSection() {
                   fontWeight: 600,
                   letterSpacing: "0.1em",
                   textTransform: "uppercase",
-                  color: "var(--accent-sky)",
+                  color: "var(--accent)",
                   margin: "0 0 1.1rem",
                 }}
               >
