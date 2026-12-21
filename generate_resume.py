@@ -338,19 +338,19 @@ def create_executive_resume(output_path: str) -> None:
     # 6. RESEARCH PUBLICATION
     add_section_header("Research Publication")
     add_two_col_header(
-        "Smart Daily Report Automation System Using AI",
+        "Smart Daily Report Automation System Using AI &nbsp;<link href='https://www.ijfmr.com/research-paper.php?id=72819' color='#1D4ED8'>[Paper]</link> &nbsp;<link href='https://www.ijfmr.com/papers/2026/2/72819.pdf' color='#1D4ED8'>[PDF]</link>",
         "IJFMR Vol. 8, Issue 2 &middot; Mar&ndash;Apr 2026",
-        right_w=185,
+        right_w=175,
     )
     story.append(
         Paragraph(
-            "&bull; Published paper (<b>Paper ID: 72819</b>) presenting an automated Python, Pandas, and SQL pipeline with anomaly detection and NLP-driven executive summaries.",
+            "&bull; Published in <i>International Journal for Multidisciplinary Research</i> (E-ISSN: 2582-2160, <b>ID: IJFMR260272819</b>, co-authored at CARE College of Engineering).",
             bullet_style,
         )
     )
     story.append(
         Paragraph(
-            "&bull; Cut daily operational reporting turnaround by <b>70%+</b>, automating 2&ndash;3 hours of repetitive manual data compilation and commentary each day.",
+            "&bull; Built an AI daily reporting platform with voice-to-text input, real-time grammar correction, NLP report generation, Django backend, and export dashboard.",
             bullet_style,
         )
     )
@@ -358,7 +358,7 @@ def create_executive_resume(output_path: str) -> None:
     # 7. EDUCATION, PROGRAMS & CERTIFICATIONS
     add_section_header("Education, Programs & Certifications")
     add_two_col_header(
-        "B.Tech &ndash; AI &amp; Data Science &nbsp;|&nbsp; <font color='#4B5563'>CARE College of Engineering, Tamil Nadu</font>",
+        "B.Tech &ndash; AI &amp; Data Science &nbsp;|&nbsp; <font color='#4B5563'>CARE College of Engineering, Trichy, TN</font>",
         "2022 &ndash; 2026 &middot; <font color='#1D4ED8'>CGPA: 7.29 / 10</font>",
         right_w=155,
     )

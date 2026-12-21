@@ -57,8 +57,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/profile.jpg",
-        width: 800,
-        height: 1000,
+        width: 768,
+        height: 1024,
         alt: "Keerthi Prakash T — Data Analyst & AI Product Developer",
       },
     ],

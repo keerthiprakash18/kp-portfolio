@@ -174,25 +174,26 @@ const PROJECTS: ProjectItem[] = [
   {
     id: "ai-reporting",
     title: "Smart Daily Report Automation",
-    subtitle: "Published IJFMR Research & Pipeline",
+    subtitle: "Published IJFMR Research Paper",
     categories: ["Data & BI", "AI Systems"],
-    status: "IJFMR · Paper ID 72819",
+    status: "IJFMR · ID 72819",
     statusVariant: "badge-teal",
     icon: FileText,
     summary:
-      "Automated daily business reporting pipeline built with Python, Pandas, SQL aggregation, and NLP summarization — computing KPIs, flagging anomalies, and generating structured executive reports.",
+      "Peer-published AI system streamlining workplace daily reporting with voice-to-text input, real-time grammar correction, NLP-structured report generation, Django backend APIs, and an interactive export dashboard.",
     impact: [
-      "Cut manual daily reporting turnaround time by over 70%.",
-      "Automated 2–3 hours of repetitive data aggregation and commentary every day.",
-      "Published in IJFMR Vol. 8, Issue 2 (Mar–Apr 2026), Paper ID: 72819.",
+      "Cut manual daily reporting turnaround time by over 70% in practical workflows.",
+      "Integrates speech-to-text, grammar refinement, and automated structured exports.",
+      "Published in International Journal for Multidisciplinary Research (IJFMR), Vol. 8 Issue 2 (Mar–Apr 2026).",
     ],
-    stack: ["Python", "Pandas", "NumPy", "SQL", "NLP Summarization", "Automated Reporting"],
+    stack: ["Python", "Django", "NLP", "Voice-to-Text", "Grammar AI", "REST API"],
     metrics: [
-      { label: "Speedup", value: "70%+ Faster" },
-      { label: "Saved", value: "2–3 hrs/day" },
+      { label: "Paper ID", value: "260272819" },
       { label: "Journal", value: "IJFMR Vol. 8" },
+      { label: "Pages", value: "7-Page PDF" },
     ],
-    previewHeader: "IJFMR · Vol. 8 Issue 2 · ID 72819",
+    liveUrl: "https://www.ijfmr.com/research-paper.php?id=72819",
+    previewHeader: "ijfmr.com · Paper ID 72819",
     customVisual: "reporting",
   },
 ];
@@ -376,7 +377,7 @@ function CustomProjectVisual({ kind }: { kind: "fairflow" | "shopping" | "report
         </div>
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "0.45rem" }}>
-        {["Multi-source ETL", "KPI Variance", "NLP Summary"].map((pill) => (
+        {["Voice-to-Text", "Grammar AI", "Django + NLP"].map((pill) => (
           <div
             key={pill}
             style={{
@@ -743,8 +744,20 @@ export default function ProjectsSection() {
                           className="btn-primary"
                           style={{ padding: "0.42rem 0.92rem", fontSize: "0.77rem" }}
                         >
-                          <span>Live Demo</span>
+                          <span>{project.id === "ai-reporting" ? "Read Paper" : "Live Demo"}</span>
                           <ArrowUpRight size={13} />
+                        </a>
+                      )}
+                      {project.id === "ai-reporting" && (
+                        <a
+                          href="https://www.ijfmr.com/papers/2026/2/72819.pdf"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-secondary"
+                          style={{ padding: "0.42rem 0.92rem", fontSize: "0.77rem" }}
+                        >
+                          <FileText size={13} />
+                          <span>Paper PDF</span>
                         </a>
                       )}
                       {project.githubUrl && (

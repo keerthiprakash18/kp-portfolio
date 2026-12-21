@@ -130,6 +130,21 @@ export default function CommandPalette() {
         },
       },
       {
+        id: "ijfmr",
+        title: "IJFMR Published Research Paper",
+        subtitle: "Smart Daily Report Automation System Using AI (ID: 72819)",
+        category: "Projects",
+        icon: FileText,
+        run: () => {
+          window.open(
+            "https://www.ijfmr.com/research-paper.php?id=72819",
+            "_blank",
+            "noopener,noreferrer"
+          );
+          setOpen(false);
+        },
+      },
+      {
         id: "github",
         title: "GitHub Profile",
         subtitle: "github.com/keerthiprakash18",

@@ -20,7 +20,8 @@ const PHONE = "+91 63819 81530";
 export default function ContactSection() {
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
-  const [copiedField, setCopiedField] = useState<"email" | "phone" | null>(null);
+  const [lastDraft, setLastDraft] = useState("");
+  const [copiedField, setCopiedField] = useState<"email" | "phone" | "draft" | null>(null);
 
   const handleChange = (
     e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -28,7 +29,7 @@ export default function ContactSection() {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const copyValue = async (field: "email" | "phone", value: string) => {
+  const copyValue = async (field: "email" | "phone" | "draft", value: string) => {
     try {
       await navigator.clipboard.writeText(value);
       setCopiedField(field);
@@ -40,8 +41,11 @@ export default function ContactSection() {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const subject = encodeURIComponent(form.subject || "Portfolio Inquiry");
-    const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`);
+    const subjText = form.subject || "Portfolio Inquiry";
+    const bodyText = `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`;
+    setLastDraft(`Subject: ${subjText}\n\n${bodyText}`);
+    const subject = encodeURIComponent(subjText);
+    const body = encodeURIComponent(bodyText);
     window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
     setSubmitted(true);
     setForm({ name: "", email: "", subject: "", message: "" });
@@ -223,9 +227,19 @@ export default function ContactSection() {
                   Your mail client was triggered with your message. You can also copy{" "}
                   <strong style={{ color: "var(--fg-bright)" }}>{EMAIL}</strong> directly.
                 </p>
-                <button type="button" onClick={() => setSubmitted(false)} className="btn-secondary" style={{ marginTop: "0.4rem" }}>
-                  Send Another Message
-                </button>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem", justifyContent: "center", marginTop: "0.4rem" }}>
+                  <button
+                    type="button"
+                    onClick={() => copyValue("draft", lastDraft)}
+                    className="btn-primary"
+                  >
+                    {copiedField === "draft" ? <Check size={14} /> : <Copy size={14} />}
+                    <span>{copiedField === "draft" ? "Message Copied" : "Copy Message"}</span>
+                  </button>
+                  <button type="button" onClick={() => setSubmitted(false)} className="btn-secondary">
+                    Send Another
+                  </button>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "1.15rem" }}>

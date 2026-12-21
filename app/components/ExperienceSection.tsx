@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import {
+  ArrowUpRight,
   Award,
   Briefcase,
   Check,
@@ -39,7 +40,7 @@ const TIMELINE = [
     title: "B.Tech — Artificial Intelligence & Data Science",
     org: "CARE College of Engineering",
     period: "2022 – 2026",
-    location: "Tamil Nadu, India",
+    location: "Trichy, Tamil Nadu",
     description:
       "Undergraduate specialization in AI, machine learning, relational databases, and statistics — graduating with a CGPA of 7.29 / 10 while shipping real software and publishing research.",
     tags: ["AI & ML", "SQL", "Statistics", "CGPA 7.29"],
@@ -59,7 +60,7 @@ const CERTS = [
 ];
 
 const CITATION_TEXT =
-  'Keerthi Prakash T. "Smart Daily Report Automation System Using AI." International Journal of Futuristic Multidisciplinary Research (IJFMR), Vol. 8, Issue 2, Mar–Apr 2026. Paper ID: 72819.';
+  'Manjusree K S, Hemamalini C, Keerthi Prakash T, Mrs. S. Nagalakshmi. "Smart Daily Report Automation System Using AI." International Journal for Multidisciplinary Research (IJFMR), Vol. 8, Issue 2, Mar–Apr 2026. Paper ID: IJFMR260272819. https://www.ijfmr.com/research-paper.php?id=72819';
 
 export default function ExperienceSection() {
   const [copiedCitation, setCopiedCitation] = useState(false);
@@ -308,20 +309,43 @@ export default function ExperienceSection() {
                 </div>
 
                 <p style={{ margin: "0 0 1.1rem", fontSize: "0.85rem", color: "var(--fg-primary)", lineHeight: 1.68 }}>
-                  Investigates automated business reporting pipelines using Python, Pandas, KPI
-                  tracking, anomaly detection, and NLP-driven executive summaries — reducing daily
-                  reporting turnaround by over 70% and automating 2–3 hours of manual effort.
+                  Published in the <strong>International Journal for Multidisciplinary Research (IJFMR)</strong>{" "}
+                  (E-ISSN: 2582-2160, Apr 2026). Presents an AI-driven daily reporting platform with
+                  voice-to-text conversion, real-time grammar correction, NLP report generation, a
+                  Django backend, and an interactive export dashboard.
                 </p>
 
-                <button
-                  type="button"
-                  onClick={handleCopyCitation}
-                  className="btn-secondary"
-                  style={{ padding: "0.42rem 0.9rem", fontSize: "0.76rem", background: "var(--bg-card-solid)" }}
-                >
-                  {copiedCitation ? <Check size={13} /> : <Copy size={13} />}
-                  <span>{copiedCitation ? "Citation Copied" : "Copy Citation"}</span>
-                </button>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+                  <a
+                    href="https://www.ijfmr.com/research-paper.php?id=72819"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary"
+                    style={{ padding: "0.42rem 0.9rem", fontSize: "0.76rem" }}
+                  >
+                    <span>View Paper</span>
+                    <ArrowUpRight size={13} />
+                  </a>
+                  <a
+                    href="https://www.ijfmr.com/papers/2026/2/72819.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-secondary"
+                    style={{ padding: "0.42rem 0.9rem", fontSize: "0.76rem", background: "var(--bg-card-solid)" }}
+                  >
+                    <FileText size={13} />
+                    <span>PDF</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyCitation}
+                    className="btn-secondary"
+                    style={{ padding: "0.42rem 0.9rem", fontSize: "0.76rem", background: "var(--bg-card-solid)" }}
+                  >
+                    {copiedCitation ? <Check size={13} /> : <Copy size={13} />}
+                    <span>{copiedCitation ? "Copied" : "Copy Citation"}</span>
+                  </button>
+                </div>
               </div>
             </div>
           </motion.div>

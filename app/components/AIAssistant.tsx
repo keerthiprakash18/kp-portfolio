@@ -82,8 +82,9 @@ function getAnswerLines(question: string): string[] {
     return [
       "Published research paper:",
       "• Title: Smart Daily Report Automation System Using AI",
-      "• Venue: IJFMR, Vol. 8 Issue 2 (Mar–Apr 2026) · Paper ID: 72819",
-      "• Impact: Cut reporting turnaround by 70%+ and saved 2–3 hours of manual work daily.",
+      "• Journal: International Journal for Multidisciplinary Research (IJFMR), Vol. 8 Issue 2 (Mar–Apr 2026) · ID: IJFMR260272819",
+      "• Features: Voice-to-text, real-time grammar correction, NLP report generation & Django dashboard",
+      "• Read online: ijfmr.com/research-paper.php?id=72819",
     ];
   }
   if (q.includes("education") || q.includes("degree") || q.includes("college") || q.includes("cgpa")) {
